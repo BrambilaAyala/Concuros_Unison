@@ -90,13 +90,52 @@ Se llevó a cabo una refactorización arquitectónica en tres ejes fundamentales
 * **Persistencia de Estado del Concurso (`eventos`):**
   * Migración `database/migrations/2026_10_09_000002_add_activo_to_eventos_table.php` agregando `activo` (boolean, default true) y `mensaje_cierre` (text, nullable).
   * Inyección global mediante `AppServiceProvider.php` compartiendo `$eventoGlobal` a todas las vistas Blade del sistema.
+  * **Control Automático por Fechas y Horas Opcionales:**
+    * Migraciones `2026_12_11_000001_add_fechas_programadas_to_eventos_table.php` y `2026_12_11_000004_add_horas_programadas_to_eventos_table.php`, agregando `fecha_apertura`, `hora_apertura`, `fecha_cierre`, `hora_cierre` y `usar_fechas_programadas`.
+    * En `App\Evento`, los métodos `estaActiva()`, `motivoEstado()`, `aperturaDateTime()` y `cierreDateTime()` evalúan en zona horaria `America/Hermosillo` si el portal debe permanecer abierto o cerrado automáticamente según el rango programado (considerando todo el día si no se especifica hora).
 * **Control en el Panel de Administración:**
-  * En [`revisor/index.blade.php`](/sicrefym/resources/views/revisor/index.blade.php), se integró una tarjeta ejecutiva que muestra el estatus en tiempo real (`ABIERTA` o `CERRADA`), con un botón de conmutación directa (`toggle-convocatoria`) y un formulario para personalizar el mensaje oficial de clausura.
+  * En [`revisor/index.blade.php`](/sicrefym/resources/views/revisor/index.blade.php), esta tarjeta es exclusiva para el rol **Administrador** y muestra el estatus en tiempo real (`ABIERTA` o `CERRADA`), el interruptor manual inmediato (`toggle-convocatoria`), la programación automática por fecha/hora (`actualizar-fechas-convocatoria`) y el formulario del mensaje oficial de clausura.
   * Elimina completamente la necesidad de comentar o modificar código PHP/Blade en el servidor al concluir el concurso.
 * **Comportamiento Dinámico del Portal Público:**
-  * En [`header.blade.php`](/sicrefym/resources/views/includes/header.blade.php): Al estar inactiva la convocatoria, se oculta el botón de **"Registro"** y se mantiene visible **"Acceso"**.
-  * En [`welcome.blade.php`](/sicrefym/resources/views/welcome.blade.php): Se reemplazan las instrucciones de inscripción por un aviso formal y estilizado con el mensaje de cierre oficial configurado por los organizadores, permitiendo el ingreso directo a los alumnos ya registrados para consultar sus expedientes y descargar credenciales.
-  * En [`RegisterController.php`](/sicrefym/app/Http/Controllers/Auth/RegisterController.php): Bloqueo estricto a nivel controlador tanto en `showRegistrationForm()` como en `register()` redirigiendo con alerta en caso de intentos directos por URL.
+  * En [`header.blade.php`](/sicrefym/resources/views/includes/header.blade.php): Evalúa `$eventoGlobal->estaActiva()`, oculta **"Registro"** al cerrarse y muestra dinámicamente la fecha/hora de cierre configurada.
+  * En [`welcome.blade.php`](/sicrefym/resources/views/welcome.blade.php): Evalúa `estaActiva()`, muestra la fecha límite y el mensaje de cierre oficial dinámicos, manteniendo acceso a los alumnos inscritos para descargar su **Identificación de Pase de Examen**.
+  * En [`RegisterController.php`](/sicrefym/app/Http/Controllers/Auth/RegisterController.php): Bloqueo estricto mediante `estaActiva()` tanto en `showRegistrationForm()` como en `register()` redirigiendo con alerta ante intentos directos por URL.
+
+### 2.9. Control de Acceso por 3 Niveles (Administrador, Revisor, Credencialización)
+* **Esquema de Roles (`revisores`):**
+  * Migración `2026_12_11_000002_update_rol_enum_in_revisores_table.php`: amplía el `ENUM` de `rol` a `('Revisor','Visualizador','Administrador','Credencializacion')` y actualiza `admin@unison.mx` al rol `Administrador`.
+  * En `App\Revisores`: helpers `esAdministrador()`, `esRevisor()`, `esCredencializacion()` y `etiquetaRol()`.
+* **Middleware y Rutas Protegidas:**
+  * Middleware `app/Http/Middleware/CheckRevisorRole.php` registrado como `'role.revisor'` en `app/Http/Kernel.php` y aplicado en `routes/web.php`:
+    * **Administrador:** Acceso total a todas las vistas, edición de inscritos (`editAsistente`/`updateAsistente`), control de convocatoria y gestión de usuarios/roles (`revisores.usuarios`).
+    * **Revisor:** Panel General (solo estadísticas), En Espera de Revisión (`validaciones.*`), Inscritos con Folio (Ficha, Vista Previa de Credencial e Imprimir Lista), Directorio de Asistentes e Inscripción Manual.
+    * **Credencialización:** Redirección automática en `LoginRevisorController` y `CheckRevisorRole` hacia `revisores.lista-inscritos`; acceso exclusivo a `Inscritos con Folio` con acciones de **Ver Ficha**, **Vista Previa de Credencial** e **Imprimir Lista** (bloqueo `403` en el resto de rutas).
+
+### 2.10. Identificación de Pase de Examen con Código QR Dinámico y Vista Previa Admin
+* **Renombre y QR en Tiempo Real:**
+  * En [`resources/views/asistente/credencial.blade.php`](/sicrefym/resources/views/asistente/credencial.blade.php), se actualizó el título a **`Identificación de Pase de Examen`** y se sustituyó el SVG decorativo por un código QR real generado en cliente con `public/js/qrcode.min.js`.
+  * El QR codifica en texto plano verificable sin internet: `FOLIO`, `NOMBRE`, `CURP`, `ESCUELA` y `CONCURSOS`.
+* **Vista Previa sin Sesión de Participante:**
+  * Ruta `GET /revisores/credencial/{asistente}` (`RevisoresController@verCredencial`), habilitada para `Administrador`, `Revisor` y `Credencializacion`, corrigiendo el enlace anterior en `listaInscritos.blade.php` que apuntaba a la ruta privada del alumno (`asistentes.credencial`).
+
+### 2.11. Catálogo Oficial de Escuelas SEC Sonora, Tutor Opcional y Previsualización de Documentos
+* **Catálogo Oficial SEC Sonora (`public/data/escuelas_sonora.json`):**
+  * Extracción de 288 planteles oficiales de Nivel Medio Superior (Bachillerato y Profesional Técnico) desde el portal oficial de la Secretaría de Educación y Cultura de Sonora (`planeacion.sec.gob.mx/upeo/ccts/`) con su Clave de Centro de Trabajo (CCT) y municipio.
+  * Componente reutilizable `resources/views/includes/school_selector.blade.php` integrado en `formInscripcion.blade.php`, `crearAsistente.blade.php` y `editarAsistente.blade.php`, con búsqueda por nombre, CCT, municipio o siglas (`COBACH`, `CBTIS`, `CECYTE`, `CONALEP`, `CETIS`, `CBTA`, `CETMAR`) y casilla de respaldo para escuelas foráneas fuera de Sonora.
+* **Tutor / Asesor Opcional y Contacto Alternativo:**
+  * Migración `2026_12_11_000003_add_tutor_toggle_and_alt_contact_to_asistentes_table.php` añadiendo `escuela_cct`, `tiene_asesor`, `telefono_alternativo` y `correo_alternativo` en `asistentes`.
+  * En `formInscripcion.blade.php` y `AsistenteController@update`, el participante elige previamente si cuenta con Tutor (`Sí`/`No`). Si selecciona `No`, se solicitan medios de contacto alternativos (segundo teléfono/teléfono escolar y/o correo alternativo), visibles también en `perfil.blade.php` y la ficha modal en `admin.js`.
+* **Vista Previa en Carga de Documentos y Subsanación de Rechazos:**
+  * `resources/views/includes/doc_preview_script.blade.php` y `layouts/app.blade.php` muestran en tiempo real la vista previa de la fotografía recortada y de la constancia escolar antes de enviar.
+  * En `AsistenteController@indexRechazados`, `DocumentosController@actualizarDocumentosRechazados` y `editarDocumentos.blade.php`, se corrigió el marcado automático (`checked`) de los concursos activos del participante y se agregó la nota informativa indicando que puede inscribirse a uno o más concursos.
+
+### 2.12. Mejoras en Tablas, Filtrado Avanzado, Edición e Impresión Administrativa
+* **Etiquetas Compactas de Concursos:** `App\Concursos::nombreCorto()` / `abreviar()` abrevia los nombres largos en `listaInscritos`, `listaAsistentes` y `listaEspera` (`Física (CRF)`, `Matemáticas (CRM)`, `Preselectivo ONF`) conservando el nombre completo en el atributo `title` y en los campos de búsqueda para evitar barras de desplazamiento horizontal.
+* **Padrón Oficial (`listaInscritos.blade.php`):**
+  * Tarjeta de **Filtros de Búsqueda contraíble** (`data-card-widget="collapse"`) con filtrado por texto, escuela, tutor/asesor y selección de concursos con **coincidencia exacta de la combinación elegida** y contador en vivo (`Mostrando X de Y participantes`).
+  * Impresión (`@media print`) restringida estrictamente a las 4 columnas: `Folio Oficial`, `Nombre del Alumno`, `Escuela de Procedencia` y `Concursos Acreditados`.
+  * Edición administrativa de inscripciones (`revisor/editarAsistente.blade.php` y `RevisoresController@editAsistente`/`updateAsistente`), exclusiva para el rol `Administrador`.
+* **Resiliencia de Correo en Restablecimiento:** `ForgotPasswordController@sendResetLinkEmail` protegido con `try-catch (\Throwable $e)` registrando incidencias SMTP vía `Log::warning`.
 
 ---
 
@@ -104,10 +143,10 @@ Se llevó a cabo una refactorización arquitectónica en tres ejes fundamentales
 
 ### 3.1. Navegación y Estructura Base (`resources/views/`)
 * **`includes/admin/navbar.blade.php`:**
-  * **Barra Horizontal Despejada:** Se eliminaron botones secundarios redundantes (*"En Espera"*, *"+ Inscripción Manual"*, *"Ver Portal"*) que sobrecargaban la barra superior. Queda una barra limpia, ligera y con el perfil de usuario y salida rápida.
-  * **Menú Lateral Tipográfico:** Se eliminó toda la iconografía / simbología que generaba ruido y fatiga visual. Ahora cuenta con enlaces textuales limpios con tipografía clara y un contador de espera sutil en pastilla semitransparente.
+  * **Barra Horizontal Despejada:** Se eliminaron botones secundarios redundantes y se integró el conmutador **`Modo: Parcial / Ocultar`** junto al botón del menú lateral.
+  * **Menú Lateral Retráctil Dual e Iconografía por Rol:** Se incorporaron íconos Font Awesome (`nav-icon`) y filtrado de enlaces según el nivel de acceso (`Administrador`, `Revisor`, `Credencialización`), permitiendo retraer parcialmente (solo íconos con tooltip) u ocultar por completo la barra lateral (`body.sidebar-full-hide.sidebar-collapse`), guardando la preferencia en `localStorage`.
 * **`layouts/app_admin.blade.php`:**
-  * Se integraron las directivas `@stack('styles')` y `@stack('scripts')`.
+  * Se integraron las directivas `@stack('styles')` y `@stack('scripts')`, estilos CSS para el modo de retracción total del menú lateral y script de persistencia de preferencia.
   * Se restauró el fondo gris oscuro clásico `#343a40` en el menú lateral, combinando con una cabecera de marca en `#2c3136`.
   * Fondo de contenido suave en `#f8fafc` que reduce la fatiga visual.
 
@@ -120,10 +159,11 @@ Se llevó a cabo una refactorización arquitectónica en tres ejes fundamentales
   * **Controles Interactivos de Decisión:** Toggles visuales de Aceptar/Rechazar. Al seleccionar rechazo, se expande suavemente el área de texto con validación de motivo y el botón de envío cambia en tiempo real a color rojo indicando *"Notificar Rechazo para Reenvío"*.
 
 ### 3.3. Padrón Oficial de Inscritos (`revisor/listaInscritos.blade.php`)
-* Visualización destacada del Folio Oficial (ej. `2026-110-001`).
-* Buscador predictivo en tiempo real con filtro instantáneo en cliente.
-* Botón de impresión rápida para listas físicas o exportación directa a PDF (`window.print()`).
-* Modal de expediente completo de 2 columnas con previsualización cuidada de documentos.
+* Visualización destacada del Folio Oficial (ej. `2026-110-001`) y etiquetas compactas de concursos (`Física (CRF)`, `Matemáticas (CRM)`, `Preselectivo ONF`) que evitan desplazamiento horizontal.
+* Tarjeta de **Filtros de Búsqueda contraíble** con filtrado acumulable (texto, escuela, tutor y coincidencia exacta de concursos) y contador en tiempo real.
+* Botón de impresión rápida (`window.print()`) optimizado con `@media print` para imprimir únicamente las 4 columnas oficiales (`Folio Oficial`, `Nombre del Alumno`, `Escuela de Procedencia`, `Concursos Acreditados`).
+* Acciones diferenciadas por rol: `Ver Ficha` y `Vista Previa de Credencial` (sin sesión de alumno) para los 3 roles, más `Editar` exclusivo para `Administrador`.
+* Modal de expediente completo de 2 columnas con previsualización cuidada de documentos y contacto del asesor o contacto alternativo.
 
 ### 3.4. Directorio General de Asistentes (`revisor/listaAsistentes.blade.php`)
 * **Tarjetas de Estadísticas (KPIs Rápidos):** 4 métricas superiores (Total Registrados, En Revisión, Acreditados con Folio, Reenvío Solicitado).
@@ -157,20 +197,26 @@ Se llevó a cabo una refactorización arquitectónica en tres ejes fundamentales
 ```
 app/
 ├── Asesor.php                                    (Fillable y relación con asistente)
-├── Asistente.php                                 (Relaciones con concursos, documentos y asesor)
+├── Asistente.php                                 (Relaciones, escuela_cct, tiene_asesor y contacto alternativo)
+├── Concursos.php                                 (Helpers abreviar() y nombreCorto() para tablas compactas)
 ├── Documentos.php                                (Flexibilización de acta_asistente)
-├── Evento.php                                    (Casts y fillable para estado activo y mensaje)
+├── Evento.php                                    (Programación por fecha/hora opcional, estaActiva() y motivoEstado())
+├── Revisores.php                                 (Helpers de rol: Administrador, Revisor, Credencializacion)
 ├── Http/
+│   ├── Kernel.php                                (Registro del middleware 'role.revisor')
 │   ├── Controllers/
-│   │   ├── AsistenteController.php               (Flujos de registro, credencial y guardado de asesor)
+│   │   ├── AsistenteController.php               (Flujos de registro, tutor opcional, escuela CCT, indexRechazados)
 │   │   ├── Auth/
-│   │   │   └── RegisterController.php            (Bloqueo de registro con convocatoria cerrada)
-│   │   ├── DocumentosController.php              (Manejo de archivos y validación)
-│   │   ├── RevisoresController.php               (Eager loading, asesor manual, toggle de convocatoria)
+│   │   │   ├── ForgotPasswordController.php      (Try-catch resiliente ante fallos SMTP)
+│   │   │   ├── LoginRevisorController.php        (Redirección por rol para Credencialización)
+│   │   │   └── RegisterController.php            (Bloqueo de registro con convocatoria cerrada/fuera de fechas)
+│   │   ├── DocumentosController.php              (Manejo de archivos, validación y sincronización de concursos)
+│   │   ├── RevisoresController.php               (Edición de inscritos, credencial admin, fechas/hora, usuarios/roles)
 │   │   └── ValidacionesController.php            (Dictamen, auditoría y correos resilientes)
 │   └── Middleware/
+│       ├── CheckRevisorRole.php                  (Control de acceso por 3 niveles de rol)
 │       ├── EnsureOwnProfile.php                  (Prevención anti-IDOR en perfil y documentos)
-│       └── RedirectIfAuthenticated.php          (Prevención de colisión de sesiones)
+│       └── RedirectIfAuthenticated.php           (Prevención de colisión de sesiones)
 └── Providers/
     └── AppServiceProvider.php                    (View composer de conteo global y $eventoGlobal)
 
@@ -178,27 +224,42 @@ database/
 └── migrations/
     ├── 2026_10_01_000001_make_acta_asistente_nullable_in_documentos.php
     ├── 2026_10_09_000001_update_asesores_table_schema.php
-    └── 2026_10_09_000002_add_activo_to_eventos_table.php
+    ├── 2026_10_09_000002_add_activo_to_eventos_table.php
+    ├── 2026_12_11_000001_add_fechas_programadas_to_eventos_table.php
+    ├── 2026_12_11_000002_update_rol_enum_in_revisores_table.php
+    ├── 2026_12_11_000003_add_tutor_toggle_and_alt_contact_to_asistentes_table.php
+    └── 2026_12_11_000004_add_horas_programadas_to_eventos_table.php
 
-public/js/
-└── admin.js                                      (Renderizado dinámico de asesor en ficha modal)
+public/
+├── data/escuelas_sonora.json                     (Catálogo oficial SEC Sonora de 288 planteles Media Superior)
+└── js/
+    ├── admin.js                                  (Renderizado dinámico de asesor o contacto alternativo en modal)
+    └── qrcode.min.js                             (Generador QR local para Identificación de Pase de Examen)
 
 resources/views/
 ├── asistente/
-│   ├── formInscripcion.blade.php                 (Campos del asesor escolar)
-│   └── perfil.blade.php                          (Visualización del asesor escolar)
+│   ├── credencial.blade.php                      (Título Identificación de Pase de Examen + QR dinámico real)
+│   ├── editarDocumentos.blade.php                (Preselección de concursos activos + vista previa en vivo)
+│   ├── formInscripcion.blade.php                 (Escuelas SEC, tutor opcional, nota concursos, vista previa docs)
+│   └── perfil.blade.php                          (Visualización de asesor/contacto alternativo y pase de examen)
 ├── includes/
-│   ├── admin/navbar.blade.php                    (Barra horizontal y menú lateral gris sobrio)
-│   └── header.blade.php                          (Visibilidad condicional de enlace Registro)
-├── layouts/app_admin.blade.php                   (Layout administrativo limpio y stacks)
+│   ├── admin/navbar.blade.php                    (Menú lateral por rol, íconos y botón Modo Parcial/Ocultar)
+│   ├── doc_preview_script.blade.php              (Script compartido para vista previa de archivos adjuntos)
+│   ├── header.blade.php                          (Visibilidad condicional de Registro y fecha/hora dinámica)
+│   └── school_selector.blade.php                 (Buscador autocompletable de escuelas oficiales SEC/SEP)
+├── layouts/
+│   ├── app.blade.php                             (Stacks, FontAwesome, vista previa Croppie y validación concursos)
+│   └── app_admin.blade.php                       (Layout administrativo + modo sidebar-full-hide persistente)
 ├── revisor/
-│   ├── index.blade.php                           (Dashboard ejecutivo + Control de Convocatoria)
-│   ├── listaAsistentes.blade.php                 (Directorio general con modal ampliado de asesor)
-│   ├── listaEspera.blade.php                     (Bandeja de revisión con estado vacío)
-│   ├── listaInscritos.blade.php                  (Padrón oficial e impresión con modal de asesor)
-│   ├── crearAsistente.blade.php                  (Formulario con campos de asesor opcional)
+│   ├── crearAsistente.blade.php                  (Escuelas SEC, tutor opcional y vista previa de archivos)
+│   ├── editarAsistente.blade.php                 (Edición administrativa completa de participante inscrito)
+│   ├── index.blade.php                           (Dashboard + Control de Convocatoria con fechas/horas para Admin)
+│   ├── listaAsistentes.blade.php                 (Directorio general con concursos abreviados y modal ampliado)
+│   ├── listaEspera.blade.php                     (Bandeja de revisión con concursos abreviados)
+│   ├── listaInscritos.blade.php                  (Filtros contraíbles, coincidencia exacta, impresión 4 cols, edición)
+│   ├── usuarios.blade.php                        (Gestión de usuarios y roles: Admin, Revisor, Credencialización)
 │   └── validacion.blade.php                      (Mesa de inspección con expediente de asesor)
-├── welcome.blade.php                             (Aviso oficial dinámico de cierre de convocatoria)
+├── welcome.blade.php                             (Aviso dinámico de cierre y fecha/hora límite configurada)
 └── vendor/notifications/
     ├── email_aprobado.blade.php                  (Notificación con folio oficial)
     └── email_rechazado.blade.php                 (Notificación con retroalimentación)

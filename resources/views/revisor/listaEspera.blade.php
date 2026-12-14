@@ -66,15 +66,15 @@
                 </div>
 
                 <div class="card-body table-responsive p-0">
-                    <table class="table table-hover table-striped text-nowrap" id="tablaEspera">
+                    <table class="table table-hover table-striped" id="tablaEspera">
                         <thead class="thead-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
+                                <th style="width: 45px;">#</th>
                                 <th>Aspirante</th>
                                 <th>Escuela de Origen</th>
-                                <th>Concursos Solicitados</th>
-                                <th>Fecha de Envío</th>
-                                <th class="text-center" style="width: 160px;">Acción Requerida</th>
+                                <th style="width: 190px;">Concursos Solicitados</th>
+                                <th style="width: 155px;">Fecha de Envío</th>
+                                <th class="text-center" style="width: 165px;">Acción Requerida</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -97,18 +97,18 @@
                                     </td>
                                     <td class="align-middle">
                                         @forelse ($asistenteEspera->concursos as $c)
-                                            <span class="badge badge-info px-2 py-1 mr-1" style="font-size: 0.78rem;">
-                                                {{ $c->nombre }}
+                                            <span class="badge badge-info px-2 py-1 mr-1 mb-1" style="font-size: 0.76rem;" title="{{ $c->nombre }}">
+                                                {{ $c->nombreCorto() }}
                                             </span>
                                         @empty
                                             <span class="text-muted small">Sin concursos</span>
                                         @endforelse
                                     </td>
-                                    <td class="align-middle text-muted" style="font-size: 0.9rem;">
+                                    <td class="align-middle text-muted" style="font-size: 0.88rem; white-space: nowrap;">
                                         <i class="far fa-calendar-alt mr-1"></i>
                                         {{ $asistenteEspera->created_at ? $asistenteEspera->created_at->format('d/M/Y, g:ia') : 'Reciente' }}
                                     </td>
-                                    <td class="align-middle text-center">
+                                    <td class="align-middle text-center" style="white-space: nowrap;">
                                         <a class="btn btn-warning btn-sm font-weight-bold shadow-sm px-3" href="{{ route('validaciones.edit', $asistenteEspera->id) }}">
                                             <i class="fas fa-search-plus mr-1"></i> Revisar y Validar
                                         </a>

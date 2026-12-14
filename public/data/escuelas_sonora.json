@@ -1,0 +1,2594 @@
+[
+    {
+        "cct": "26PCB0091M",
+        "nombre": "ALFA HIGH SCHOOL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3127198",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "ALFA HIGH SCHOOL (NOGALES) [26PCB0091M]"
+    },
+    {
+        "cct": "26PBH0252D",
+        "nombre": "BACHILLERATO BINACIONAL PARA EL DESARROLLO SOSTENIBLE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 1720141",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "BACHILLERATO BINACIONAL PARA EL DESARROLLO SOSTENIBLE (HERMOSILLO) [26PBH0252D]"
+    },
+    {
+        "cct": "26PBH3865W",
+        "nombre": "BACHILLERATO DE LA UNIVERSIDAD DEL VALLE DE MEXICO CAMPUS CIUDAD OBREGON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "BACHILLERATO DE LA UNIVERSIDAD DEL VALLE DE MEXICO CAMPUS CIUDAD OBREGON (CAJEME) [26PBH3865W]"
+    },
+    {
+        "cct": "26PBH0241Y",
+        "nombre": "BACHILLERATO UNIDEP HERMOSILLO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 6909204",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "BACHILLERATO UNIDEP HERMOSILLO (HERMOSILLO) [26PBH0241Y]"
+    },
+    {
+        "cct": "26PBH0242X",
+        "nombre": "BACHILLERATO UNIDEP NOGALES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3193588",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "BACHILLERATO UNIDEP NOGALES (NOGALES) [26PBH0242X]"
+    },
+    {
+        "cct": "26PBH0255A",
+        "nombre": "BACHILLERATO VIRTUAL DE UNIVERSIDAD KINO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 25900808",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "BACHILLERATO VIRTUAL DE UNIVERSIDAD KINO (HERMOSILLO) [26PBH0255A]"
+    },
+    {
+        "cct": "26PBH0153D",
+        "nombre": "CAM COMUNIDAD DE ADOLESCENTES MONTE ALBAN",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01638 1021401",
+        "localidad": "PUERTO PEÑASCO",
+        "municipio": "PUERTO PEÑASCO",
+        "label": "CAM COMUNIDAD DE ADOLESCENTES MONTE ALBAN (PUERTO PEÑASCO) [26PBH0153D]"
+    },
+    {
+        "cct": "26PBH0152E",
+        "nombre": "CAMPOGRANDE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2189762",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CAMPOGRANDE (HERMOSILLO) [26PBH0152E]"
+    },
+    {
+        "cct": "26XTA0053J",
+        "nombre": "CBTA 53 EXTENSION MAZATAN",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01623",
+        "localidad": "MAZATAN",
+        "municipio": "MAZATAN",
+        "label": "CBTA 53 EXTENSION MAZATAN (MAZATAN) [26XTA0053J]"
+    },
+    {
+        "cct": "26PBH0091H",
+        "nombre": "CDI ALFAES S.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2601235",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CDI ALFAES S.C. (HERMOSILLO) [26PBH0091H]"
+    },
+    {
+        "cct": "26XTC0001B",
+        "nombre": "CECYTES JUPARE EXTENSION ETCHOROPO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 1107119",
+        "localidad": "LOMA DE ETCHOROPO",
+        "municipio": "HUATABAMPO",
+        "label": "CECYTES JUPARE EXTENSION ETCHOROPO (HUATABAMPO) [26XTC0001B]"
+    },
+    {
+        "cct": "26DAR0002A",
+        "nombre": "CEDART JOSE EDUARDO PIERSON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2508816",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CEDART JOSE EDUARDO PIERSON (HERMOSILLO) [26DAR0002A]"
+    },
+    {
+        "cct": "26DTA0132I",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 132",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622 2248088",
+        "localidad": "JOSE MARIA MORELOS Y PAVON (LA A",
+        "municipio": "EMPALME",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 132 (EMPALME) [26DTA0132I]"
+    },
+    {
+        "cct": "26DTA0161D",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 161",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01623 2321042",
+        "localidad": "HEROICA CIUDAD DE URES",
+        "municipio": "URES",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 161 (URES) [26DTA0161D]"
+    },
+    {
+        "cct": "26DTA0197S",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 197",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4185634",
+        "localidad": "PROVIDENCIA",
+        "municipio": "CAJEME",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 197 (CAJEME) [26DTA0197S]"
+    },
+    {
+        "cct": "26DTA0026Z",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 26",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622 4380570",
+        "localidad": "VICAM (SWITCH)",
+        "municipio": "GUAYMAS",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 26 (GUAYMAS) [26DTA0026Z]"
+    },
+    {
+        "cct": "26DTA0262B",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 262",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01637 3740209",
+        "localidad": "ALTAR",
+        "municipio": "ALTAR",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 262 (ALTAR) [26DTA0262B]"
+    },
+    {
+        "cct": "26DTA0263A",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 263",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01632 3260609",
+        "localidad": "IMURIS",
+        "municipio": "IMURIS",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 263 (IMURIS) [26DTA0263A]"
+    },
+    {
+        "cct": "26DTA0264Z",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 264",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2411514",
+        "localidad": "MIGUEL ALEMAN (LA DOCE)",
+        "municipio": "HERMOSILLO",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 264 (HERMOSILLO) [26DTA0264Z]"
+    },
+    {
+        "cct": "26DTA0038D",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 38",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4420189",
+        "localidad": "MARTE R. GOMEZ (TOBARITO)",
+        "municipio": "CAJEME",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 38 (CAJEME) [26DTA0038D]"
+    },
+    {
+        "cct": "26DTA0053W",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 53",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01634 2430278",
+        "localidad": "MOCTEZUMA",
+        "municipio": "MOCTEZUMA",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 53 (MOCTEZUMA) [26DTA0053W]"
+    },
+    {
+        "cct": "26DTA0097T",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 97",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 4770607",
+        "localidad": "BASCONCOBE",
+        "municipio": "ETCHOJOA",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO AGROPECUARIO NUM. 97 (ETCHOJOA) [26DTA0097T]"
+    },
+    {
+        "cct": "26DCT0106I",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 106",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01645 3320111",
+        "localidad": "HEROICA CIUDAD DE CANANEA",
+        "municipio": "CANANEA",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 106 (CANANEA) [26DCT0106I]"
+    },
+    {
+        "cct": "26DCT0011V",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 11",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2152553",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 11 (HERMOSILLO) [26DCT0011V]"
+    },
+    {
+        "cct": "26DCT0129T",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 129",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01643 4350067",
+        "localidad": "VILLA JUAREZ",
+        "municipio": "BENITO JUAREZ",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 129 (BENITO JUAREZ) [26DCT0129T]"
+    },
+    {
+        "cct": "26DCT0132G",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 132",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2606480",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 132 (HERMOSILLO) [26DCT0132G]"
+    },
+    {
+        "cct": "26DCT0188I",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 188",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4160097",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 188 (CAJEME) [26DCT0188I]"
+    },
+    {
+        "cct": "26DCT0206H",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 206",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2195661",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 206 (HERMOSILLO) [26DCT0206H]"
+    },
+    {
+        "cct": "26DCT0207G",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 207",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01642 4210989",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 207 (NAVOJOA) [26DCT0207G]"
+    },
+    {
+        "cct": "26DCT0033G",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 33",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01653 5342549",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 33 (SAN LUIS RIO COLORADO) [26DCT0033G]"
+    },
+    {
+        "cct": "26DCT0037C",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 37",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4152920",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 37 (CAJEME) [26DCT0037C]"
+    },
+    {
+        "cct": "26DCT0040Q",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 40",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622 2216000",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 40 (GUAYMAS) [26DCT0040Q]"
+    },
+    {
+        "cct": "26DCT0063A",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 63",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 4260842",
+        "localidad": "HUATABAMPO",
+        "municipio": "HUATABAMPO",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 63 (HUATABAMPO) [26DCT0063A]"
+    },
+    {
+        "cct": "26DCT0064Z",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 64",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01642 4221670",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 64 (NAVOJOA) [26DCT0064Z]"
+    },
+    {
+        "cct": "26DCT0081Q",
+        "nombre": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 81",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01633 3383888",
+        "localidad": "AGUA PRIETA",
+        "municipio": "AGUA PRIETA",
+        "label": "CENTRO DE BACHILLERATO TECNOLOGICO INDUSTRIAL Y DE SERVICIOS NUM. 81 (AGUA PRIETA) [26DCT0081Q]"
+    },
+    {
+        "cct": "26PBH0083Z",
+        "nombre": "CENTRO DE EDUCACION BILINGÜE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2149020",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CENTRO DE EDUCACION BILINGÜE (HERMOSILLO) [26PBH0083Z]"
+    },
+    {
+        "cct": "26EMS0008Y",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA BACERAC",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01634 3412004",
+        "localidad": "BACERAC",
+        "municipio": "BACERAC",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA BACERAC (BACERAC) [26EMS0008Y]"
+    },
+    {
+        "cct": "26EMS0003C",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA BAHIA DE LOBOS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01643",
+        "localidad": "BAHIA DE LOBOS",
+        "municipio": "SAN IGNACIO RIO MUERTO",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA BAHIA DE LOBOS (SAN IGNACIO RIO MUERTO) [26EMS0003C]"
+    },
+    {
+        "cct": "26EMS0012K",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA BASIROA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 4829591",
+        "localidad": "BASIROA",
+        "municipio": "ALAMOS",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA BASIROA (ALAMOS) [26EMS0012K]"
+    },
+    {
+        "cct": "26EMS0007Z",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA CARBO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01623 2450168",
+        "localidad": "CARBO",
+        "municipio": "CARBO",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA CARBO (CARBO) [26EMS0007Z]"
+    },
+    {
+        "cct": "26EMS0013J",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA CUMPAS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01634 3460891",
+        "localidad": "CUMPAS",
+        "municipio": "CUMPAS",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA CUMPAS (CUMPAS) [26EMS0013J]"
+    },
+    {
+        "cct": "26EMS0002D",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA GOLFO SANTA CLARA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5157210",
+        "localidad": "GOLFO DE SANTA CLARA",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA GOLFO SANTA CLARA (SAN LUIS RIO COLORADO) [26EMS0002D]"
+    },
+    {
+        "cct": "26EMS0010M",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA LOS TANQUES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 1269704",
+        "localidad": "LOS TANQUES",
+        "municipio": "ALAMOS",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA LOS TANQUES (ALAMOS) [26EMS0010M]"
+    },
+    {
+        "cct": "26EMS0024P",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA MAQUIPO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647",
+        "localidad": "EL MAQUIPO",
+        "municipio": "ALAMOS",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA MAQUIPO (ALAMOS) [26EMS0024P]"
+    },
+    {
+        "cct": "26EMS0009X",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA MASIACA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 4246127",
+        "localidad": "MASIACA",
+        "municipio": "NAVOJOA",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA MASIACA (NAVOJOA) [26EMS0009X]"
+    },
+    {
+        "cct": "26EMS0016G",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA NACO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01633",
+        "localidad": "NACO",
+        "municipio": "NACO",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA NACO (NACO) [26EMS0016G]"
+    },
+    {
+        "cct": "26EMS0018E",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA PUERTO LIBERTAD",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01637 2410037",
+        "localidad": "PUERTO LIBERTAD",
+        "municipio": "PITIQUITO",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA PUERTO LIBERTAD (PITIQUITO) [26EMS0018E]"
+    },
+    {
+        "cct": "26EMS0025O",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA QUEROBABI",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01641",
+        "localidad": "QUEROBABI",
+        "municipio": "OPODEPE",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA QUEROBABI (OPODEPE) [26EMS0025O]"
+    },
+    {
+        "cct": "26EMS0005A",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA QUIRIEGO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 4241111",
+        "localidad": "QUIRIEGO",
+        "municipio": "QUIRIEGO",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA QUIRIEGO (QUIRIEGO) [26EMS0005A]"
+    },
+    {
+        "cct": "26EMS0004B",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA ROSARIO TESOPACO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 1101259",
+        "localidad": "ROSARIO",
+        "municipio": "ROSARIO",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA ROSARIO TESOPACO (ROSARIO) [26EMS0004B]"
+    },
+    {
+        "cct": "26EMS0023Q",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA SAN PEDRO DE LA CUEVA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01623 2321587",
+        "localidad": "SAN PEDRO DE LA CUEVA",
+        "municipio": "SAN PEDRO DE LA CUEVA",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA SAN PEDRO DE LA CUEVA (SAN PEDRO DE LA CUEVA) [26EMS0023Q]"
+    },
+    {
+        "cct": "26EMS0001E",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA SANTA MARIA DEL BUARAJE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642",
+        "localidad": "SANTA MARIA DEL BUARAJE",
+        "municipio": "NAVOJOA",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA SANTA MARIA DEL BUARAJE (NAVOJOA) [26EMS0001E]"
+    },
+    {
+        "cct": "26EMS0020T",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA SUAQUI GRANDE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01634 1010169",
+        "localidad": "SUAQUI GRANDE",
+        "municipio": "SUAQUI GRANDE",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA SUAQUI GRANDE (SUAQUI GRANDE) [26EMS0020T]"
+    },
+    {
+        "cct": "26EMS0026N",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA TECORIPA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "",
+        "localidad": "TECORIPA",
+        "municipio": "LA COLORADA",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA TECORIPA (LA COLORADA) [26EMS0026N]"
+    },
+    {
+        "cct": "26EMS0015H",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA TIERRA BLANCA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 1033804",
+        "localidad": "TIERRA BLANCA",
+        "municipio": "NAVOJOA",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA TIERRA BLANCA (NAVOJOA) [26EMS0015H]"
+    },
+    {
+        "cct": "26EMS0014I",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA TUBUTAMA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01637 3737038",
+        "localidad": "TUBUTAMA",
+        "municipio": "TUBUTAMA",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA TUBUTAMA (TUBUTAMA) [26EMS0014I]"
+    },
+    {
+        "cct": "26EMS0017F",
+        "nombre": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA YECORA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01623",
+        "localidad": "YECORA",
+        "municipio": "YÉECORA",
+        "label": "CENTRO DE EDUCACION MEDIA SUPERIOR A DISTANCIA YECORA (YÉECORA) [26EMS0017F]"
+    },
+    {
+        "cct": "26PET0195V",
+        "nombre": "CENTRO DE ESTUDIOS CAMPOS",
+        "nivel": "TECNICO PROFESIONAL",
+        "telefono": "01644 1697640",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "CENTRO DE ESTUDIOS CAMPOS (CAJEME) [26PET0195V]"
+    },
+    {
+        "cct": "26DBP0002B",
+        "nombre": "CENTRO DE ESTUDIOS DE BACHILLERATO 5\/12 GREGORIO TORRES QUINTERO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 4228434",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "CENTRO DE ESTUDIOS DE BACHILLERATO 5\/12 GREGORIO TORRES QUINTERO (NAVOJOA) [26DBP0002B]"
+    },
+    {
+        "cct": "26DBP0001C",
+        "nombre": "CENTRO DE ESTUDIOS DE BACHILLERATO 6\/14 JOAQUIN BARANDA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4173303",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "CENTRO DE ESTUDIOS DE BACHILLERATO 6\/14 JOAQUIN BARANDA (CAJEME) [26DBP0001C]"
+    },
+    {
+        "cct": "26PCB0047Z",
+        "nombre": "CENTRO DE ESTUDIOS DE BACHILLERATO SONORA, S. C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2140304",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CENTRO DE ESTUDIOS DE BACHILLERATO SONORA, S. C. (HERMOSILLO) [26PCB0047Z]"
+    },
+    {
+        "cct": "26PBH0262K",
+        "nombre": "CENTRO DE ESTUDIOS SUPERIORES DE SONORA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5176382",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "CENTRO DE ESTUDIOS SUPERIORES DE SONORA (SAN LUIS RIO COLORADO) [26PBH0262K]"
+    },
+    {
+        "cct": "26DCM0002D",
+        "nombre": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 14",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01638 3820010",
+        "localidad": "PUERTO PEÑASCO",
+        "municipio": "PUERTO PEÑASCO",
+        "label": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 14 (PUERTO PEÑASCO) [26DCM0002D]"
+    },
+    {
+        "cct": "26DCM0003C",
+        "nombre": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 22",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 4810161",
+        "localidad": "YAVAROS (ISLA LAS VIEJAS)",
+        "municipio": "HUATABAMPO",
+        "label": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 22 (HUATABAMPO) [26DCM0003C]"
+    },
+    {
+        "cct": "26DCM0001E",
+        "nombre": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 3",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622 2215944",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 3 (GUAYMAS) [26DCM0001E]"
+    },
+    {
+        "cct": "26DCM0032Y",
+        "nombre": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 32 EMPALME, SONORA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622 1131200",
+        "localidad": "EMPALME",
+        "municipio": "EMPALME",
+        "label": "CENTRO DE ESTUDIOS TECNOLOGICOS DEL MAR NUM. 32 EMPALME, SONORA (EMPALME) [26DCM0032Y]"
+    },
+    {
+        "cct": "26DCT0128U",
+        "nombre": "CENTRO DE ESTUDIOS TECNOLOGICOS INDUSTRIAL Y DE SERVICIOS NUM. 128",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01631 3125250",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "CENTRO DE ESTUDIOS TECNOLOGICOS INDUSTRIAL Y DE SERVICIOS NUM. 128 (NOGALES) [26DCT0128U]"
+    },
+    {
+        "cct": "26DCT0069V",
+        "nombre": "CENTRO DE ESTUDIOS TECNOLOGICOS INDUSTRIAL Y DE SERVICIOS NUM. 69",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4130277",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "CENTRO DE ESTUDIOS TECNOLOGICOS INDUSTRIAL Y DE SERVICIOS NUM. 69 (CAJEME) [26DCT0069V]"
+    },
+    {
+        "cct": "26DBP0003A",
+        "nombre": "CENTRO DEESTUDIOS DE BACHILLERATO 9\/23",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4185001",
+        "localidad": "PROVIDENCIA",
+        "municipio": "CAJEME",
+        "label": "CENTRO DEESTUDIOS DE BACHILLERATO 9\/23 (CAJEME) [26DBP0003A]"
+    },
+    {
+        "cct": "26PET0194W",
+        "nombre": "CENTRO EDUCACE A.C.",
+        "nivel": "TECNICO PROFESIONAL",
+        "telefono": "01662 2678131",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "CENTRO EDUCACE A.C. (HERMOSILLO) [26PET0194W]"
+    },
+    {
+        "cct": "26PBH0207R",
+        "nombre": "CENTRO EDUCATIVO MARVID",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5187931",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "CENTRO EDUCATIVO MARVID (SAN LUIS RIO COLORADO) [26PBH0207R]"
+    },
+    {
+        "cct": "26PCB0076U",
+        "nombre": "CIMA COLEGIO AMERICANO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01638 3831854",
+        "localidad": "PUERTO PEÑASCO",
+        "municipio": "PUERTO PEÑASCO",
+        "label": "CIMA COLEGIO AMERICANO (PUERTO PEÑASCO) [26PCB0076U]"
+    },
+    {
+        "cct": "26PBH0054D",
+        "nombre": "COLEGIO AMERICANO DE SAN CARLOS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2211617",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "COLEGIO AMERICANO DE SAN CARLOS (GUAYMAS) [26PBH0054D]"
+    },
+    {
+        "cct": "26PBH0030U",
+        "nombre": "COLEGIO ARCE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2150931",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO ARCE (HERMOSILLO) [26PBH0030U]"
+    },
+    {
+        "cct": "26PBH0103W",
+        "nombre": "COLEGIO BENEMERITO DE LAS AMERICAS A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01633 3385782",
+        "localidad": "AGUA PRIETA",
+        "municipio": "AGUA PRIETA",
+        "label": "COLEGIO BENEMERITO DE LAS AMERICAS A.C. (AGUA PRIETA) [26PBH0103W]"
+    },
+    {
+        "cct": "26PET0182R",
+        "nombre": "COLEGIO BENEMERITO DE LAS AMERICAS, S. C.",
+        "nivel": "TECNICO PROFESIONAL",
+        "telefono": "01633 3385782",
+        "localidad": "AGUA PRIETA",
+        "municipio": "AGUA PRIETA",
+        "label": "COLEGIO BENEMERITO DE LAS AMERICAS, S. C. (AGUA PRIETA) [26PET0182R]"
+    },
+    {
+        "cct": "26PBH0245U",
+        "nombre": "COLEGIO BOSCO JUAN NVARRETE Y GUERRERO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 4220930",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "COLEGIO BOSCO JUAN NVARRETE Y GUERRERO (NAVOJOA) [26PBH0245U]"
+    },
+    {
+        "cct": "26PCB0045A",
+        "nombre": "COLEGIO CABRERA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3205432",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO CABRERA (NOGALES) [26PCB0045A]"
+    },
+    {
+        "cct": "26PCB0021R",
+        "nombre": "COLEGIO COMERCIAL PROGRESO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2126090",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO COMERCIAL PROGRESO (HERMOSILLO) [26PCB0021R]"
+    },
+    {
+        "cct": "26PBH0261L",
+        "nombre": "COLEGIO CONCORDIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2240904",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "COLEGIO CONCORDIA (GUAYMAS) [26PBH0261L]"
+    },
+    {
+        "cct": "26PBH3627V",
+        "nombre": "COLEGIO DE BACHILLERATO \"NUEVAS GENERACIONES\"",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2133878",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERATO \"NUEVAS GENERACIONES\" (HERMOSILLO) [26PBH3627V]"
+    },
+    {
+        "cct": "26ECB0011E",
+        "nombre": "COLEGIO DE BACHILLERES DE ALAMOS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 4280314",
+        "localidad": "ALAMOS",
+        "municipio": "ALAMOS",
+        "label": "COLEGIO DE BACHILLERES DE ALAMOS (ALAMOS) [26ECB0011E]"
+    },
+    {
+        "cct": "26ECB0005U",
+        "nombre": "COLEGIO DE BACHILLERES DE CABORCA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01637 1025630",
+        "localidad": "HEROICA CABORCA",
+        "municipio": "CABORCA",
+        "label": "COLEGIO DE BACHILLERES DE CABORCA (CABORCA) [26ECB0005U]"
+    },
+    {
+        "cct": "26ECB0012D",
+        "nombre": "COLEGIO DE BACHILLERES DE EMPALME",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2231610",
+        "localidad": "EMPALME",
+        "municipio": "EMPALME",
+        "label": "COLEGIO DE BACHILLERES DE EMPALME (EMPALME) [26ECB0012D]"
+    },
+    {
+        "cct": "26ECB0013C",
+        "nombre": "COLEGIO DE BACHILLERES DE ETCHOJOA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 4250252",
+        "localidad": "ETCHOJOA",
+        "municipio": "ETCHOJOA",
+        "label": "COLEGIO DE BACHILLERES DE ETCHOJOA (ETCHOJOA) [26ECB0013C]"
+    },
+    {
+        "cct": "26ECB0002X",
+        "nombre": "COLEGIO DE BACHILLERES DE NAVOJOA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 1025038",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "COLEGIO DE BACHILLERES DE NAVOJOA (NAVOJOA) [26ECB0002X]"
+    },
+    {
+        "cct": "26ECB0010F",
+        "nombre": "COLEGIO DE BACHILLERES DE OBREGON II",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 2553933",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE BACHILLERES DE OBREGON II (CAJEME) [26ECB0010F]"
+    },
+    {
+        "cct": "26ECB0015A",
+        "nombre": "COLEGIO DE BACHILLERES DE PUEBLO YAQUI",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4370125",
+        "localidad": "PUEBLO YAQUI",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE BACHILLERES DE PUEBLO YAQUI (CAJEME) [26ECB0015A]"
+    },
+    {
+        "cct": "26ECB0006T",
+        "nombre": "COLEGIO DE BACHILLERES DE PUERTO PENASCO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01638",
+        "localidad": "PUERTO PEÑASCO",
+        "municipio": "PUERTO PEÑASCO",
+        "label": "COLEGIO DE BACHILLERES DE PUERTO PENASCO (PUERTO PEÑASCO) [26ECB0006T]"
+    },
+    {
+        "cct": "26ECB0016Z",
+        "nombre": "COLEGIO DE BACHILLERES DE SAN IGNACIO RIO MUERTO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01643 1190025",
+        "localidad": "SAN IGNACIO RIO MUERTO",
+        "municipio": "SAN IGNACIO RIO MUERTO",
+        "label": "COLEGIO DE BACHILLERES DE SAN IGNACIO RIO MUERTO (SAN IGNACIO RIO MUERTO) [26ECB0016Z]"
+    },
+    {
+        "cct": "26ECB0009Q",
+        "nombre": "COLEGIO DE BACHILLERES DE SAN LUIS RIO COLORADO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 8495213",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "COLEGIO DE BACHILLERES DE SAN LUIS RIO COLORADO (SAN LUIS RIO COLORADO) [26ECB0009Q]"
+    },
+    {
+        "cct": "26ECB0014B",
+        "nombre": "COLEGIO DE BACHILLERES DE SONOYTA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01651 5121605",
+        "localidad": "SONOYTA",
+        "municipio": "GENERAL PLUTARCO ELIAS CALLES",
+        "label": "COLEGIO DE BACHILLERES DE SONOYTA (GENERAL PLUTARCO ELIAS CALLES) [26ECB0014B]"
+    },
+    {
+        "cct": "26ECB0017Z",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL ALVARO OBREGON SALIDO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 4260817",
+        "localidad": "HUATABAMPO",
+        "municipio": "HUATABAMPO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL ALVARO OBREGON SALIDO (HUATABAMPO) [26ECB0017Z]"
+    },
+    {
+        "cct": "26ECB0027F",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL BAHIA DE KINO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2420864",
+        "localidad": "BAHIA DE KINO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL BAHIA DE KINO (HERMOSILLO) [26ECB0027F]"
+    },
+    {
+        "cct": "26ECB0028E",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL CALIFORNIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2102459",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL CALIFORNIA (HERMOSILLO) [26ECB0028E]"
+    },
+    {
+        "cct": "26ECB0003W",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL EUSEBIO FRANCISCO KINO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01632",
+        "localidad": "MAGDALENA DE KINO",
+        "municipio": "MAGDALENA",
+        "label": "COLEGIO DE BACHILLERES PLANTEL EUSEBIO FRANCISCO KINO (MAGDALENA) [26ECB0003W]"
+    },
+    {
+        "cct": "26ECB0024I",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL HERMOSILLO V",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2164542",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL HERMOSILLO V (HERMOSILLO) [26ECB0024I]"
+    },
+    {
+        "cct": "26ECB0029D",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL HERMOSILLO VII",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2501777",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL HERMOSILLO VII (HERMOSILLO) [26ECB0029D]"
+    },
+    {
+        "cct": "26ECB0007S",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL JESUS GUILLERMO CAREAGA CRUZ",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 3005750",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL JESUS GUILLERMO CAREAGA CRUZ (HERMOSILLO) [26ECB0007S]"
+    },
+    {
+        "cct": "26ECB0023J",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL JOSE MARIA MAYTORENA TAPIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 1135462",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "COLEGIO DE BACHILLERES PLANTEL JOSE MARIA MAYTORENA TAPIA (GUAYMAS) [26ECB0023J]"
+    },
+    {
+        "cct": "26ECB0004V",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL LIC. ALBERTO FLORES URBINA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 9973187",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE BACHILLERES PLANTEL LIC. ALBERTO FLORES URBINA (CAJEME) [26ECB0004V]"
+    },
+    {
+        "cct": "26ECB0026G",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL NACOZARI DE GARCIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01634 3420385",
+        "localidad": "NACOZARI DE GARCIA",
+        "municipio": "NACOZARI DE GARCIA",
+        "label": "COLEGIO DE BACHILLERES PLANTEL NACOZARI DE GARCIA (NACOZARI DE GARCIA) [26ECB0026G]"
+    },
+    {
+        "cct": "26ECB0019X",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL NOGALES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3207820",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO DE BACHILLERES PLANTEL NOGALES (NOGALES) [26ECB0019X]"
+    },
+    {
+        "cct": "26ECB0030T",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL NOGALES II",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 2130297",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO DE BACHILLERES PLANTEL NOGALES II (NOGALES) [26ECB0030T]"
+    },
+    {
+        "cct": "26ECB0018Y",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL NUEVO HERMOSILLO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2522016",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL NUEVO HERMOSILLO (HERMOSILLO) [26ECB0018Y]"
+    },
+    {
+        "cct": "26ECB0025H",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL OBREGON III",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4452213",
+        "localidad": "ESPERANZA",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE BACHILLERES PLANTEL OBREGON III (CAJEME) [26ECB0025H]"
+    },
+    {
+        "cct": "26ECB0022K",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL PLUTARCO ELIAS CALLES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01633 3381855",
+        "localidad": "AGUA PRIETA",
+        "municipio": "AGUA PRIETA",
+        "label": "COLEGIO DE BACHILLERES PLANTEL PLUTARCO ELIAS CALLES (AGUA PRIETA) [26ECB0022K]"
+    },
+    {
+        "cct": "26ECB0008R",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL PROF. ERNESTO LOPEZ RIESGO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 1288376",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL PROF. ERNESTO LOPEZ RIESGO (HERMOSILLO) [26ECB0008R]"
+    },
+    {
+        "cct": "26ECB0020M",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL QUETCHEHUECA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4430024",
+        "localidad": "QUETCHEHUECA",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE BACHILLERES PLANTEL QUETCHEHUECA (CAJEME) [26ECB0020M]"
+    },
+    {
+        "cct": "26ECB0001Y",
+        "nombre": "COLEGIO DE BACHILLERES PLANTEL VILLA DE SERIS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 1843774",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE BACHILLERES PLANTEL VILLA DE SERIS (HERMOSILLO) [26ECB0001Y]"
+    },
+    {
+        "cct": "26PBH0044X",
+        "nombre": "COLEGIO DE CIENCIAS Y HUMANIDADES CAJEME",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4163773",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE CIENCIAS Y HUMANIDADES CAJEME (CAJEME) [26PBH0044X]"
+    },
+    {
+        "cct": "26ETC0019M",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA BACUM",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4330555",
+        "localidad": "BACUM",
+        "municipio": "BACUM",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA BACUM (BACUM) [26ETC0019M]"
+    },
+    {
+        "cct": "26ETC0028U",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA BUAYSIACOBE",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647",
+        "localidad": "BUAYSIACOBE",
+        "municipio": "ETCHOJOA",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA BUAYSIACOBE (ETCHOJOA) [26ETC0028U]"
+    },
+    {
+        "cct": "26ETC0030I",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA ESQUEDA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01633",
+        "localidad": "ESQUEDA",
+        "municipio": "FRONTERAS",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA ESQUEDA (FRONTERAS) [26ETC0030I]"
+    },
+    {
+        "cct": "26ETC0027V",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA JUPARE",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 1107119",
+        "localidad": "JUPARE",
+        "municipio": "HUATABAMPO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA JUPARE (HUATABAMPO) [26ETC0027V]"
+    },
+    {
+        "cct": "26ETC0020B",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA OBREGON",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4335716",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA OBREGON (CAJEME) [26ETC0020B]"
+    },
+    {
+        "cct": "26ETC0026W",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA PESQUEIRA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01623 8475398",
+        "localidad": "PESQUEIRA",
+        "municipio": "SAN MIGUEL DE HORCASITAS",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA PESQUEIRA (SAN MIGUEL DE HORCASITAS) [26ETC0026W]"
+    },
+    {
+        "cct": "26ETC0023Z",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD NOGALES 2",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01631 3262028",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD NOGALES 2 (NOGALES) [26ETC0023Z]"
+    },
+    {
+        "cct": "26ETC0024Y",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD POBLADO MIGUEL ALEMAN",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2412019",
+        "localidad": "MIGUEL ALEMAN (LA DOCE)",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD POBLADO MIGUEL ALEMAN (HERMOSILLO) [26ETC0024Y]"
+    },
+    {
+        "cct": "26ETC0029T",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD POTAM",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622",
+        "localidad": "POTAM",
+        "municipio": "GUAYMAS",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD POTAM (GUAYMAS) [26ETC0029T]"
+    },
+    {
+        "cct": "26ETC0025X",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD SAN LUIS RIO COLORADO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01653 5353009",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE SONORA UNIDAD SAN LUIS RIO COLORADO (SAN LUIS RIO COLORADO) [26ETC0025X]"
+    },
+    {
+        "cct": "26ETC0015Q",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BACABACHI",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01642 4850710",
+        "localidad": "BACABACHI",
+        "municipio": "NAVOJOA",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BACABACHI (NAVOJOA) [26ETC0015Q]"
+    },
+    {
+        "cct": "26ETC0017O",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BACOBAMPO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 4270458",
+        "localidad": "BACOBAMPO",
+        "municipio": "ETCHOJOA",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BACOBAMPO (ETCHOJOA) [26ETC0017O]"
+    },
+    {
+        "cct": "26ETC0010V",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BACUM",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4375100",
+        "localidad": "FRANCISCO JAVIER MINA (CAMPO 60)",
+        "municipio": "BACUM",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BACUM (BACUM) [26ETC0010V]"
+    },
+    {
+        "cct": "26ETC0004K",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BANAMICHI",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01623 2310188",
+        "localidad": "BANAMICHI",
+        "municipio": "BANAMICHI",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BANAMICHI (BANAMICHI) [26ETC0004K]"
+    },
+    {
+        "cct": "26ETC0005J",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BENJAMIN HILL",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01641 3250028",
+        "localidad": "BENJAMIN HILL",
+        "municipio": "BENJAMIN HILL",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD BENJAMIN HILL (BENJAMIN HILL) [26ETC0005J]"
+    },
+    {
+        "cct": "26ETC0003L",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD EJIDO 24 DE FEB HUATABAMPO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 8187499",
+        "localidad": "24 DE FEBRERO",
+        "municipio": "HUATABAMPO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD EJIDO 24 DE FEB HUATABAMPO (HUATABAMPO) [26ETC0003L]"
+    },
+    {
+        "cct": "26ETC0012T",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD ESPERANZA CAJEME",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4181832",
+        "localidad": "ESPERANZA",
+        "municipio": "CAJEME",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD ESPERANZA CAJEME (CAJEME) [26ETC0012T]"
+    },
+    {
+        "cct": "26ETC0006I",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD GRANADOS",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01634 3435007",
+        "localidad": "GRANADOS",
+        "municipio": "GRANADOS",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD GRANADOS (GRANADOS) [26ETC0006I]"
+    },
+    {
+        "cct": "26ETC0008G",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO I",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2610672",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO I (HERMOSILLO) [26ETC0008G]"
+    },
+    {
+        "cct": "26ETC0014R",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO II",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2118520",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO II (HERMOSILLO) [26ETC0014R]"
+    },
+    {
+        "cct": "26ETC0016P",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO III",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2173651",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO III (HERMOSILLO) [26ETC0016P]"
+    },
+    {
+        "cct": "26ETC0022Z",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO V",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2609469",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD HERMOSILLO V (HERMOSILLO) [26ETC0022Z]"
+    },
+    {
+        "cct": "26ETC0009F",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD LUIS B. SANCHEZ",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01653 5154820",
+        "localidad": "INGENIERO LUIS B. SANCHEZ",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD LUIS B. SANCHEZ (SAN LUIS RIO COLORADO) [26ETC0009F]"
+    },
+    {
+        "cct": "26ETC0013S",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD NOGALES",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01631 3131291",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD NOGALES (NOGALES) [26ETC0013S]"
+    },
+    {
+        "cct": "26ETC0011U",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD PLUTARCO ELIAS CALLES",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01637 3712076",
+        "localidad": "PLUTARCO ELIAS CALLES (LA Y GRIE",
+        "municipio": "CABORCA",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD PLUTARCO ELIAS CALLES (CABORCA) [26ETC0011U]"
+    },
+    {
+        "cct": "26ETC0007H",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD SAHUARIPA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01634 3430212",
+        "localidad": "SAHUARIPA",
+        "municipio": "SAHUARIPA",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD SAHUARIPA (SAHUARIPA) [26ETC0007H]"
+    },
+    {
+        "cct": "26ETC0021A",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD SAN PEDRO EL SAUCITO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2161215",
+        "localidad": "SAN PEDRO O EL SAUCITO (SAN PEDR",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD SAN PEDRO EL SAUCITO (HERMOSILLO) [26ETC0021A]"
+    },
+    {
+        "cct": "26ETC0002M",
+        "nombre": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD SANTA ANA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01641 3241140",
+        "localidad": "SANTA ANA",
+        "municipio": "SANTA ANA",
+        "label": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS UNIDAD SANTA ANA (SANTA ANA) [26ETC0002M]"
+    },
+    {
+        "cct": "26PBH0048T",
+        "nombre": "COLEGIO DEL PACIFICO DE LA UNIVERSIDAD DE NAVOJOA, A. C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 4233050",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "COLEGIO DEL PACIFICO DE LA UNIVERSIDAD DE NAVOJOA, A. C. (NAVOJOA) [26PBH0048T]"
+    },
+    {
+        "cct": "26PBH0205T",
+        "nombre": "COLEGIO DR. BRAULIO PEREZ MARCIO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2154193",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO DR. BRAULIO PEREZ MARCIO (HERMOSILLO) [26PBH0205T]"
+    },
+    {
+        "cct": "26PBH0087V",
+        "nombre": "COLEGIO EDIA A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2168510",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO EDIA A.C. (HERMOSILLO) [26PBH0087V]"
+    },
+    {
+        "cct": "26PBH0225G",
+        "nombre": "COLEGIO EDUCATIVO Y CULTURAL IBARRA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01633",
+        "localidad": "AGUA PRIETA",
+        "municipio": "AGUA PRIETA",
+        "label": "COLEGIO EDUCATIVO Y CULTURAL IBARRA (AGUA PRIETA) [26PBH0225G]"
+    },
+    {
+        "cct": "26PBH0127F",
+        "nombre": "COLEGIO EMAUS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2610400",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO EMAUS (HERMOSILLO) [26PBH0127F]"
+    },
+    {
+        "cct": "26PBH0160N",
+        "nombre": "COLEGIO ERIKSON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4140510",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO ERIKSON (CAJEME) [26PBH0160N]"
+    },
+    {
+        "cct": "26PBH0162L",
+        "nombre": "COLEGIO EXCELENCIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4154404",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO EXCELENCIA (CAJEME) [26PBH0162L]"
+    },
+    {
+        "cct": "26PBH0200Y",
+        "nombre": "COLEGIO FRANNDAM A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 3132429",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO FRANNDAM A.C. (HERMOSILLO) [26PBH0200Y]"
+    },
+    {
+        "cct": "26PBH0250F",
+        "nombre": "COLEGIO GUADALUPANO DE BACHILLERATO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 4222633",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "COLEGIO GUADALUPANO DE BACHILLERATO (NAVOJOA) [26PBH0250F]"
+    },
+    {
+        "cct": "26PBH0053E",
+        "nombre": "COLEGIO ILUSTRACION, A. C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2220239",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "COLEGIO ILUSTRACION, A. C. (GUAYMAS) [26PBH0053E]"
+    },
+    {
+        "cct": "26PBH0049S",
+        "nombre": "COLEGIO LUX",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2122632",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO LUX (HERMOSILLO) [26PBH0049S]"
+    },
+    {
+        "cct": "26PBH0201X",
+        "nombre": "COLEGIO MARTINIE S.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01633 3384263",
+        "localidad": "AGUA PRIETA",
+        "municipio": "AGUA PRIETA",
+        "label": "COLEGIO MARTINIE S.C. (AGUA PRIETA) [26PBH0201X]"
+    },
+    {
+        "cct": "26PBH0189S",
+        "nombre": "COLEGIO MIRANDA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 1280505",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO MIRANDA (NOGALES) [26PBH0189S]"
+    },
+    {
+        "cct": "26PBH0223I",
+        "nombre": "COLEGIO MUÑOZ S.C. UNIDAD VILLA BONITA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO MUÑOZ S.C. UNIDAD VILLA BONITA (HERMOSILLO) [26PBH0223I]"
+    },
+    {
+        "cct": "26PBH0042Z",
+        "nombre": "COLEGIO MUÑOZ, S. C. UNIDAD EL LLANO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2607955",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO MUÑOZ, S. C. UNIDAD EL LLANO (HERMOSILLO) [26PBH0042Z]"
+    },
+    {
+        "cct": "26PBH0192F",
+        "nombre": "COLEGIO NAVARRETE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2226655",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "COLEGIO NAVARRETE (GUAYMAS) [26PBH0192F]"
+    },
+    {
+        "cct": "26PBH0106T",
+        "nombre": "COLEGIO NOGALES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3135677",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO NOGALES (NOGALES) [26PBH0106T]"
+    },
+    {
+        "cct": "26PBH0187U",
+        "nombre": "COLEGIO NOGALES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3135677",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "COLEGIO NOGALES (NOGALES) [26PBH0187U]"
+    },
+    {
+        "cct": "26PBH0237L",
+        "nombre": "COLEGIO NUEVO HORIZONTE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01632 3228235",
+        "localidad": "MAGDALENA DE KINO",
+        "municipio": "MAGDALENA",
+        "label": "COLEGIO NUEVO HORIZONTE (MAGDALENA) [26PBH0237L]"
+    },
+    {
+        "cct": "26PBH0046V",
+        "nombre": "COLEGIO OBREGON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4167095",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO OBREGON (CAJEME) [26PBH0046V]"
+    },
+    {
+        "cct": "26PCB0074W",
+        "nombre": "COLEGIO PEDRO MORENO ALVAREZ",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 3111898",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO PEDRO MORENO ALVAREZ (HERMOSILLO) [26PCB0074W]"
+    },
+    {
+        "cct": "26PCB0075V",
+        "nombre": "COLEGIO PROGRESO NORTE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 3024658",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO PROGRESO NORTE (HERMOSILLO) [26PCB0075V]"
+    },
+    {
+        "cct": "26PBH3089N",
+        "nombre": "COLEGIO SONORA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647 4260525",
+        "localidad": "HUATABAMPO",
+        "municipio": "HUATABAMPO",
+        "label": "COLEGIO SONORA (HUATABAMPO) [26PBH3089N]"
+    },
+    {
+        "cct": "26PBH0126G",
+        "nombre": "COLEGIO UNIVERSITARIO DE BACHILLERES PM S.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4175427",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO UNIVERSITARIO DE BACHILLERES PM S.C. (CAJEME) [26PBH0126G]"
+    },
+    {
+        "cct": "26PBH0240Z",
+        "nombre": "COLEGIO VENECIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4322577",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "COLEGIO VENECIA (CAJEME) [26PBH0240Z]"
+    },
+    {
+        "cct": "26PBH0198Z",
+        "nombre": "COLEGIO VIZCAYA, UNIDAD GUAYMAS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2210243",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "COLEGIO VIZCAYA, UNIDAD GUAYMAS (GUAYMAS) [26PBH0198Z]"
+    },
+    {
+        "cct": "26PBH0188T",
+        "nombre": "COLEGIO YOLANDA ANDRADE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2841084",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "COLEGIO YOLANDA ANDRADE (HERMOSILLO) [26PBH0188T]"
+    },
+    {
+        "cct": "26PET0178E",
+        "nombre": "CONSERVATORIO DE MUSICA FRAY IVO TONEK",
+        "nivel": "TECNICO PROFESIONAL",
+        "telefono": "01622",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "CONSERVATORIO DE MUSICA FRAY IVO TONEK (GUAYMAS) [26PET0178E]"
+    },
+    {
+        "cct": "26PBH0206S",
+        "nombre": "EEVA. CENTRO DE FORMACION PARA LA VIDA, A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2146616",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "EEVA. CENTRO DE FORMACION PARA LA VIDA, A.C. (HERMOSILLO) [26PBH0206S]"
+    },
+    {
+        "cct": "26PCT0004Q",
+        "nombre": "ESCUELA DE ENFERMERIA PABLO DE ANDA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01631 3146063",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "ESCUELA DE ENFERMERIA PABLO DE ANDA (NOGALES) [26PCT0004Q]"
+    },
+    {
+        "cct": "26PBH0177N",
+        "nombre": "ESCUELA JUAN BOSCO DE NOGALES, A.C",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3135935",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "ESCUELA JUAN BOSCO DE NOGALES, A.C (NOGALES) [26PBH0177N]"
+    },
+    {
+        "cct": "26PBH0263J",
+        "nombre": "ESCUELA MULTICULTURAL AMERICANO DE CANANEA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01645 3405279",
+        "localidad": "HEROICA CIUDAD DE CANANEA",
+        "municipio": "CANANEA",
+        "label": "ESCUELA MULTICULTURAL AMERICANO DE CANANEA (CANANEA) [26PBH0263J]"
+    },
+    {
+        "cct": "26PCT0002S",
+        "nombre": "ESCUELA PITIC",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2150931",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "ESCUELA PITIC (HERMOSILLO) [26PCT0002S]"
+    },
+    {
+        "cct": "26PBH0171T",
+        "nombre": "ESCUELA PREPARATORIA SAN JUAN BAUTISTA DE LA SALLE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 1188180",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "ESCUELA PREPARATORIA SAN JUAN BAUTISTA DE LA SALLE (HERMOSILLO) [26PBH0171T]"
+    },
+    {
+        "cct": "26ECB0021L",
+        "nombre": "FAUSTINO FELIX SERNA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01637 3710286",
+        "localidad": "PITIQUITO",
+        "municipio": "PITIQUITO",
+        "label": "FAUSTINO FELIX SERNA (PITIQUITO) [26ECB0021L]"
+    },
+    {
+        "cct": "26PCB0070Z",
+        "nombre": "FUNDACION PRESBITERO LUIS LOPEZ ROMO, I.A.P.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2508000",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "FUNDACION PRESBITERO LUIS LOPEZ ROMO, I.A.P. (HERMOSILLO) [26PCB0070Z]"
+    },
+    {
+        "cct": "26PCB0006Z",
+        "nombre": "I C A D E S",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2147694",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "I C A D E S (HERMOSILLO) [26PCB0006Z]"
+    },
+    {
+        "cct": "26PBH0226F",
+        "nombre": "IDEES INSTITUTO DE DESARROLLO ESTRATEGICO Y EDUCACION SUPERIOR",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2126090",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "IDEES INSTITUTO DE DESARROLLO ESTRATEGICO Y EDUCACION SUPERIOR (HERMOSILLO) [26PBH0226F]"
+    },
+    {
+        "cct": "26PBH0191G",
+        "nombre": "INASED A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2163224",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INASED A.C. (HERMOSILLO) [26PBH0191G]"
+    },
+    {
+        "cct": "26PBH0215Z",
+        "nombre": "INSTITUTO ANGLO-MEXICANO A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2189696",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO ANGLO-MEXICANO A.C. (HERMOSILLO) [26PBH0215Z]"
+    },
+    {
+        "cct": "26PBH0125H",
+        "nombre": "INSTITUTO ANGLO-MEXICANO, A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2189696",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO ANGLO-MEXICANO, A.C. (HERMOSILLO) [26PBH0125H]"
+    },
+    {
+        "cct": "26PBH0238K",
+        "nombre": "INSTITUTO AURORA MONTFERRANT",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4130633",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "INSTITUTO AURORA MONTFERRANT (CAJEME) [26PBH0238K]"
+    },
+    {
+        "cct": "26PBH0202W",
+        "nombre": "INSTITUTO CABRERA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3205432",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "INSTITUTO CABRERA (NOGALES) [26PBH0202W]"
+    },
+    {
+        "cct": "26PBH0249Q",
+        "nombre": "INSTITUTO CEUNO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 4353843",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO CEUNO (HERMOSILLO) [26PBH0249Q]"
+    },
+    {
+        "cct": "26PBH0248R",
+        "nombre": "INSTITUTO CEUNO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 1439627",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "INSTITUTO CEUNO (NOGALES) [26PBH0248R]"
+    },
+    {
+        "cct": "26PCB0028K",
+        "nombre": "INSTITUTO CULTURAL DE SONORA ICSON, S. C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2605340",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO CULTURAL DE SONORA ICSON, S. C. (HERMOSILLO) [26PCB0028K]"
+    },
+    {
+        "cct": "26PBH0181Z",
+        "nombre": "INSTITUTO DE CIENCIAS Y EDUCACION SUPERIOR A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2146077",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO DE CIENCIAS Y EDUCACION SUPERIOR A.C. (HERMOSILLO) [26PBH0181Z]"
+    },
+    {
+        "cct": "26PET0124A",
+        "nombre": "INSTITUTO DE COSMETOLOGIA Y SPA \"LUPITA PADILLA\"",
+        "nivel": "TECNICO PROFESIONAL",
+        "telefono": "01644 4142373",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "INSTITUTO DE COSMETOLOGIA Y SPA \"LUPITA PADILLA\" (CAJEME) [26PET0124A]"
+    },
+    {
+        "cct": "26PBH0251E",
+        "nombre": "INSTITUTO DE ESTUDIOS SUPERIORES EN DERECHO PENAL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2104570",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO DE ESTUDIOS SUPERIORES EN DERECHO PENAL (HERMOSILLO) [26PBH0251E]"
+    },
+    {
+        "cct": "26PBH0022L",
+        "nombre": "INSTITUTO DEL OCCIDENTE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2123906",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO DEL OCCIDENTE (HERMOSILLO) [26PBH0022L]"
+    },
+    {
+        "cct": "26PCB0069K",
+        "nombre": "INSTITUTO EDUCATIVO LOZANO CLARK, A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2374457",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO EDUCATIVO LOZANO CLARK, A.C. (HERMOSILLO) [26PCB0069K]"
+    },
+    {
+        "cct": "26PBH0164J",
+        "nombre": "INSTITUTO EDUCATIVO MAGNO DE CABORCA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01637 37200326",
+        "localidad": "HEROICA CABORCA",
+        "municipio": "CABORCA",
+        "label": "INSTITUTO EDUCATIVO MAGNO DE CABORCA (CABORCA) [26PBH0164J]"
+    },
+    {
+        "cct": "26PBH0195C",
+        "nombre": "INSTITUTO GALY SAVATER",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 1803040",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "INSTITUTO GALY SAVATER (CAJEME) [26PBH0195C]"
+    },
+    {
+        "cct": "26PET0205L",
+        "nombre": "INSTITUTO HERMANN HESSE",
+        "nivel": "TECNICO PROFESIONAL",
+        "telefono": "01662 2125152",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO HERMANN HESSE (HERMOSILLO) [26PET0205L]"
+    },
+    {
+        "cct": "26PBH0038M",
+        "nombre": "INSTITUTO KINO DE SAN LUIS, A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5341427",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "INSTITUTO KINO DE SAN LUIS, A.C. (SAN LUIS RIO COLORADO) [26PBH0038M]"
+    },
+    {
+        "cct": "26PBH0158Z",
+        "nombre": "INSTITUTO LIBERTAD JOSE VASCONCELOS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4151732",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "INSTITUTO LIBERTAD JOSE VASCONCELOS (CAJEME) [26PBH0158Z]"
+    },
+    {
+        "cct": "26PBH0254B",
+        "nombre": "INSTITUTO NAINARI",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 1794017",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "INSTITUTO NAINARI (CAJEME) [26PBH0254B]"
+    },
+    {
+        "cct": "26PBH0142Y",
+        "nombre": "INSTITUTO REGIONAL DE GUAYMAS, A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2211459",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "INSTITUTO REGIONAL DE GUAYMAS, A.C. (GUAYMAS) [26PBH0142Y]"
+    },
+    {
+        "cct": "26PBH0141Z",
+        "nombre": "INSTITUTO REGIONAL DE GUAYMAS, A.C. UNIDAD OBREGON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4135700",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "INSTITUTO REGIONAL DE GUAYMAS, A.C. UNIDAD OBREGON (CAJEME) [26PBH0141Z]"
+    },
+    {
+        "cct": "26PBH0168F",
+        "nombre": "INSTITUTO REGIONAL DE GUAYMAS, UNIDAD ALTARES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2136062",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO REGIONAL DE GUAYMAS, UNIDAD ALTARES (HERMOSILLO) [26PBH0168F]"
+    },
+    {
+        "cct": "26PBH0243W",
+        "nombre": "INSTITUTO SONORA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01645",
+        "localidad": "HEROICA CIUDAD DE CANANEA",
+        "municipio": "CANANEA",
+        "label": "INSTITUTO SONORA (CANANEA) [26PBH0243W]"
+    },
+    {
+        "cct": "26PCB0073X",
+        "nombre": "INSTITUTO SONORA, A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01638 3832425",
+        "localidad": "PUERTO PEÑASCO",
+        "municipio": "PUERTO PEÑASCO",
+        "label": "INSTITUTO SONORA, A.C. (PUERTO PEÑASCO) [26PCB0073X]"
+    },
+    {
+        "cct": "26PBH0023K",
+        "nombre": "INSTITUTO TECNOLOGICO DE ESTUDIOS SUPERIORES DE MONTERREY CAMPUS CIUDAD OBREGON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4105700",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "INSTITUTO TECNOLOGICO DE ESTUDIOS SUPERIORES DE MONTERREY CAMPUS CIUDAD OBREGON (CAJEME) [26PBH0023K]"
+    },
+    {
+        "cct": "26PBH0190H",
+        "nombre": "INSTITUTO TERESITA MUÑOZ",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01632",
+        "localidad": "MAGDALENA DE KINO",
+        "municipio": "MAGDALENA",
+        "label": "INSTITUTO TERESITA MUÑOZ (MAGDALENA) [26PBH0190H]"
+    },
+    {
+        "cct": "26PBH0009R",
+        "nombre": "INSTITUTO VANGUARDIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2187921",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO VANGUARDIA (HERMOSILLO) [26PBH0009R]"
+    },
+    {
+        "cct": "26PBH0213B",
+        "nombre": "INSTITUTO VANGUARDIA DE HERMOSILLO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2144136",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO VANGUARDIA DE HERMOSILLO (HERMOSILLO) [26PBH0213B]"
+    },
+    {
+        "cct": "26PBH0112D",
+        "nombre": "INSTITUTO VANGUARDIA DE HERMOSILLO A.C. PLANTEL PITIC",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2144136",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "INSTITUTO VANGUARDIA DE HERMOSILLO A.C. PLANTEL PITIC (HERMOSILLO) [26PBH0112D]"
+    },
+    {
+        "cct": "26ETC0018N",
+        "nombre": "JUSTO SIERRA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 1187528",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "JUSTO SIERRA (HERMOSILLO) [26ETC0018N]"
+    },
+    {
+        "cct": "26PCB0092L",
+        "nombre": "LATAB INSTITUTO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3160588",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "LATAB INSTITUTO (NOGALES) [26PCB0092L]"
+    },
+    {
+        "cct": "26SBC2010W",
+        "nombre": "LAZARO CARDENAS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01645 3320140",
+        "localidad": "HEROICA CIUDAD DE CANANEA",
+        "municipio": "CANANEA",
+        "label": "LAZARO CARDENAS (CANANEA) [26SBC2010W]"
+    },
+    {
+        "cct": "26PBH0234O",
+        "nombre": "LEADERSHIP SCHOOL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 6885842",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "LEADERSHIP SCHOOL (CAJEME) [26PBH0234O]"
+    },
+    {
+        "cct": "26PBH0170U",
+        "nombre": "LICEO SAN AGUSTIN",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2808081",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "LICEO SAN AGUSTIN (HERMOSILLO) [26PBH0170U]"
+    },
+    {
+        "cct": "26PBH0146U",
+        "nombre": "LICEO THEZIA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2101578",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "LICEO THEZIA (HERMOSILLO) [26PBH0146U]"
+    },
+    {
+        "cct": "26PBH0246T",
+        "nombre": "LSA LICEO SAN AGUSTIN",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 3199938",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "LSA LICEO SAN AGUSTIN (HERMOSILLO) [26PBH0246T]"
+    },
+    {
+        "cct": "26PBH0264I",
+        "nombre": "LSA LICEO SAN AGUTSIN A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2808081",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "LSA LICEO SAN AGUTSIN A.C. (HERMOSILLO) [26PBH0264I]"
+    },
+    {
+        "cct": "26PBH0239J",
+        "nombre": "LYCEE LUX",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 1790199",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "LYCEE LUX (CAJEME) [26PBH0239J]"
+    },
+    {
+        "cct": "26PCB0032X",
+        "nombre": "MARIA YOLANDA ANDRADE ANTELO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2841084",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "MARIA YOLANDA ANDRADE ANTELO (HERMOSILLO) [26PCB0032X]"
+    },
+    {
+        "cct": "26PBH0221K",
+        "nombre": "MULTIVERSIDAD LATINOAMERICANA A.C. CAMPUS OBREGON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 1206689",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "MULTIVERSIDAD LATINOAMERICANA A.C. CAMPUS OBREGON (CAJEME) [26PBH0221K]"
+    },
+    {
+        "cct": "26PBH0229C",
+        "nombre": "MULTIVERSIDAD LATINOAMERICANA CAMPUS NOGALES URBANA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3190558",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "MULTIVERSIDAD LATINOAMERICANA CAMPUS NOGALES URBANA (NOGALES) [26PBH0229C]"
+    },
+    {
+        "cct": "26PBH0179L",
+        "nombre": "MULTIVERSIDAD LATINOAMERICANA, A.C. UNIDAD HERMOSILLO NORTE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 1181609",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "MULTIVERSIDAD LATINOAMERICANA, A.C. UNIDAD HERMOSILLO NORTE (HERMOSILLO) [26PBH0179L]"
+    },
+    {
+        "cct": "26PBH0178M",
+        "nombre": "MULTIVERSIDAD LATINOAMERICANA, A.C. UNIDAD HERMOSILLO SUR",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2529091",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "MULTIVERSIDAD LATINOAMERICANA, A.C. UNIDAD HERMOSILLO SUR (HERMOSILLO) [26PBH0178M]"
+    },
+    {
+        "cct": "26PET0197T",
+        "nombre": "MUSIC EDUCATION CENTER",
+        "nivel": "TECNICO PROFESIONAL",
+        "telefono": "01662 3019606",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "MUSIC EDUCATION CENTER (HERMOSILLO) [26PET0197T]"
+    },
+    {
+        "cct": "26PCB0009W",
+        "nombre": "PEDRO DE GANTE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3110040",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PEDRO DE GANTE (NOGALES) [26PCB0009W]"
+    },
+    {
+        "cct": "26DPT0004P",
+        "nombre": "PLANTEL CONALEP 047. HERMOSILLO I",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2510616",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PLANTEL CONALEP 047. HERMOSILLO I (HERMOSILLO) [26DPT0004P]"
+    },
+    {
+        "cct": "26DPT0005O",
+        "nombre": "PLANTEL CONALEP 048. HERMOSILLO II",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2168043",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PLANTEL CONALEP 048. HERMOSILLO II (HERMOSILLO) [26DPT0005O]"
+    },
+    {
+        "cct": "26DPT0006N",
+        "nombre": "PLANTEL CONALEP 049. NACOZARI",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01634 3420401",
+        "localidad": "NACOZARI DE GARCIA",
+        "municipio": "NACOZARI DE GARCIA",
+        "label": "PLANTEL CONALEP 049. NACOZARI (NACOZARI DE GARCIA) [26DPT0006N]"
+    },
+    {
+        "cct": "26DPT0007M",
+        "nombre": "PLANTEL CONALEP 050. GENERAL PLUTARCO ELIAS CALLES-GUAYMAS",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622 2226730",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "PLANTEL CONALEP 050. GENERAL PLUTARCO ELIAS CALLES-GUAYMAS (GUAYMAS) [26DPT0007M]"
+    },
+    {
+        "cct": "26DPT0009K",
+        "nombre": "PLANTEL CONALEP 096. CIUDAD OBREGON",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01644 4110213",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "PLANTEL CONALEP 096. CIUDAD OBREGON (CAJEME) [26DPT0009K]"
+    },
+    {
+        "cct": "26DPT0008L",
+        "nombre": "PLANTEL CONALEP 097. EMPALME",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01622 2231550",
+        "localidad": "EMPALME",
+        "municipio": "EMPALME",
+        "label": "PLANTEL CONALEP 097. EMPALME (EMPALME) [26DPT0008L]"
+    },
+    {
+        "cct": "26DPT0016U",
+        "nombre": "PLANTEL CONALEP 140. NAVOJOA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01642 4235088",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "PLANTEL CONALEP 140. NAVOJOA (NAVOJOA) [26DPT0016U]"
+    },
+    {
+        "cct": "26DPT0015V",
+        "nombre": "PLANTEL CONALEP 141. ALVARO OBREGON SALIDO-HUATABAMPO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 4261200",
+        "localidad": "HUATABAMPO",
+        "municipio": "HUATABAMPO",
+        "label": "PLANTEL CONALEP 141. ALVARO OBREGON SALIDO-HUATABAMPO (HUATABAMPO) [26DPT0015V]"
+    },
+    {
+        "cct": "26DPT0011Z",
+        "nombre": "PLANTEL CONALEP 142. NOGALES",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01631 3143322",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PLANTEL CONALEP 142. NOGALES (NOGALES) [26DPT0011Z]"
+    },
+    {
+        "cct": "26DPT0014W",
+        "nombre": "PLANTEL CONALEP 148. CABORCA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01637 3720509",
+        "localidad": "HEROICA CABORCA",
+        "municipio": "CABORCA",
+        "label": "PLANTEL CONALEP 148. CABORCA (CABORCA) [26DPT0014W]"
+    },
+    {
+        "cct": "26DPT0017T",
+        "nombre": "PLANTEL CONALEP 179. HERMOSILLO III",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01662 2510885",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PLANTEL CONALEP 179. HERMOSILLO III (HERMOSILLO) [26DPT0017T]"
+    },
+    {
+        "cct": "26DPT0013X",
+        "nombre": "PLANTEL CONALEP 202. SAN LUIS RIO COLORADO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01653 5340070",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "PLANTEL CONALEP 202. SAN LUIS RIO COLORADO (SAN LUIS RIO COLORADO) [26DPT0013X]"
+    },
+    {
+        "cct": "26DPT0001S",
+        "nombre": "PLANTEL CONALEP 253. AGUA PRIETA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01633 3310319",
+        "localidad": "AGUA PRIETA",
+        "municipio": "AGUA PRIETA",
+        "label": "PLANTEL CONALEP 253. AGUA PRIETA (AGUA PRIETA) [26DPT0001S]"
+    },
+    {
+        "cct": "26DPT0018S",
+        "nombre": "PLANTEL CONALEP 264. MAGDALENA DE KINO",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01632 3222366",
+        "localidad": "MAGDALENA DE KINO",
+        "municipio": "MAGDALENA",
+        "label": "PLANTEL CONALEP 264. MAGDALENA DE KINO (MAGDALENA) [26DPT0018S]"
+    },
+    {
+        "cct": "26PBH0197A",
+        "nombre": "PREPARATORIA ALERCE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 5500726",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA ALERCE (HERMOSILLO) [26PBH0197A]"
+    },
+    {
+        "cct": "26PBH0247S",
+        "nombre": "PREPARATORIA BINACIONAL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 6902110",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA BINACIONAL (NOGALES) [26PBH0247S]"
+    },
+    {
+        "cct": "26PCB0015G",
+        "nombre": "PREPARATORIA CIMA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2154991",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA CIMA (HERMOSILLO) [26PCB0015G]"
+    },
+    {
+        "cct": "26PBH0137M",
+        "nombre": "PREPARATORIA COLEGIO PROGRESO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4135004",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "PREPARATORIA COLEGIO PROGRESO (CAJEME) [26PBH0137M]"
+    },
+    {
+        "cct": "26PBH0260M",
+        "nombre": "PREPARATORIA CUSON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5343522",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "PREPARATORIA CUSON (SAN LUIS RIO COLORADO) [26PBH0260M]"
+    },
+    {
+        "cct": "26PBH3961Z",
+        "nombre": "PREPARATORIA CUT DE SAN LUIS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5343522",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "PREPARATORIA CUT DE SAN LUIS (SAN LUIS RIO COLORADO) [26PBH3961Z]"
+    },
+    {
+        "cct": "26PBH0047U",
+        "nombre": "PREPARATORIA DE LA VERA-CRUZ",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4148334",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "PREPARATORIA DE LA VERA-CRUZ (CAJEME) [26PBH0047U]"
+    },
+    {
+        "cct": "26PBH0107S",
+        "nombre": "PREPARATORIA DEL COLEGIO REGIS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2141050",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA DEL COLEGIO REGIS (HERMOSILLO) [26PBH0107S]"
+    },
+    {
+        "cct": "26PBH0028F",
+        "nombre": "PREPARATORIA DEL ITESM CAMPUS SONORA NORTE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2591000",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA DEL ITESM CAMPUS SONORA NORTE (HERMOSILLO) [26PBH0028F]"
+    },
+    {
+        "cct": "26PBH0026H",
+        "nombre": "PREPARATORIA DEL ITESM UNIDAD NAVOJOA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 4229959",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "PREPARATORIA DEL ITESM UNIDAD NAVOJOA (NAVOJOA) [26PBH0026H]"
+    },
+    {
+        "cct": "26PBH0186V",
+        "nombre": "PREPARATORIA DEL PACIFICO ICAM S.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2120944",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA DEL PACIFICO ICAM S.C. (HERMOSILLO) [26PBH0186V]"
+    },
+    {
+        "cct": "26PBH0224H",
+        "nombre": "PREPARATORIA EMSA BACHILLERES",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01632",
+        "localidad": "IMURIS",
+        "municipio": "IMURIS",
+        "label": "PREPARATORIA EMSA BACHILLERES (IMURIS) [26PBH0224H]"
+    },
+    {
+        "cct": "26PBH0208Q",
+        "nombre": "PREPARATORIA ESPINOSA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4147418",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "PREPARATORIA ESPINOSA (CAJEME) [26PBH0208Q]"
+    },
+    {
+        "cct": "26PCB0017E",
+        "nombre": "PREPARATORIA GRIMAC",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3134156",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA GRIMAC (NOGALES) [26PCB0017E]"
+    },
+    {
+        "cct": "26PBH0184X",
+        "nombre": "PREPARATORIA GRIMAC A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3134156",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA GRIMAC A.C. (NOGALES) [26PBH0184X]"
+    },
+    {
+        "cct": "26PBH0069F",
+        "nombre": "PREPARATORIA HERMANOS FLORES MAGON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2221398",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "PREPARATORIA HERMANOS FLORES MAGON (GUAYMAS) [26PBH0069F]"
+    },
+    {
+        "cct": "26PBH0257Z",
+        "nombre": "PREPARATORIA HISPANA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "PREPARATORIA HISPANA (GUAYMAS) [26PBH0257Z]"
+    },
+    {
+        "cct": "26PBH0259X",
+        "nombre": "PREPARATORIA HISPANA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 4353844",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA HISPANA (HERMOSILLO) [26PBH0259X]"
+    },
+    {
+        "cct": "26PBH0258Y",
+        "nombre": "PREPARATORIA HISPANA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA HISPANA (NOGALES) [26PBH0258Y]"
+    },
+    {
+        "cct": "26PBH0256Z",
+        "nombre": "PREPARATORIA HISPANA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01638",
+        "localidad": "PUERTO PEÑASCO",
+        "municipio": "PUERTO PEÑASCO",
+        "label": "PREPARATORIA HISPANA (PUERTO PEÑASCO) [26PBH0256Z]"
+    },
+    {
+        "cct": "26PBH0034Q",
+        "nombre": "PREPARATORIA INSTITUTO LA SALLE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4106885",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "PREPARATORIA INSTITUTO LA SALLE (CAJEME) [26PBH0034Q]"
+    },
+    {
+        "cct": "26SBC0016C",
+        "nombre": "PREPARATORIA JUVENTUD DE AMERICA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01634 1010034",
+        "localidad": "TECORIPA",
+        "municipio": "LA COLORADA",
+        "label": "PREPARATORIA JUVENTUD DE AMERICA (LA COLORADA) [26SBC0016C]"
+    },
+    {
+        "cct": "26PCB0010L",
+        "nombre": "PREPARATORIA KINO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01632 23681",
+        "localidad": "MAGDALENA DE KINO",
+        "municipio": "MAGDALENA",
+        "label": "PREPARATORIA KINO (MAGDALENA) [26PCB0010L]"
+    },
+    {
+        "cct": "26PCB0020S",
+        "nombre": "PREPARATORIA KINO CABORCA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01637 3722434",
+        "localidad": "HEROICA CABORCA",
+        "municipio": "CABORCA",
+        "label": "PREPARATORIA KINO CABORCA (CABORCA) [26PCB0020S]"
+    },
+    {
+        "cct": "26PBH0033R",
+        "nombre": "PREPARATORIA KINO UNIDAD GUAYMAS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2243070",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "PREPARATORIA KINO UNIDAD GUAYMAS (GUAYMAS) [26PBH0033R]"
+    },
+    {
+        "cct": "26PBH0182Z",
+        "nombre": "PREPARATORIA LARREA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2800545",
+        "localidad": "LA VICTORIA",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA LARREA (HERMOSILLO) [26PBH0182Z]"
+    },
+    {
+        "cct": "26PCB0082E",
+        "nombre": "PREPARATORIA LIDHE S.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01645 6880770",
+        "localidad": "HEROICA CIUDAD DE CANANEA",
+        "municipio": "CANANEA",
+        "label": "PREPARATORIA LIDHE S.C. (CANANEA) [26PCB0082E]"
+    },
+    {
+        "cct": "26PBH0233P",
+        "nombre": "PREPARATORIA LOBOS UDS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4155100",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "PREPARATORIA LOBOS UDS (CAJEME) [26PBH0233P]"
+    },
+    {
+        "cct": "26PBH0231R",
+        "nombre": "PREPARATORIA LOBOS UDS",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2800340",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA LOBOS UDS (HERMOSILLO) [26PBH0231R]"
+    },
+    {
+        "cct": "26PCB0037S",
+        "nombre": "PREPARATORIA METROPOLITANA DE CAJEME, S. C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4138708",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "PREPARATORIA METROPOLITANA DE CAJEME, S. C. (CAJEME) [26PCB0037S]"
+    },
+    {
+        "cct": "26PBH0172S",
+        "nombre": "PREPARATORIA MIGUEL CASTILLO OSUNA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01647",
+        "localidad": "ROSARIO",
+        "municipio": "ROSARIO",
+        "label": "PREPARATORIA MIGUEL CASTILLO OSUNA (ROSARIO) [26PBH0172S]"
+    },
+    {
+        "cct": "26PBH0218X",
+        "nombre": "PREPARATORIA MUNICIPAL OMAR OSVALDO ROMO COBARRUVIAS UNIDAD COLOSIO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3151705",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA MUNICIPAL OMAR OSVALDO ROMO COBARRUVIAS UNIDAD COLOSIO (NOGALES) [26PBH0218X]"
+    },
+    {
+        "cct": "26PBH0219W",
+        "nombre": "PREPARATORIA MUNICIPAL OMAR OSVALDO ROMO COVARRUBIAS UNIDAD COLOSIO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3151705",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA MUNICIPAL OMAR OSVALDO ROMO COVARRUBIAS UNIDAD COLOSIO (NOGALES) [26PBH0219W]"
+    },
+    {
+        "cct": "26PBH0216Z",
+        "nombre": "PREPARATORIA MUNICIPAL OMAR OSVALDO ROMO COVARRUVIAS UNIDAD LA MESA",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3151705",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA MUNICIPAL OMAR OSVALDO ROMO COVARRUVIAS UNIDAD LA MESA (NOGALES) [26PBH0216Z]"
+    },
+    {
+        "cct": "26PBH0175P",
+        "nombre": "PREPARATORIA RIO COLORADO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5183535",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "PREPARATORIA RIO COLORADO (SAN LUIS RIO COLORADO) [26PBH0175P]"
+    },
+    {
+        "cct": "26PBH0244V",
+        "nombre": "PREPARATORIA SANTA FE",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01642 4229637",
+        "localidad": "NAVOJOA",
+        "municipio": "NAVOJOA",
+        "label": "PREPARATORIA SANTA FE (NAVOJOA) [26PBH0244V]"
+    },
+    {
+        "cct": "26PBH0163K",
+        "nombre": "PREPARATORIA UNEPROP",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2807080",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA UNEPROP (HERMOSILLO) [26PBH0163K]"
+    },
+    {
+        "cct": "26PBH0176O",
+        "nombre": "PREPARATORIA UNIVERSIDAD UNILIDER",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2157997",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "PREPARATORIA UNIVERSIDAD UNILIDER (HERMOSILLO) [26PBH0176O]"
+    },
+    {
+        "cct": "26PBH0204U",
+        "nombre": "PREPARATORIA UNO NOGALES SONORA A.C.",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 1041443",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "PREPARATORIA UNO NOGALES SONORA A.C. (NOGALES) [26PBH0204U]"
+    },
+    {
+        "cct": "26ETC0001N",
+        "nombre": "PROF. E ING. CARLOS RENE LEYVA BARRERA",
+        "nivel": "BACHILLERATO TECNICO",
+        "telefono": "01647 4240108",
+        "localidad": "BACAME NUEVO",
+        "municipio": "ETCHOJOA",
+        "label": "PROF. E ING. CARLOS RENE LEYVA BARRERA (ETCHOJOA) [26ETC0001N]"
+    },
+    {
+        "cct": "26PBH0116Z",
+        "nombre": "SISTEMA EDUCATIVO MUÑOZ",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01637 3721987",
+        "localidad": "HEROICA CABORCA",
+        "municipio": "CABORCA",
+        "label": "SISTEMA EDUCATIVO MUÑOZ (CABORCA) [26PBH0116Z]"
+    },
+    {
+        "cct": "26PBH3891U",
+        "nombre": "UNIVERSIDAD ANAHUAC, BACHILLERATO CERVINO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2214081",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "UNIVERSIDAD ANAHUAC, BACHILLERATO CERVINO (GUAYMAS) [26PBH3891U]"
+    },
+    {
+        "cct": "26PBH3408I",
+        "nombre": "UNIVERSIDAD ANAHUAC, BACHILLERATO IRLANDES HERMOSILLO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2850565",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "UNIVERSIDAD ANAHUAC, BACHILLERATO IRLANDES HERMOSILLO (HERMOSILLO) [26PBH3408I]"
+    },
+    {
+        "cct": "26PBH0060O",
+        "nombre": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2231313",
+        "localidad": "EMPALME",
+        "municipio": "EMPALME",
+        "label": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL (EMPALME) [26PBH0060O]"
+    },
+    {
+        "cct": "26PBH0076P",
+        "nombre": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01622 2221303",
+        "localidad": "HEROICA GUAYMAS",
+        "municipio": "GUAYMAS",
+        "label": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL (GUAYMAS) [26PBH0076P]"
+    },
+    {
+        "cct": "26PBH0080B",
+        "nombre": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2170849",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL (HERMOSILLO) [26PBH0080B]"
+    },
+    {
+        "cct": "26PBH0070V",
+        "nombre": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01631 3142198",
+        "localidad": "HEROICA NOGALES",
+        "municipio": "NOGALES",
+        "label": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL (NOGALES) [26PBH0070V]"
+    },
+    {
+        "cct": "26PBH0063L",
+        "nombre": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01653 5350029",
+        "localidad": "SAN LUIS RIO COLORADO",
+        "municipio": "SAN LUIS RIO COLORADO",
+        "label": "UNIVERSIDAD DEL DESARROLLO PROFESIONAL (SAN LUIS RIO COLORADO) [26PBH0063L]"
+    },
+    {
+        "cct": "26PBH3596S",
+        "nombre": "UNIVERSIDAD DEL VALLE DE MEXICO CAMPUS HERMOSILLO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2891300",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "UNIVERSIDAD DEL VALLE DE MEXICO CAMPUS HERMOSILLO (HERMOSILLO) [26PBH3596S]"
+    },
+    {
+        "cct": "26PBH3597R",
+        "nombre": "UNIVERSIDAD TECMILENIO CIUDAD OBREGON",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01644 4137720",
+        "localidad": "CIUDAD OBREGON",
+        "municipio": "CAJEME",
+        "label": "UNIVERSIDAD TECMILENIO CIUDAD OBREGON (CAJEME) [26PBH3597R]"
+    },
+    {
+        "cct": "26PBH3648H",
+        "nombre": "UNIVERSIDAD TECMILENIO HERMOSILLO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 1090450",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "UNIVERSIDAD TECMILENIO HERMOSILLO (HERMOSILLO) [26PBH3648H]"
+    },
+    {
+        "cct": "26PBH0005V",
+        "nombre": "UNIVERSITARIA KINO",
+        "nivel": "BACHILLERATO GENERAL",
+        "telefono": "01662 2590813",
+        "localidad": "HERMOSILLO",
+        "municipio": "HERMOSILLO",
+        "label": "UNIVERSITARIA KINO (HERMOSILLO) [26PBH0005V]"
+    }
+]

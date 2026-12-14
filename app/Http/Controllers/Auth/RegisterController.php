@@ -55,8 +55,8 @@ class RegisterController extends Controller
     public function showRegistrationForm()
     {
         $evento = \App\Evento::first();
-        if ($evento && !$evento->activo) {
-            return redirect('/')->with('notification_mal', 'El periodo de registro oficial ha concluido. Consulta el aviso oficial en la página principal.');
+        if ($evento && !$evento->estaActiva()) {
+            return redirect('/')->with('notification_mal', 'El periodo de registro oficial ha concluido o aún no inicia. Consulta el aviso oficial en la página principal.');
         }
         return view('auth.register');
     }
@@ -70,8 +70,8 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $evento = \App\Evento::first();
-        if ($evento && !$evento->activo) {
-            return redirect('/')->with('notification_mal', 'El periodo de registro oficial ha concluido. No se aceptan nuevas solicitudes.');
+        if ($evento && !$evento->estaActiva()) {
+            return redirect('/')->with('notification_mal', 'El periodo de registro oficial ha concluido o aún no inicia. No se aceptan nuevas solicitudes.');
         }
 
         $this->validator($request->all())->validate();

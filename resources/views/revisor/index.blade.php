@@ -34,21 +34,27 @@
                 </div>
             @endif
 
-            <!-- Tarjeta de Control Operativo de Convocatoria (Apertura / Cierre) -->
-            <div class="card elevation-2 mb-4 {{ (isset($eventoGlobal) && $eventoGlobal->activo) ? 'card-outline card-success' : 'card-outline card-danger' }}">
+            @if(auth('revisor')->user() && auth('revisor')->user()->esAdministrador())
+            @php
+                $convocatoriaAbierta = isset($eventoGlobal) && $eventoGlobal->estaActiva();
+            @endphp
+            <!-- Tarjeta de Control Operativo de Convocatoria (Apertura / Cierre Manual y por Fechas) -->
+            <div class="card elevation-2 mb-4 {{ $convocatoriaAbierta ? 'card-outline card-success' : 'card-outline card-danger' }}">
                 <div class="card-header bg-white py-3">
                     <div class="d-flex justify-content-between align-items-center flex-wrap">
                         <div class="d-flex align-items-center mb-2 mb-md-0">
-                            <i class="fas fa-power-off mr-2 fa-lg {{ (isset($eventoGlobal) && $eventoGlobal->activo) ? 'text-success' : 'text-danger' }}"></i>
+                            <i class="fas fa-power-off mr-2 fa-lg {{ $convocatoriaAbierta ? 'text-success' : 'text-danger' }}"></i>
                             <div>
                                 <h3 class="card-title font-weight-bold text-dark mb-0" style="font-size: 1.15rem;">
                                     Control de Convocatoria / Estado del Concurso
                                 </h3>
-                                <small class="text-muted d-block">Gestiona la disponibilidad del registro público sin necesidad de modificar código en el servidor.</small>
+                                <small class="text-muted d-block">
+                                    {{ isset($eventoGlobal) ? $eventoGlobal->motivoEstado() : 'Gestiona la disponibilidad del registro público.' }}
+                                </small>
                             </div>
                         </div>
                         <div>
-                            @if(isset($eventoGlobal) && $eventoGlobal->activo)
+                            @if($convocatoriaAbierta)
                                 <span class="badge badge-success px-3 py-2 font-weight-bold shadow-sm" style="font-size: 0.95rem;">
                                     <i class="fas fa-check-circle mr-1"></i> ABIERTA • Recibiendo Solicitudes
                                 </span>
@@ -61,22 +67,22 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="row align-items-center">
+                    <div class="row">
                         <div class="col-lg-6 border-right">
                             <h6 class="font-weight-bold text-dark mb-2">
-                                <i class="fas fa-toggle-on mr-1 text-primary"></i> Interruptor de Apertura / Cierre
+                                <i class="fas fa-toggle-on mr-1 text-primary"></i> Interruptor Manual de Apertura / Cierre
                             </h6>
                             <p class="text-muted small mb-3">
-                                @if(isset($eventoGlobal) && $eventoGlobal->activo)
-                                    Al <strong>cerrar la convocatoria</strong>, la página principal ocultará los enlaces de registro y mostrará el aviso oficial de clausura. Los aspirantes inscritos podrán seguir ingresando a consultar y descargar su credencial oficial.
+                                @if($convocatoriaAbierta)
+                                    Al <strong>cerrar la convocatoria</strong>, la página principal ocultará los enlaces de registro y mostrará el aviso oficial de clausura. Los aspirantes inscritos podrán seguir ingresando a consultar y descargar su pase.
                                 @else
-                                    La convocatoria se encuentra actualmente <strong>cerrada</strong>. Puedes reabrirla en cualquier momento para volver a recibir inscripciones en el portal público.
+                                    La convocatoria se encuentra actualmente <strong>cerrada</strong>. Puedes reabrirla manualmente en cualquier momento.
                                 @endif
                             </p>
 
                             <form action="{{ route('revisores.toggle-convocatoria') }}" method="POST" class="d-inline">
                                 @csrf
-                                @if(isset($eventoGlobal) && $eventoGlobal->activo)
+                                @if($convocatoriaAbierta)
                                     <button type="submit" class="btn btn-outline-danger font-weight-bold shadow-sm px-4" onclick="return confirm('¿Confirmas que deseas CERRAR la convocatoria? Los aspirantes ya no podrán registrarse en la plataforma.');">
                                         <i class="fas fa-ban mr-1"></i> Cerrar Convocatoria Ahora
                                     </button>
@@ -90,6 +96,44 @@
                             <a href="{{ url('/') }}" target="_blank" class="btn btn-outline-secondary font-weight-bold ml-2 shadow-sm">
                                 <i class="fas fa-external-link-alt mr-1"></i> Previsualizar Portal Público
                             </a>
+
+                            <hr class="my-3">
+
+                            <h6 class="font-weight-bold text-dark mb-2">
+                                <i class="fas fa-calendar-alt mr-1 text-success"></i> Programación Automática por Fechas y Hora (Opcional)
+                            </h6>
+                            <form action="{{ route('revisores.actualizar-fechas-convocatoria') }}" method="POST">
+                                @csrf
+                                <div class="row">
+                                    <div class="col-sm-7 form-group mb-2">
+                                        <label class="small font-weight-bold text-muted mb-1">Fecha de Apertura (Opcional)</label>
+                                        <input type="date" name="fecha_apertura" class="form-control form-control-sm" value="{{ optional(optional($eventoGlobal)->fecha_apertura)->format('Y-m-d') }}">
+                                    </div>
+                                    <div class="col-sm-5 form-group mb-2">
+                                        <label class="small font-weight-bold text-muted mb-1">Hora Apertura (Opcional)</label>
+                                        <input type="time" name="hora_apertura" class="form-control form-control-sm" value="{{ (isset($eventoGlobal) && $eventoGlobal->hora_apertura) ? substr($eventoGlobal->hora_apertura, 0, 5) : '' }}">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-7 form-group mb-2">
+                                        <label class="small font-weight-bold text-muted mb-1">Fecha de Cierre <span class="text-danger">*</span></label>
+                                        <input type="date" name="fecha_cierre" class="form-control form-control-sm" value="{{ optional(optional($eventoGlobal)->fecha_cierre)->format('Y-m-d') ?? '2026-05-01' }}" required>
+                                    </div>
+                                    <div class="col-sm-5 form-group mb-2">
+                                        <label class="small font-weight-bold text-muted mb-1">Hora Cierre (Opcional)</label>
+                                        <input type="time" name="hora_cierre" class="form-control form-control-sm" value="{{ (isset($eventoGlobal) && $eventoGlobal->hora_cierre) ? substr($eventoGlobal->hora_cierre, 0, 5) : '' }}">
+                                    </div>
+                                </div>
+                                <div class="custom-control custom-checkbox mb-2">
+                                    <input type="checkbox" class="custom-control-input" id="usar_fechas_programadas" name="usar_fechas_programadas" value="1" {{ optional($eventoGlobal)->usar_fechas_programadas ? 'checked' : '' }}>
+                                    <label class="custom-control-label small font-weight-bold text-dark" for="usar_fechas_programadas">
+                                        Activar apertura y cierre automático según estas fechas y horas (si no eliges hora, aplica todo el día)
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-success btn-sm font-weight-bold shadow-sm px-3">
+                                    <i class="fas fa-calendar-check mr-1"></i> Guardar Programación de Fechas
+                                </button>
+                            </form>
                         </div>
 
                         <div class="col-lg-6 mt-3 mt-lg-0">
@@ -99,7 +143,7 @@
                             <form action="{{ route('revisores.actualizar-mensaje-cierre') }}" method="POST">
                                 @csrf
                                 <div class="form-group mb-2">
-                                    <textarea name="mensaje_cierre" class="form-control" rows="3" placeholder="Mensaje que verán los visitantes cuando la convocatoria esté cerrada...">{{ optional($eventoGlobal)->mensaje_cierre ?? 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.' }}</textarea>
+                                    <textarea name="mensaje_cierre" class="form-control" rows="6" placeholder="Mensaje que verán los visitantes cuando la convocatoria esté cerrada...">{{ optional($eventoGlobal)->mensaje_cierre ?? 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.' }}</textarea>
                                 </div>
                                 <div class="text-right">
                                     <button type="submit" class="btn btn-primary btn-sm font-weight-bold shadow-sm px-3">
@@ -111,6 +155,7 @@
                     </div>
                 </div>
             </div>
+            @endif
 
             <!-- 4 Tarjetas de Métricas Principales (Small Boxes) -->
             <div class="row">

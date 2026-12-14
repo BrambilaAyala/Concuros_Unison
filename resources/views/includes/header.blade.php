@@ -27,7 +27,13 @@
         <div class="col-md-10 col-sm-10 col-xs-10 ban-tit">
             <h1 id="tit" style="text-align: left;">LV Concurso Regional de Física y Matemáticas</h1>
             <h2 id="sub" style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Departamento de Física y Departamento de Matemáticas</h2>
-            <h4 style="text-align: left; color: #004990;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cierre de inscripciones: <strong>1 de mayo de 2026</strong></h4>
+            @php
+                $fechaCierreHeader = ($eventoGlobal && $eventoGlobal->fecha_cierre)
+                    ? $eventoGlobal->fecha_cierre->locale('es')->isoFormat('D [de] MMMM [de] YYYY')
+                      . ($eventoGlobal->hora_cierre ? ' (' . substr($eventoGlobal->hora_cierre, 0, 5) . ' hrs)' : '')
+                    : '1 de mayo de 2026';
+            @endphp
+            <h4 style="text-align: left; color: #004990;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cierre de inscripciones: <strong>{{ $fechaCierreHeader }}</strong></h4>
         </div>
     </div>
 </div>
@@ -49,7 +55,7 @@
             <ul class="navbar-nav mr-auto">
                 <!-- Authentication Links -->
                 @guest
-                    @if (Route::has('register') && (!isset($eventoGlobal) || $eventoGlobal->activo))
+                    @if (Route::has('register') && (!isset($eventoGlobal) || $eventoGlobal->estaActiva()))
                         <li class="nav-item">
                             <a class="txt-brand" id="tab-register" href="{{ route('register') }}">{{ __('Registro') }}</a>
                         </li>

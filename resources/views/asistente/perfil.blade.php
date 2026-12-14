@@ -42,9 +42,9 @@
                 @if (Auth::user()->folio && optional(optional(Auth::user()->documentos)->validaciones()->latest()->first())->estado == "Aprobado")
                     <div class="my-3 p-3 bg-light border border-success rounded text-center shadow-sm">
                         <h5 class="text-success font-weight-bold mb-2">¡Inscripción Acreditada Exitosamente!</h5>
-                        <p class="mb-2 text-dark" style="font-size: 16px;">Ya puedes consultar y descargar tu Credencial Oficial y Pase de Acceso con Código QR para el día del examen.</p>
+                        <p class="mb-2 text-dark" style="font-size: 16px;">Ya puedes consultar y descargar tu Identificación de Pase de Examen con Código QR para el día del examen.</p>
                         <a href="{{ route('asistentes.credencial') }}" class="btn btn-success btn-lg font-weight-bold shadow-sm">
-                            📇 Ver y Descargar mi Credencial Oficial
+                            📇 Ver y Descargar Identificación de Pase de Examen
                         </a>
                     </div>
                 @endif
@@ -101,6 +101,24 @@
                                 <div class="col-md-6 mb-1">
                                     <strong>Escuela:</strong> {{ Auth::user()->asesor->escuela_origen ?? Auth::user()->escuela_origen }}
                                 </div>
+                            </div>
+                        </div>
+                    @elseif (!Auth::user()->tiene_asesor && (Auth::user()->telefono_alternativo || Auth::user()->correo_alternativo))
+                        <div class="my-3 p-3 bg-light border border-secondary rounded">
+                            <h5 class="text-dark font-weight-bold mb-2" style="font-size: 19px;">
+                                <i class="fas fa-phone-alt mr-1 text-info"></i> Contacto Alternativo (Sin Tutor)
+                            </h5>
+                            <div class="row" style="font-size: 17px;">
+                                @if(Auth::user()->telefono_alternativo)
+                                    <div class="col-md-6 mb-1">
+                                        <strong>Teléfono alternativo / escuela:</strong> {{ Auth::user()->telefono_alternativo }}
+                                    </div>
+                                @endif
+                                @if(Auth::user()->correo_alternativo)
+                                    <div class="col-md-6 mb-1">
+                                        <strong>Correo alternativo:</strong> {{ Auth::user()->correo_alternativo }}
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     @endif

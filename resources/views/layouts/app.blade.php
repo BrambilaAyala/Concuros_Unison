@@ -27,6 +27,8 @@
     <link href="/css/header.css" rel="stylesheet">
     <link href="/css/registro_login.css" rel="stylesheet">
     <link href="/css/croppie.css" rel="stylesheet">
+    <link href="/css/admin/all.min.css" rel="stylesheet">
+    @stack('styles')
 </head>
 <body>
     <div id="app">
@@ -69,7 +71,7 @@
     </script>
     <script>
         $('#form_edit_asistente').submit(function(e) {
-          if ($('input[type=checkbox]:checked').length === 0) {
+          if ($('.tabla-cursos input[type=checkbox]:checked').length === 0) {
             e.preventDefault();
             alert('Debe seleccionar al menos un valor dentro de la tabla que contiene los concursos para continuar.');
             return false;
@@ -121,6 +123,10 @@
             }).then(function(response){
                 $('#image_croped').val(response);
                 $('#crop_status').fadeIn();
+                if ($('#preview_foto_recortada').length > 0) {
+                    $('#preview_foto_recortada').attr('src', response);
+                    $('#preview_foto_wrapper').fadeIn();
+                }
                 $('#foto_asistente').removeAttr('required');
                 $('#uploadimageModal').modal('hide');
             })
@@ -128,7 +134,7 @@
     
     });  
     </script>
-    
+    @stack('scripts')
 </body>
 
 </html>

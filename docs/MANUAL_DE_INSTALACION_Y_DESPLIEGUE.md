@@ -167,7 +167,7 @@ php artisan key:generate
    ```sql
    CREATE DATABASE sicrefym CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
-2. Ejecute las migraciones de Laravel para crear las tablas:
+2. Ejecute las migraciones de Laravel para crear y actualizar todas las tablas (incluyendo control por fecha/hora de convocatoria, roles `Administrador`/`Revisor`/`Credencializacion`, catálogo CCT de escuelas y tutor opcional):
    ```bash
    php artisan migrate
    ```
@@ -179,7 +179,8 @@ php artisan db:seed
 ```
 
 > [!NOTE]  
-> Esto cargará automáticamente los registros base en las tablas `concursos`, `revisores` y `validacion_definiciones`.
+> Esto cargará automáticamente los registros base en las tablas `concursos`, `revisores` y `validacion_definiciones`. Además, la migración de roles asigna el nivel `Administrador` a `admin@unison.mx`, desde donde se pueden crear cuentas de `Revisor` y `Credencializacion` en la sección **Usuarios y Roles**.
+> Verifique también que existan los recursos estáticos locales [escuelas_sonora.json](/public/data/escuelas_sonora.json) y [qrcode.min.js](/public/js/qrcode.min.js).
 
 ### 3.8. Enlace Simbólico de Almacenamiento
 Para que las fotografías y credenciales escolares almacenadas en `storage/app/public/` sean accesibles desde el navegador mediante `/storage/...`, es **estrictamente obligatorio** crear el enlace simbólico:
@@ -199,28 +200,41 @@ chown -R www-data:www-data storage bootstrap/cache
 
 ## 4. Configuración del Servicio de Correos
 
-### Opción A: Modo Pruebas / Desarrollo Local (Recomendado sin servidor SMTP)
+### Opción A: Modo Pruebas / Desarrollo Local (`APP_DEBUG=true` + `MAIL_MAILER=log`)
 En el archivo `.env`:
 ```env
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
 MAIL_MAILER=log
 ```
-Todos los correos emitidos por el sistema (aprobación, rechazo, folios, restablecimiento de contraseña) se escribirán en texto plano dentro del archivo:  
-📁 `storage/logs/laravel.log`.
+* Todos los correos emitidos por el sistema (verificación, aprobación, rechazo, folios, restablecimiento de contraseña) se escribirán completos en: 📁 `storage/logs/laravel.log`.
+* Además, al mantener `APP_DEBUG=true`, la pantalla de verificación muestra el recuadro **"Modo Local / Desarrollo detectado"** con el botón directo para confirmar correos de prueba con un clic.
 
-### Opción B: Modo Producción (Servidor SMTP Institucional UNISON)
-Configure en el `.env`:
+### Opción B: Modo Producción (Servidor Oficial UNISON - `registro.mat.uson.mx`)
+Configure en el `.env` del servidor de producción:
 ```env
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=http://registro.mat.uson.mx
+
 MAIL_MAILER=smtp
-MAIL_HOST=smtp.unison.mx
-MAIL_PORT=587
-MAIL_USERNAME=concurso.fismat@unison.mx
-MAIL_PASSWORD=tu_password_seguro
-MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=concurso.fismat@unison.mx
-MAIL_FROM_NAME="Comité Organizador CRFyM - UNISON"
+MAIL_HOST=mail.mat.uson.mx
+MAIL_PORT=25
+MAIL_USERNAME=noreply@mat.uson.mx
+MAIL_PASSWORD=COMIL781A
+MAIL_ENCRYPTION=null
+MAIL_FROM_ADDRESS=noreply@mat.uson.mx
+MAIL_FROM_NAME="Universidad de Sonora"
+```
+Tras modificar `.env`, limpie la caché de configuración y verifique el despacho ejecutando:
+```bash
+php artisan config:clear
+php artisan mail:test correo_de_prueba@unison.mx
 ```
 > [!NOTE]  
-> El 'Modo de Prueba' es cuando no estas conectado a la red de Unison. Cuando se conecte a la red de Unison, cambiar el '.env', para el 'Modo de Produccion'.
+> El servidor institucional `mail.mat.uson.mx` (puerto 25) solo autoriza reenvío (*relay*) hacia dominios externos (`@unison.mx`, `@outlook.com`, `@gmail.com`) desde las direcciones IP de servidores autorizados en `mynetworks` (como el servidor de producción `registro.mat.uson.mx`), bloqueando el relay desde equipos en redes Wi-Fi (`10.10.x.x`) o redes domésticas. Por ello, en desarrollo local en laptop se debe mantener `MAIL_MAILER=log`.
 ---
 
 ## 5. Despliegue y Ejecución
@@ -290,6 +304,12 @@ sudo systemctl restart apache2
 * **Causa:** Las sesiones de los guards `web` y `revisor` se encontraban entrelazadas en middleware previo.
 * **Solución:**
   Se solucionó con el middleware actualizado `RedirectIfAuthenticated.php`. Si ocurre en desarrollo, abra una ventana de incógnito o borre la cookie `sicrefym_session`.
+
+### Error 5: *"554 5.7.1 Relay access denied" al probar correos hacia @unison.mx o @outlook.com*
+* **Causa:** El servidor `mail.mat.uson.mx` rechaza el reenvío hacia correos externos cuando la petición sale de la subred Wi-Fi del campus (`10.10.x.x`) o de una red doméstica, aunque el usuario y contraseña sean válidos.
+* **Solución:**
+  * En entorno local (laptop), utilice `MAIL_MAILER=log` y `APP_DEBUG=true` en `.env` (y ejecute `php artisan config:clear`).
+  * En el servidor oficial de producción (`registro.mat.uson.mx`), cuya IP pertenece al segmento autorizado del Departamento de Matemáticas, configure `MAIL_MAILER=smtp`, `MAIL_ENCRYPTION=null` y valide con `php artisan mail:test`.
 
 > [!NOTE]  
 > Los errores pueden ver variados, estos son los errores mas comunes para este proyecto. Y las soluciones tambien pueden ser variadas, asi que los errores y soluciones pueden no ser iguales a las documentadas.

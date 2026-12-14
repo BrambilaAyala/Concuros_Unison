@@ -20,7 +20,7 @@ class Revisores extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'correo', 'contrasena',
+        'nombre', 'apellido_paterno', 'apellido_materno', 'correo', 'contrasena', 'rol',
     ];
 
     /**
@@ -34,6 +34,32 @@ class Revisores extends Authenticatable
 
     public function getAuthPassword(){       
         return $this->contrasena;     
+    }
+
+    public function esAdministrador(): bool
+    {
+        return strcasecmp((string) $this->rol, 'Administrador') === 0;
+    }
+
+    public function esRevisor(): bool
+    {
+        return strcasecmp((string) $this->rol, 'Revisor') === 0;
+    }
+
+    public function esCredencializacion(): bool
+    {
+        return in_array(mb_strtolower((string) $this->rol), ['credencializacion', 'credencialización', 'visualizador'], true);
+    }
+
+    public function etiquetaRol(): string
+    {
+        if ($this->esAdministrador()) {
+            return 'Administrador';
+        }
+        if ($this->esCredencializacion()) {
+            return 'Credencialización';
+        }
+        return 'Revisor';
     }
     
     public function validaciones(){

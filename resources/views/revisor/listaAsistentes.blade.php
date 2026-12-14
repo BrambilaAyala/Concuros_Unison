@@ -112,14 +112,14 @@
                 </div>
 
                 <div class="card-body table-responsive p-0">
-                    <table class="table table-hover table-striped text-nowrap">
+                    <table class="table table-hover table-striped">
                         <thead class="thead-light">
                             <tr>
                                 <th>Aspirante</th>
-                                <th style="width: 140px;">No. Folio</th>
-                                <th>Concursos Registrados</th>
-                                <th style="width: 130px;">Estatus</th>
-                                <th class="text-center" style="width: 160px;">Acciones</th>
+                                <th style="width: 130px;">No. Folio</th>
+                                <th style="width: 200px;">Concursos Registrados</th>
+                                <th style="width: 120px;">Estatus</th>
+                                <th class="text-center" style="width: 155px;">Acciones</th>
                             </tr>
                         </thead>
                         <tbody id="listaTabla">
@@ -183,19 +183,19 @@
                                         <p class="d-none">{{ $concursosStr }}</p>
                                         @if(count($arrayConcursos) > 0)
                                             @foreach($asistente->concursos as $c)
-                                                <span class="badge badge-info px-2 py-1 mr-1" style="font-size: 0.78rem;">
-                                                    {{ $c->nombre }}
+                                                <span class="badge badge-info px-2 py-1 mr-1 mb-1" style="font-size: 0.76rem;" title="{{ $c->nombre }}">
+                                                    {{ $c->nombreCorto() }}
                                                 </span>
                                             @endforeach
                                         @else
                                             <span class="badge badge-light text-muted border">Sin concursos</span>
                                         @endif
                                     </td>
-                                    <td class="align-middle">
+                                    <td class="align-middle" style="white-space: nowrap;">
                                         <p class="d-none">{{ $estadoStr }}</p>
                                         {!! $estadoBadge !!}
                                     </td>
-                                    <td class="align-middle text-center">
+                                    <td class="align-middle text-center" style="white-space: nowrap;">
                                         <button value="{{ $asistente->id }}" type="button" class="btn btn-info btn-sm font-weight-bold shadow-sm botonInfo mr-1" data-toggle="modal" data-target="#staticBackdrop" title="Ver ficha y documentos">
                                             <i class="fas fa-eye mr-1"></i> Ficha
                                         </button>
@@ -289,7 +289,7 @@
 
                             <div id="seccionAsesor" class="row mt-2 pt-2 border-top" style="display:none;">
                                 <div class="col-12">
-                                    <label class="text-muted text-uppercase mb-1" style="font-size: 0.75rem;">
+                                    <label id="lblAsesorTitulo" class="text-muted text-uppercase mb-1" style="font-size: 0.75rem;">
                                         <i class="fas fa-chalkboard-teacher text-primary mr-1"></i> Maestro Asesor / Tutor
                                     </label>
                                     <div class="small p-2 bg-light rounded border">

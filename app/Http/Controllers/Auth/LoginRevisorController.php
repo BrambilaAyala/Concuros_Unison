@@ -63,6 +63,10 @@ class LoginRevisorController extends Controller
             return redirect()->back()->withInput()->withErrors($val->errors());
         }else{
             if (Auth::guard('revisor')->attempt(['correo' => $request->get('correo'), 'password' => $request->get('contrasena')])) {
+                $revisorUser = Auth::guard('revisor')->user();
+                if ($revisorUser && $revisorUser->esCredencializacion()) {
+                    return redirect()->route('revisores.lista-inscritos');
+                }
                 return redirect()->intended('revisores');
             }else{
                 return back()->withErrors(['contrasena' => trans('auth.password')])->withInput(request(['contrasena']));

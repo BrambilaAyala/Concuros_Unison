@@ -101,6 +101,8 @@ class DocumentosController extends Controller
         }
 
         $val = Validator::make($request->all(),[
+            'concurso' => ['required', 'array', 'min:1'],
+            'concurso.*' => ['required', 'digits_between:1,3'],
             'image_croped' => ['sometimes', 'nullable', 'min:500'],
             'foto_asistente' => ['sometimes', 'nullable'],
             //'acta_asistente' => ['sometimes', 'file', 'image', 'mimes:jpeg,png,jpg'],

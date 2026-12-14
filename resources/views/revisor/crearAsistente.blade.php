@@ -105,8 +105,15 @@
 
                         <div class="row">
                             <div class="col-md-12 form-group">
-                                <label for="escuela_origen">Escuela / Preparatoria de Origen <span class="text-danger">*</span></label>
-                                <input type="text" name="escuela_origen" id="escuela_origen" class="form-control" value="{{ old('escuela_origen') }}" placeholder="Ej. Cobach Plantel Reforma" required>
+                                <label>Escuela / Preparatoria de Origen <span class="text-danger">*</span></label>
+                                @include('includes.school_selector', [
+                                    'fieldName' => 'escuela_origen',
+                                    'cctFieldName' => 'escuela_cct',
+                                    'selectedSchool' => old('escuela_origen', ''),
+                                    'selectedCct' => old('escuela_cct', ''),
+                                    'selectorUid' => 'crear_escuela',
+                                    'isRequired' => true,
+                                ])
                             </div>
                         </div>
 
@@ -136,33 +143,62 @@
                             3. Maestro Asesor o Tutor Escolar <span class="text-muted font-weight-normal">(Opcional)</span>
                         </h5>
 
-                        <div class="row">
-                            <div class="col-md-4 form-group">
-                                <label for="asesor_nombre">Nombre(s) del Asesor</label>
-                                <input type="text" name="asesor_nombre" id="asesor_nombre" class="form-control" value="{{ old('asesor_nombre') }}" placeholder="Nombre(s) del profesor">
+                        @php
+                            $tieneAsesorManual = old('tiene_asesor', '1');
+                        @endphp
+                        <div class="form-group bg-light p-2 px-3 rounded border mb-3">
+                            <div class="custom-control custom-radio custom-control-inline mr-3">
+                                <input type="radio" id="manual_asesor_si" name="tiene_asesor" value="1" class="custom-control-input" {{ $tieneAsesorManual == '1' ? 'checked' : '' }} onchange="toggleAsesorManual()">
+                                <label class="custom-control-label font-weight-bold text-success" for="manual_asesor_si">Cuenta con Tutor / Asesor</label>
                             </div>
-                            <div class="col-md-4 form-group">
-                                <label for="asesor_apellido_paterno">Apellido Paterno</label>
-                                <input type="text" name="asesor_apellido_paterno" id="asesor_apellido_paterno" class="form-control" value="{{ old('asesor_apellido_paterno') }}" placeholder="Primer apellido">
-                            </div>
-                            <div class="col-md-4 form-group">
-                                <label for="asesor_apellido_materno">Apellido Materno</label>
-                                <input type="text" name="asesor_apellido_materno" id="asesor_apellido_materno" class="form-control" value="{{ old('asesor_apellido_materno') }}" placeholder="Segundo apellido">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" id="manual_asesor_no" name="tiene_asesor" value="0" class="custom-control-input" {{ $tieneAsesorManual == '0' ? 'checked' : '' }} onchange="toggleAsesorManual()">
+                                <label class="custom-control-label font-weight-bold text-secondary" for="manual_asesor_no">Sin Tutor (Contacto alternativo)</label>
                             </div>
                         </div>
 
-                        <div class="row">
-                            <div class="col-md-4 form-group">
-                                <label for="asesor_correo">Correo del Asesor</label>
-                                <input type="email" name="asesor_correo" id="asesor_correo" class="form-control" value="{{ old('asesor_correo') }}" placeholder="asesor@ejemplo.com">
+                        <div id="bloque_manual_asesor_si" style="display: {{ $tieneAsesorManual == '1' ? 'block' : 'none' }};">
+                            <div class="row">
+                                <div class="col-md-4 form-group">
+                                    <label for="asesor_nombre">Nombre(s) del Asesor</label>
+                                    <input type="text" name="asesor_nombre" id="asesor_nombre" class="form-control" value="{{ old('asesor_nombre') }}" placeholder="Nombre(s) del profesor">
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label for="asesor_apellido_paterno">Apellido Paterno</label>
+                                    <input type="text" name="asesor_apellido_paterno" id="asesor_apellido_paterno" class="form-control" value="{{ old('asesor_apellido_paterno') }}" placeholder="Primer apellido">
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label for="asesor_apellido_materno">Apellido Materno</label>
+                                    <input type="text" name="asesor_apellido_materno" id="asesor_apellido_materno" class="form-control" value="{{ old('asesor_apellido_materno') }}" placeholder="Segundo apellido">
+                                </div>
                             </div>
-                            <div class="col-md-4 form-group">
-                                <label for="asesor_telefono">Teléfono del Asesor</label>
-                                <input type="text" name="asesor_telefono" id="asesor_telefono" class="form-control" value="{{ old('asesor_telefono') }}" placeholder="10 dígitos">
+
+                            <div class="row">
+                                <div class="col-md-4 form-group">
+                                    <label for="asesor_correo">Correo del Asesor</label>
+                                    <input type="email" name="asesor_correo" id="asesor_correo" class="form-control" value="{{ old('asesor_correo') }}" placeholder="asesor@ejemplo.com">
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label for="asesor_telefono">Teléfono del Asesor</label>
+                                    <input type="text" name="asesor_telefono" id="asesor_telefono" class="form-control" value="{{ old('asesor_telefono') }}" placeholder="10 dígitos">
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label for="asesor_escuela">Escuela del Asesor</label>
+                                    <input type="text" name="asesor_escuela" id="asesor_escuela" class="form-control" value="{{ old('asesor_escuela') }}" placeholder="Dejar vacío si es la misma del alumno">
+                                </div>
                             </div>
-                            <div class="col-md-4 form-group">
-                                <label for="asesor_escuela">Escuela del Asesor</label>
-                                <input type="text" name="asesor_escuela" id="asesor_escuela" class="form-control" value="{{ old('asesor_escuela') }}" placeholder="Dejar vacío si es la misma del alumno">
+                        </div>
+
+                        <div id="bloque_manual_asesor_no" style="display: {{ $tieneAsesorManual == '0' ? 'block' : 'none' }};">
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label for="telefono_alternativo">Segundo Teléfono o Tel. Escuela</label>
+                                    <input type="text" name="telefono_alternativo" id="telefono_alternativo" class="form-control" value="{{ old('telefono_alternativo') }}" placeholder="10 dígitos">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label for="correo_alternativo">Otro Correo Electrónico</label>
+                                    <input type="email" name="correo_alternativo" id="correo_alternativo" class="form-control" value="{{ old('correo_alternativo') }}" placeholder="alternativo@ejemplo.com">
+                                </div>
                             </div>
                         </div>
 
@@ -176,11 +212,19 @@
                                 <label for="foto">Fotografía para credencial (JPG o PNG)</label>
                                 <input type="file" name="foto" id="foto" class="form-control-file border p-2 rounded bg-white" accept="image/png, image/jpeg, image/jpg">
                                 <small class="text-muted">Si no se carga, el sistema usará una imagen provisional que el alumno podrá actualizar.</small>
+                                <div id="preview_foto_wrapper" class="mt-2 p-2 bg-light border rounded text-center" style="display: none; max-width: 190px;">
+                                    <img id="preview_foto_recortada" src="" alt="Vista previa" class="img-thumbnail" style="max-height: 150px;">
+                                    <small id="preview_foto_info" class="d-block text-muted mt-1"></small>
+                                </div>
                             </div>
                             <div class="col-md-6 form-group">
                                 <label for="constancia">Constancia o Credencial Escolar (JPG o PNG)</label>
                                 <input type="file" name="constancia" id="constancia" class="form-control-file border p-2 rounded bg-white" accept="image/png, image/jpeg, image/jpg">
                                 <small class="text-muted">Comprobante de estudios en nivel medio superior.</small>
+                                <div id="preview_constancia_wrapper" class="mt-2 p-2 bg-light border rounded text-center" style="display: none; max-width: 280px;">
+                                    <img id="preview_constancia_img" src="" alt="Vista previa" class="img-fluid rounded border" style="max-height: 180px;">
+                                    <small id="preview_constancia_info" class="d-block text-muted mt-1"></small>
+                                </div>
                             </div>
                         </div>
 
@@ -200,7 +244,13 @@
             </div>
         </div>
     </div>
+    @include('includes.doc_preview_script')
     <script>
+        function toggleAsesorManual() {
+            var si = document.getElementById('manual_asesor_si').checked;
+            document.getElementById('bloque_manual_asesor_si').style.display = si ? 'block' : 'none';
+            document.getElementById('bloque_manual_asesor_no').style.display = si ? 'none' : 'block';
+        }
         function copiarCurpComoPass() {
             var curpVal = document.getElementById('curp').value.trim();
             if (curpVal.length > 0) {

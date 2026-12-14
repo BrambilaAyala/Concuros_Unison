@@ -81,21 +81,46 @@ class RevisoresController extends Controller
 
     public function listaInscritos()
     {
-        $asistentesInscritos = Asistente::with(['documentos.validaciones', 'concursos'])
+        $asistentesInscritos = Asistente::with(['documentos.validaciones', 'concursos', 'asesor'])
             ->whereNotNull('folio')
             ->orderBy('folio', 'asc')
             ->get();
 
         // Si por alguna razón un alumno aprobado no tiene folio aún, incluirlo también
         if ($asistentesInscritos->isEmpty()) {
-            $asistentesInscritos = Asistente::with(['documentos.validaciones', 'concursos'])
+            $asistentesInscritos = Asistente::with(['documentos.validaciones', 'concursos', 'asesor'])
                 ->whereHas('documentos.validaciones', function($q) {
                     $q->where('estado', 'Aprobado');
                 })
                 ->get();
         }
 
-        return view('revisor.listaInscritos', compact('asistentesInscritos'));
+        $concursos = Concursos::all();
+        $escuelasDisponibles = $asistentesInscritos
+            ->pluck('escuela_origen')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values();
+
+        return view('revisor.listaInscritos', compact('asistentesInscritos', 'concursos', 'escuelasDisponibles'));
+    }
+
+    /**
+     * Vista previa de la Identificación de Pase de Examen para Administrador, Revisor y Credencialización
+     * sin requerir sesión del participante.
+     */
+    public function verCredencial(Asistente $asistente)
+    {
+        $validacion = optional(optional($asistente->documentos)->validaciones())->latest()->first();
+        if (!$asistente->folio && (!$validacion || $validacion->estado !== 'Aprobado')) {
+            return redirect()->route('revisores.lista-inscritos')
+                ->with('notification', 'El participante seleccionado aún no cuenta con folio oficial o estado Aprobado.');
+        }
+
+        $concursos = $asistente->concursos;
+        $esVistaAdmin = true;
+        return view('asistente.credencial', compact('asistente', 'concursos', 'validacion', 'esVistaAdmin'));
     }
 
     /**
@@ -167,7 +192,9 @@ class RevisoresController extends Controller
 
     public function storeAsistente(Request $request)
     {
-        $request->validate([
+        $tieneAsesor = $request->input('tiene_asesor', '1') === '1';
+
+        $rules = [
             'nombre' => 'required|string|max:80',
             'apellido_paterno' => 'required|string|max:80',
             'apellido_materno' => 'nullable|string|max:80',
@@ -176,17 +203,22 @@ class RevisoresController extends Controller
             'curp' => 'required|string|max:18',
             'telefono' => 'nullable|numeric',
             'escuela_origen' => 'required|string|max:255',
+            'escuela_cct' => 'nullable|string|max:25',
             'fecha_nacimiento' => 'nullable|date',
             'concursos' => 'required|array|min:1',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
             'constancia' => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
+            'tiene_asesor' => 'nullable|in:0,1',
+            'telefono_alternativo' => 'nullable|string|max:30',
+            'correo_alternativo' => 'nullable|email|max:120',
             'asesor_nombre' => 'nullable|string|max:191',
             'asesor_apellido_paterno' => 'nullable|string|max:191',
             'asesor_apellido_materno' => 'nullable|string|max:191',
             'asesor_correo' => 'nullable|email|max:191',
             'asesor_telefono' => 'nullable|digits:10',
             'asesor_escuela' => 'nullable|string|max:191',
-        ]);
+        ];
+        $request->validate($rules);
 
         $fecha_actual = Carbon::now();
         $fecha_actual->setTimezone('GMT-7');
@@ -205,19 +237,23 @@ class RevisoresController extends Controller
         $asistente->fecha_nacimiento = $request->fecha_nacimiento;
         $asistente->telefono = $request->telefono;
         $asistente->escuela_origen = trim($request->escuela_origen);
+        $asistente->escuela_cct = $request->filled('escuela_cct') ? trim($request->escuela_cct) : null;
+        $asistente->tiene_asesor = $tieneAsesor;
+        $asistente->telefono_alternativo = !$tieneAsesor && $request->filled('telefono_alternativo') ? trim($request->telefono_alternativo) : null;
+        $asistente->correo_alternativo = !$tieneAsesor && $request->filled('correo_alternativo') ? trim($request->correo_alternativo) : null;
         $asistente->email_verified_at = $fecha_actual;
         $asistente->fecha_registro_aceptado = $fecha_actual->format('d_M_Y , g:ia');
         $asistente->save();
 
         // Guardar Asesor si se proporcionó información en el registro manual
-        if (!empty($request->asesor_nombre) && !empty($request->asesor_apellido_paterno)) {
+        if ($tieneAsesor && !empty($request->asesor_nombre) && !empty($request->asesor_apellido_paterno)) {
             $escuelaAsesor = !empty($request->asesor_escuela) ? trim($request->asesor_escuela) : trim($request->escuela_origen);
             $asistente->asesor()->create([
                 'nombre' => trim($request->asesor_nombre),
                 'apellido_paterno' => trim($request->asesor_apellido_paterno),
                 'apellido_materno' => trim($request->asesor_apellido_materno),
                 'correo_electronico' => trim($request->asesor_correo ?? ''),
-                'telefono' => $request->asesor_telefono,
+                'telefono' => $request->asesor_telefono ?: 0,
                 'escuela_origen' => $escuelaAsesor,
             ]);
         }
@@ -321,6 +357,132 @@ class RevisoresController extends Controller
         return json_encode($data);
     }
 
+    /**
+     * Formulario exclusivo para que el Administrador edite la inscripción de un participante.
+     */
+    public function editAsistente(Asistente $asistente)
+    {
+        $asistente->load(['concursos', 'asesor', 'documentos']);
+        $concursos = Concursos::all();
+        $concursosIds = $asistente->concursos->pluck('id')->toArray();
+
+        return view('revisor.editarAsistente', compact('asistente', 'concursos', 'concursosIds'));
+    }
+
+    /**
+     * Guarda los cambios de la inscripción de un participante editados por el Administrador.
+     */
+    public function updateAsistente(Request $request, Asistente $asistente)
+    {
+        $tieneAsesor = $request->input('tiene_asesor', '1') === '1';
+
+        $rules = [
+            'nombre' => 'required|string|max:80',
+            'apellido_paterno' => 'required|string|max:80',
+            'apellido_materno' => 'nullable|string|max:80',
+            'correo_electronico' => 'required|email|max:80|unique:asistentes,correo_electronico,' . $asistente->id,
+            'curp' => 'required|string|max:18',
+            'fecha_nacimiento' => 'nullable|date',
+            'telefono' => 'nullable|numeric',
+            'escuela_origen' => 'required|string|max:255',
+            'escuela_cct' => 'nullable|string|max:25',
+            'folio' => 'nullable|string|max:20',
+            'concursos' => 'required|array|min:1',
+            'tiene_asesor' => 'nullable|in:0,1',
+            'telefono_alternativo' => 'nullable|string|max:30',
+            'correo_alternativo' => 'nullable|email|max:120',
+            'asesor_nombre' => 'nullable|string|max:191',
+            'asesor_apellido_paterno' => 'nullable|string|max:191',
+            'asesor_apellido_materno' => 'nullable|string|max:191',
+            'asesor_correo' => 'nullable|email|max:191',
+            'asesor_telefono' => 'nullable|digits:10',
+            'asesor_escuela' => 'nullable|string|max:191',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
+            'constancia' => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
+        ];
+        $request->validate($rules);
+
+        $asistente->nombre = trim($request->nombre);
+        $asistente->apellido_paterno = trim($request->apellido_paterno);
+        $asistente->apellido_materno = trim($request->apellido_materno);
+        $asistente->correo_electronico = trim($request->correo_electronico);
+        $asistente->curp = strtoupper(trim($request->curp));
+        $asistente->fecha_nacimiento = $request->fecha_nacimiento;
+        $asistente->telefono = $request->telefono;
+        $asistente->escuela_origen = trim($request->escuela_origen);
+        $asistente->escuela_cct = $request->filled('escuela_cct') ? trim($request->escuela_cct) : null;
+        $asistente->tiene_asesor = $tieneAsesor;
+        $asistente->telefono_alternativo = !$tieneAsesor && $request->filled('telefono_alternativo') ? trim($request->telefono_alternativo) : null;
+        $asistente->correo_alternativo = !$tieneAsesor && $request->filled('correo_alternativo') ? trim($request->correo_alternativo) : null;
+
+        if ($request->filled('folio')) {
+            $asistente->folio = trim($request->folio);
+        } elseif ($asistente->folio) {
+            // Si no se editó folio manualmente pero cambió concursos, conservar formato o actualizar si se pidió
+        }
+        $asistente->save();
+
+        // Sincronizar concursos
+        $asistente->concursos()->sync($request->concursos);
+
+        // Si pidió recalcular los dígitos de concurso en el folio
+        if ($request->boolean('recalcular_folio') && $asistente->folio) {
+            $partes = explode('-', $asistente->folio);
+            if (count($partes) === 3) {
+                $cursosFolio = [0, 0, 0];
+                foreach ($request->concursos as $cid) {
+                    if ($cid >= 1 && $cid <= 3) {
+                        $cursosFolio[$cid - 1] = 1;
+                    }
+                }
+                $asistente->folio = $partes[0] . '-' . implode('', $cursosFolio) . '-' . $partes[2];
+                $asistente->save();
+            }
+        }
+
+        // Actualizar o eliminar asesor según tiene_asesor
+        if ($tieneAsesor && $request->filled('asesor_nombre') && $request->filled('asesor_apellido_paterno')) {
+            $escuelaAsesor = $request->filled('asesor_escuela') ? trim($request->asesor_escuela) : $asistente->escuela_origen;
+            $asistente->asesor()->updateOrCreate(
+                ['id_asistente' => $asistente->id],
+                [
+                    'nombre' => trim($request->asesor_nombre),
+                    'apellido_paterno' => trim($request->asesor_apellido_paterno),
+                    'apellido_materno' => trim($request->asesor_apellido_materno),
+                    'correo_electronico' => trim($request->asesor_correo ?? ''),
+                    'telefono' => $request->asesor_telefono ?: 0,
+                    'escuela_origen' => $escuelaAsesor,
+                ]
+            );
+        } elseif (!$tieneAsesor) {
+            $asistente->asesor()->delete();
+        }
+
+        // Actualizar documentos si se adjuntaron nuevos
+        if ($request->hasFile('foto') || $request->hasFile('constancia')) {
+            $fecha_actual = Carbon::now()->setTimezone('GMT-7');
+            $doc = $asistente->documentos()->first() ?: new Documentos(['id_asistente' => $asistente->id, 'acta_asistente' => '']);
+
+            if ($request->hasFile('foto')) {
+                $fotoExt = $request->file('foto')->getClientOriginalExtension();
+                $fotoName = $asistente->curp . '_' . $fecha_actual->format('d_M_Y_His') . '.' . $fotoExt;
+                $request->file('foto')->storeAs('fotos-de-asistentes', $fotoName, 'public');
+                $doc->foto_asistente = "fotos-de-asistentes/$fotoName";
+            }
+            if ($request->hasFile('constancia')) {
+                $constExt = $request->file('constancia')->getClientOriginalExtension();
+                $constName = $asistente->curp . '_' . $fecha_actual->format('d_M_Y_His') . '.' . $constExt;
+                $request->file('constancia')->storeAs('constancias-escuelas', $constName, 'public');
+                $doc->constancia_escuela = "constancias-escuelas/$constName";
+            }
+            $doc->fecha_creacion = $fecha_actual->format('d_M_Y , g:ia');
+            $doc->save();
+        }
+
+        return redirect()->route('revisores.lista-inscritos')
+            ->with('notification', "La inscripción de {$asistente->nombre} {$asistente->apellido_paterno} (Folio: {$asistente->folio}) se actualizó correctamente.");
+    }
+
     public function toggleConvocatoria(Request $request)
     {
         $evento = \App\Evento::first();
@@ -328,16 +490,109 @@ class RevisoresController extends Controller
             $evento = \App\Evento::create([
                 'nombre' => 'LV Concurso Regional de Física y Matemáticas',
                 'edicion' => 'LV (2026)',
+                'fecha_cierre' => Carbon::now()->addMonths(3)->toDateString(),
                 'activo' => true,
+                'usar_fechas_programadas' => false,
                 'mensaje_cierre' => 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.',
             ]);
         }
 
         $evento->activo = !$evento->activo;
+        // El botón manual toma prioridad inmediata sobre la programación automática
+        $evento->usar_fechas_programadas = false;
         $evento->save();
 
         $estado = $evento->activo ? 'ABIERTA (Inscripciones Activas)' : 'CERRADA (Inscripciones Desactivadas)';
-        return redirect()->back()->with('notification', "El estado de la convocatoria ha cambiado: ahora se encuentra {$estado}.");
+        return redirect()->back()->with('notification', "El estado de la convocatoria ha cambiado manualmente: ahora se encuentra {$estado}.");
+    }
+
+    public function actualizarFechasConvocatoria(Request $request)
+    {
+        $request->validate([
+            'fecha_apertura' => 'nullable|date',
+            'hora_apertura' => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
+            'fecha_cierre' => 'required|date|after_or_equal:fecha_apertura',
+            'hora_cierre' => ['nullable', 'regex:/^\d{2}:\d{2}(:\d{2})?$/'],
+        ], [
+            'fecha_cierre.after_or_equal' => 'La fecha de cierre debe ser igual o posterior a la fecha de apertura.',
+        ]);
+
+        $evento = \App\Evento::first();
+        if (!$evento) {
+            $evento = new \App\Evento([
+                'nombre' => 'LV Concurso Regional de Física y Matemáticas',
+                'edicion' => 'LV (2026)',
+                'activo' => true,
+                'mensaje_cierre' => 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.',
+            ]);
+        }
+
+        $evento->fecha_apertura = $request->input('fecha_apertura') ?: null;
+        $evento->hora_apertura = $request->filled('hora_apertura') ? substr($request->input('hora_apertura'), 0, 5) : null;
+        $evento->fecha_cierre = $request->input('fecha_cierre');
+        $evento->hora_cierre = $request->filled('hora_cierre') ? substr($request->input('hora_cierre'), 0, 5) : null;
+        $evento->usar_fechas_programadas = $request->boolean('usar_fechas_programadas');
+        if ($evento->usar_fechas_programadas) {
+            // Al activar programación automática, dejar activo=true para que el rango de fechas decida apertura/cierre
+            $evento->activo = true;
+        }
+        $evento->save();
+
+        $aperturaStr = $evento->fecha_apertura
+            ? $evento->fecha_apertura->format('d/m/Y') . ($evento->hora_apertura ? ' ' . substr($evento->hora_apertura, 0, 5) . ' hrs' : '')
+            : 'Inmediata';
+        $cierreStr = $evento->fecha_cierre->format('d/m/Y') . ($evento->hora_cierre ? ' ' . substr($evento->hora_cierre, 0, 5) . ' hrs' : '');
+
+        $modo = $evento->usar_fechas_programadas
+            ? "Programación automática ACTIVADA ({$aperturaStr} al {$cierreStr})."
+            : "Fechas informativas actualizadas ({$aperturaStr} al {$cierreStr}; modo manual mantenido).";
+
+        return redirect()->back()->with('notification', $modo);
+    }
+
+    public function usuarios()
+    {
+        $usuarios = Revisores::orderBy('id', 'asc')->get();
+        return view('revisor.usuarios', compact('usuarios'));
+    }
+
+    public function storeUsuario(Request $request)
+    {
+        $request->validate([
+            'nombre' => 'required|string|max:120',
+            'apellido_paterno' => 'required|string|max:120',
+            'apellido_materno' => 'nullable|string|max:120',
+            'correo' => 'required|email|max:191|unique:revisores,correo',
+            'contrasena' => 'required|string|min:6',
+            'rol' => 'required|in:Administrador,Revisor,Credencializacion',
+        ]);
+
+        Revisores::create([
+            'nombre' => mb_strtoupper(trim($request->nombre)),
+            'apellido_paterno' => mb_strtoupper(trim($request->apellido_paterno)),
+            'apellido_materno' => mb_strtoupper(trim($request->apellido_materno ?? '')),
+            'correo' => trim($request->correo),
+            'contrasena' => Hash::make($request->contrasena),
+            'rol' => $request->rol,
+        ]);
+
+        return redirect()->route('revisores.usuarios')->with('notification', "Usuario {$request->correo} creado con nivel de acceso {$request->rol}.");
+    }
+
+    public function updateUsuarioRol(Request $request, Revisores $revisor)
+    {
+        $request->validate([
+            'rol' => 'required|in:Administrador,Revisor,Credencializacion',
+        ]);
+
+        if (auth('revisor')->id() === $revisor->id && $request->rol !== 'Administrador') {
+            return redirect()->back()->with('notification_mal', 'No puedes degradar tu propio rol de Administrador mientras tienes la sesión activa.');
+        }
+
+        $revisor->rol = $request->rol;
+        $revisor->save();
+
+        return redirect()->route('revisores.usuarios')->with('notification', "Nivel de acceso actualizado para {$revisor->nombre} ({$revisor->correo}) a {$revisor->etiquetaRol()}.");
     }
 
     public function actualizarMensajeCierre(Request $request)

@@ -41,12 +41,18 @@
 </style>
 
 <div class="container my-4">
-    <!-- Barra superior de acciones para el alumno -->
+    <!-- Barra superior de acciones -->
     <div class="d-flex justify-content-between align-items-center mb-4 no-print flex-wrap gap-2">
         <div>
-            <a href="{{ route('asistentes.index') }}" class="btn btn-outline-secondary">
-                ← Volver a mi Perfil
-            </a>
+            @if(!empty($esVistaAdmin))
+                <a href="{{ route('revisores.lista-inscritos') }}" class="btn btn-outline-secondary">
+                    ← Volver a Inscritos con Folio
+                </a>
+            @else
+                <a href="{{ route('asistentes.index') }}" class="btn btn-outline-secondary">
+                    ← Volver a mi Perfil
+                </a>
+            @endif
         </div>
         <div class="d-flex align-items-center">
             <span class="badge badge-success mr-3 p-2 font-weight-bold" style="font-size: 0.95rem;">
@@ -78,7 +84,7 @@
             </div>
             <div class="mt-2 pt-2 border-top border-primary text-center">
                 <h5 class="mb-0 text-uppercase font-weight-bold text-white tracking-wide" style="font-size: 0.95rem; letter-spacing: 1.5px;">
-                    Credencial Oficial de Participante & Pase de Examen
+                    Identificación de Pase de Examen
                 </h5>
             </div>
         </div>
@@ -159,39 +165,20 @@
                     </div>
                 </div>
 
-                <!-- Código QR Dinámico en SVG -->
+                <!-- Código QR Dinámico Real -->
+                @php
+                    $nombresConcursosQr = $concursos->pluck('nombre')->implode(', ');
+                    $textoQr = "SICREFyM UNISON 2026\n"
+                        . "FOLIO: " . ($asistente->folio ?? 'N/D') . "\n"
+                        . "NOMBRE: " . trim($asistente->nombre . ' ' . $asistente->apellido_paterno . ' ' . $asistente->apellido_materno) . "\n"
+                        . "CURP: " . ($asistente->curp ?? 'N/D') . "\n"
+                        . "ESCUELA: " . ($asistente->escuela_origen ?? 'N/D') . "\n"
+                        . "CONCURSOS: " . ($nombresConcursosQr ?: 'N/D');
+                @endphp
                 <div class="col-md-4 text-center mt-3 mt-md-0">
                     <div class="p-2 bg-white border rounded d-inline-block shadow-sm">
-                        <svg class="d-block mx-auto" width="105" height="105" viewBox="0 0 100 100">
-                            <rect width="100" height="100" fill="white" />
-                            <!-- Esquinas estándar QR -->
-                            <rect x="5" y="5" width="28" height="28" fill="#004990" />
-                            <rect x="9" y="9" width="20" height="20" fill="white" />
-                            <rect x="13" y="13" width="12" height="12" fill="#004990" />
-                            
-                            <rect x="67" y="5" width="28" height="28" fill="#004990" />
-                            <rect x="71" y="9" width="20" height="20" fill="white" />
-                            <rect x="75" y="13" width="12" height="12" fill="#004990" />
-
-                            <rect x="5" y="67" width="28" height="28" fill="#004990" />
-                            <rect x="9" y="71" width="20" height="20" fill="white" />
-                            <rect x="13" y="75" width="12" height="12" fill="#004990" />
-
-                            <!-- Patrón interno personalizado -->
-                            <rect x="40" y="8" width="8" height="8" fill="#f7a11a" />
-                            <rect x="52" y="16" width="6" height="6" fill="#004990" />
-                            <rect x="40" y="38" width="20" height="20" fill="#004990" />
-                            <rect x="44" y="42" width="12" height="12" fill="white" />
-                            <rect x="48" y="46" width="4" height="4" fill="#f7a11a" />
-                            
-                            <rect x="70" y="40" width="8" height="8" fill="#004990" />
-                            <rect x="82" y="52" width="10" height="8" fill="#004990" />
-                            <rect x="15" y="42" width="12" height="6" fill="#004990" />
-                            <rect x="40" y="68" width="10" height="10" fill="#004990" />
-                            <rect x="55" y="72" width="14" height="8" fill="#004990" />
-                            <rect x="78" y="72" width="12" height="14" fill="#f7a11a" />
-                        </svg>
-                        <small class="text-muted d-block font-weight-bold mt-1" style="font-size: 0.65rem;">CÓDIGO DE ACCESO</small>
+                        <div id="qrcode-pase" class="d-flex justify-content-center align-items-center mx-auto" style="width: 120px; height: 120px;"></div>
+                        <small class="text-muted d-block font-weight-bold mt-1" style="font-size: 0.65rem;">QR PASE DE EXAMEN</small>
                     </div>
                 </div>
             </div>
@@ -204,4 +191,21 @@
         </div>
     </div>
 </div>
+
+<script src="/js/qrcode.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var qrContainer = document.getElementById('qrcode-pase');
+        if (qrContainer && typeof QRCode !== 'undefined') {
+            new QRCode(qrContainer, {
+                text: @json($textoQr),
+                width: 118,
+                height: 118,
+                colorDark: "#002e5b",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+    });
+</script>
 @endsection

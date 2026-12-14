@@ -123,15 +123,29 @@ window.onload = function(){
           
           data[0].folio ? pFolio.innerText = `${data[0].folio}` : pFolio.innerText = 'Alumno sin número de folio';
           
-          // Mostrar datos de asesor si está registrado
+          let lblAsesorTitulo = document.getElementById('lblAsesorTitulo');
+          // Mostrar datos de asesor o contacto alternativo si no cuenta con tutor
           if (data[0].asesor && seccionAsesor && divAsesorNombre) {
             seccionAsesor.style.display = '';
+            if (lblAsesorTitulo) {
+              lblAsesorTitulo.innerHTML = '<i class="fas fa-chalkboard-teacher mr-1 text-primary"></i> Maestro Asesor / Tutor:';
+            }
             divAsesorNombre.innerText = `${data[0].asesor.nombre} ${data[0].asesor.apellido_paterno} ${data[0].asesor.apellido_materno || ''}`;
-            let contactoTexto = `${data[0].asesor.correo_electronico} • Tel: ${data[0].asesor.telefono}`;
+            let contactoTexto = `${data[0].asesor.correo_electronico || ''} • Tel: ${data[0].asesor.telefono || ''}`;
             if (data[0].asesor.escuela_origen) {
               contactoTexto += ` • ${data[0].asesor.escuela_origen}`;
             }
             divAsesorContacto.innerText = contactoTexto;
+          } else if ((data[0].telefono_alternativo || data[0].correo_alternativo) && seccionAsesor && divAsesorNombre) {
+            seccionAsesor.style.display = '';
+            if (lblAsesorTitulo) {
+              lblAsesorTitulo.innerHTML = '<i class="fas fa-phone-alt mr-1 text-info"></i> Sin Tutor • Contacto Alternativo:';
+            }
+            divAsesorNombre.innerText = 'El participante registró contacto alternativo (sin tutor)';
+            let partesAlt = [];
+            if (data[0].telefono_alternativo) partesAlt.push(`Tel. Alt./Escuela: ${data[0].telefono_alternativo}`);
+            if (data[0].correo_alternativo) partesAlt.push(`Correo Alt.: ${data[0].correo_alternativo}`);
+            divAsesorContacto.innerText = partesAlt.join(' • ');
           } else if (seccionAsesor) {
             seccionAsesor.style.display = 'none';
           }

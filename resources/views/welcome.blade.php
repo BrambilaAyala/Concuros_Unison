@@ -15,7 +15,7 @@
 @endif
 
 <div class="container py-3">
-    @if(isset($eventoGlobal) && !$eventoGlobal->activo)
+    @if(isset($eventoGlobal) && !$eventoGlobal->estaActiva())
         <!-- Convocatoria Cerrada / Concluida -->
         <div class="card border-warning shadow-sm mb-4">
             <div class="card-header bg-warning text-dark font-weight-bold py-3" style="font-size: 1.25rem;">
@@ -31,7 +31,7 @@
                 </div>
                 <hr class="my-4">
                 <p class="mb-3 text-secondary" style="font-size: 1.05rem;">
-                    <strong>¿Ya te habías registrado previamente?</strong> Puedes iniciar sesión con tu cuenta para consultar el estatus de tu solicitud o descargar tu Credencial Oficial con Código QR:
+                    <strong>¿Ya te habías registrado previamente?</strong> Puedes iniciar sesión con tu cuenta para consultar el estatus de tu solicitud o descargar tu Identificación de Pase de Examen con Código QR:
                 </p>
                 <a href="{{ route('login') }}" class="btn btn-primary btn-lg px-5 py-2 shadow font-weight-bold" style="background-color: #004990; border-color: #004990; font-size: 1.15rem;">
                     <i class="fas fa-sign-in-alt mr-2"></i> Acceso para Alumnos Registrados
@@ -55,7 +55,13 @@
                 <li>Al enviar tu solicitud, el comité organizador verificará que tu documentación esté completa y <b>te confirmará por correo electrónico si tu inscripción se completó satisfactoriamente asignándote tu número de folio oficial.</b> En caso de que el comité te solicite que reenvíes nuevamente algún documento, deberás ingresar a tu cuenta en esta plataforma y realizar el reenvío correspondiente.</li><br>
             </ol>
             
-            <p><b>IMPORTANTE</b>: Tienes hasta el <strong>1 de mayo de 2026</strong> para inscribirte al concurso, y recuerda que la inscripción estará finalizada hasta que el Comité así te lo confirme por correo, de modo que te pedimos estar atento al mismo. 
+            @php
+                $fechaCierreTexto = ($eventoGlobal && $eventoGlobal->fecha_cierre)
+                    ? $eventoGlobal->fecha_cierre->locale('es')->isoFormat('D [de] MMMM [de] YYYY')
+                      . ($eventoGlobal->hora_cierre ? ' (hasta las ' . substr($eventoGlobal->hora_cierre, 0, 5) . ' hrs)' : '')
+                    : '1 de mayo de 2026';
+            @endphp
+            <p><b>IMPORTANTE</b>: Tienes hasta el <strong>{{ $fechaCierreTexto }}</strong> para inscribirte al concurso, y recuerda que la inscripción estará finalizada hasta que el Comité así te lo confirme por correo, de modo que te pedimos estar atento al mismo. 
             <br /><b style="color:red;">¡No habrá inscripciones presenciales durante los días del concurso!</b></p>
             <p>Para dudas o aclaraciones comunicarse al correo <b><a href="mailto:concurso.fismat@unison.mx">concurso.fismat@unison.mx</a></b> o a los teléfonos 6622592108 y 6622592109.</p>
         </div>

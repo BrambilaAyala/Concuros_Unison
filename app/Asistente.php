@@ -29,6 +29,11 @@ class Asistente extends Authenticatable implements MustVerifyEmail, CanResetPass
         'confirmation_code', 
         'token',
         'token_created_at',
+        'escuela_origen',
+        'escuela_cct',
+        'tiene_asesor',
+        'telefono_alternativo',
+        'correo_alternativo',
     ];
 
     /**
@@ -47,6 +52,7 @@ class Asistente extends Authenticatable implements MustVerifyEmail, CanResetPass
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'tiene_asesor' => 'boolean',
     ];
 
     public function getAuthPassword(){       

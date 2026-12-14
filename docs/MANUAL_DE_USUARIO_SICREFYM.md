@@ -11,23 +11,24 @@
    - 2.1 [Registro Inicial de Cuenta](#21-registro-inicial-de-cuenta)
    - 2.2 [Inicio de Sesión](#22-inicio-de-sesión)
    - 2.3 [Llenado del Perfil y Datos Escolares](#23-llenado-del-perfil-y-datos-escolares)
-   - 2.4 [Información del Maestro Asesor o Tutor Escolar](#24-información-del-maestro-asesor-o-tutor-escolar)
+   - 2.4 [Información del Maestro Asesor / Tutor o Contacto Alternativo](#24-información-del-maestro-asesor--tutor-o-contacto-alternativo)
    - 2.5 [Selección de Concursos](#25-selección-de-concursos)
    - 2.6 [Carga de Documentación Obligatoria](#26-carga-de-documentación-obligatoria)
    - 2.7 [Envío de la Solicitud y Monitoreo de Estatus](#27-envío-de-la-solicitud-y-monitoreo-de-estatus)
    - 2.8 [Subsanación en caso de Rechazo](#28-subsanación-en-caso-de-rechazo)
-   - 2.9 [Obtención de Folio y Credencial Oficial](#29-obtención-de-folio-y-credencial-oficial)
+   - 2.9 [Obtención de Folio e Identificación de Pase de Examen con QR](#29-obtención-de-folio-e-identificación-de-pase-de-examen-con-qr)
    - 2.10 [Recuperación de Contraseña](#210-recuperación-de-contraseña)
-3. [Módulo de Administradores y Revisores](#3-módulo-de-administradores-y-revisores)
-   - 3.1 [Acceso al Panel Administrativo](#31-acceso-al-panel-administrativo)
+3. [Módulo Administrativo (Administrador, Revisores y Credencialización)](#3-módulo-administrativo-administrador-revisores-y-credencialización)
+   - 3.1 [Acceso, Niveles de Acceso y Menú Lateral Retráctil](#31-acceso-niveles-de-acceso-y-menú-lateral-retráctil)
    - 3.2 [Panel General y Estadísticas (Dashboard)](#32-panel-general-y-estadísticas-dashboard)
-   - 3.3 [Control de Convocatoria (Apertura y Cierre Automatizado)](#33-control-de-convocatoria-apertura-y-cierre-automatizado)
+   - 3.3 [Control de Convocatoria (Manual y Programado por Fecha/Hora)](#33-control-de-convocatoria-manual-y-programado-por-fechahora)
    - 3.4 [Bandeja de Espera de Revisión](#34-bandeja-de-espera-de-revisión)
    - 3.5 [Mesa de Trabajo para Validación de Documentos y Asesor](#35-mesa-de-trabajo-para-validación-de-documentos-y-asesor)
-   - 3.6 [Padrón Oficial de Alumnos Inscritos](#36-padrón-oficial-de-alumnos-inscritos)
+   - 3.6 [Padrón Oficial de Alumnos Inscritos (Filtros, Edición, Credencial e Impresión)](#36-padrón-oficial-de-alumnos-inscritos-filtros-edición-credencial-e-impresión)
    - 3.7 [Directorio General de Asistentes](#37-directorio-general-de-asistentes)
    - 3.8 [Inscripción Manual / Extemporánea](#38-inscripción-manual--extemporánea)
-   - 3.9 [Cierre de Sesión Seguro](#39-cierre-de-sesión-seguro)
+   - 3.9 [Gestión de Usuarios y Roles (Solo Administrador)](#39-gestión-de-usuarios-y-roles-solo-administrador)
+   - 3.10 [Cierre de Sesión Seguro](#310-cierre-de-sesión-seguro)
 
 ---
 
@@ -68,46 +69,49 @@ Una vez dentro, diríjase a la sección **"Perfil"**:
 1. Llene su información personal y de contacto:
    * **CURP:** 18 caracteres alfanuméricos en mayúsculas.
    * **Fecha de nacimiento:** Seleccione día, mes y año.
-   * **Teléfono:** 10 dígitos.
-   * **Escuela de origen:** Escriba el nombre oficial de su institución educativa (preparatoria, bachillerato o secundaria).
+   * **Escuela de origen (Catálogo Oficial SEC/SEP):** Utilice el buscador autocompletable para seleccionar su preparatoria oficial en Sonora escribiendo el nombre, municipio, CCT o siglas comunes (por ejemplo: `COBACH`, `CBTIS`, `CECYTE`, `CONALEP`, `CETIS`, `CBTA`).
+     * Si su escuela es foránea (fuera de Sonora) o no aparece en la lista, marque la casilla *"Mi escuela es foránea o no aparece en el catálogo oficial"* para escribir el nombre manualmente.
+   * **Teléfono personal:** 10 dígitos.
 
-   ![Participante](Perfil-Participante.png)
+   ![Participante](Perfil-Participante1.png)
 
-### 2.4. Información del Maestro Asesor o Tutor Escolar
-En el formulario de inscripción encontrará una tarjeta dedicada para registrar a su profesor asesor:
-1. Complete los datos de contacto del docente que le orienta en su preparación académica:
-   * **Nombre(s) del Asesor:** Nombre(s) de pila del profesor.
-   * **Apellido Paterno:** Primer apellido del asesor.
-   * **Apellido Materno:** Segundo apellido (opcional).
-   * **Correo Electrónico:** Dirección de correo del profesor.
-   * **Teléfono del Asesor:** 10 dígitos telefónicos.
-   * **Escuela del Asesor:** Institución educativa (opcional; si labora en su misma escuela se asocia automáticamente).
-2. Estos datos quedarán respaldados en su expediente y se reflejarán tanto en su perfil de usuario como en las listas y constancias que emita el comité organizador.
+### 2.4. Información del Maestro Asesor / Tutor o Contacto Alternativo
+Antes de llenar los datos del profesor, el formulario le preguntará: **"¿Cuentas con un Maestro Asesor / Tutor Escolar para el concurso?"**:
+1. **Si elige "Sí, tengo Maestro Asesor / Tutor":** Complete los campos del docente:
+   * **Nombre(s) del Asesor**, **Apellido Paterno**, **Apellido Materno** (opcional), **Correo Electrónico**, **Teléfono (10 dígitos)** y **Escuela del Asesor** (opcional).
 
-![Asesor](Perfil-Asesor.png)
+   ![Asesor](Perfil-Asesor.png)
 
+2. **Si elige "No cuento con Tutor":** El formulario ocultará los campos del asesor y le solicitará capturar al menos uno de estos datos de contacto alternativo:
+   * **Segundo Teléfono o Teléfono de la Escuela (10 dígitos)**.
+   * **Otro Correo Electrónico de contacto**.
+
+   ![Participante](No_Tutor_Asesor.png)
+
+3. Esta información quedará respaldada en su expediente y en la ficha de revisión del comité.
 
 ### 2.5. Selección de Concursos
 En la sección **"Formulario de Inscripción"**:
-1. Marque la casilla correspondiente al o los concursos en los que desea competir:
-   * **Concurso Regional de Física**
-   * **Concurso Regional de Matemáticas**
-   * *(Puede seleccionar ambos si su categoría escolar lo permite).*
+1. Marque la casilla correspondiente al o los concursos en los que desea competir (**Concurso Regional de Física**, **Concurso Regional de Matemáticas** y/o **Preselectivo para la Olimpiada Nacional de Física**).
+2. Debajo de la tabla encontrará el aviso confirmándole que puede inscribirse a **uno o más concursos** simultáneamente.
 
-![Opciones](Opcion_Concurso.png)
+![Opciones](Opcion_Concurso1.png)
 
 
 ### 2.6. Carga de Documentación Obligatoria
 Deberá adjuntar digitalmente **dos archivos obligatorios** en formato de imagen (`JPG`, `PNG`):
 
 1. **Fotografía para credencial:**
-   * Debe ser una foto reciente, a color, de frente, fondo blanco o claro, con rostro descubierto (estilo pasaporte o credencial escolar).
-   * Al seleccionarla, la plataforma abre una ventana interactiva de recorte para encuadrarla exactamente a la proporción de la credencial oficial.
-2. **Constancia o Credencial Escolar:**
-   * Documento oficial que acredite que es alumno regular en el ciclo escolar actual.
-   * Puede ser: constancia de estudios con sello oficial o fotografía nítida de su credencial escolar vigente.
+   * Foto reciente, a color, de frente, fondo blanco o claro, rostro descubierto.
+   * Al seleccionarla, se abre la ventana de recorte y, tras confirmar, se muestra inmediatamente una **vista previa** de la fotografía ya recortada debajo del campo.
 
-![CargasDocumentos](Carga_Documentos.png)
+   ![Fotografia](Fotografia_credencial.png)
+
+2. **Constancia o Credencial Escolar:**
+   * Documento oficial o fotografía nítida de su credencial escolar vigente.
+   * Al adjuntarla, el sistema muestra de inmediato una **vista previa de la imagen** con el nombre y peso del archivo antes de enviarlo.
+
+![CargasDocumentos](Constancia_estudio.png)
 
 > [!IMPORTANT]  
 > El **Acta de Nacimiento** ya no es un requisito obligatorio en esta edición.
@@ -126,17 +130,18 @@ Deberá adjuntar digitalmente **dos archivos obligatorios** en formato de imagen
 Si alguno de sus documentos no cumple con los criterios de legibilidad:
 1. Recibirá un correo titulado *"CRFyM - Inscripción pendiente"*, indicando qué documento fue rechazado y el motivo detallado.
 2. Ingrese a la plataforma y diríjase a **"Editar"**.
-3. Reemplace únicamente el archivo señalado siguiendo las observaciones del revisor.
-4. Presione nuevamente **"Enviar Solicitud de Inscripcion"**. Su expediente regresará a la fila de espera sin costo ni penalización.
+3. Verá sus **concursos actuales ya marcados y etiquetados** (`Inscrito actualmente`) para confirmarlos o ajustarlos si es necesario.
+4. Reemplace únicamente el archivo rechazado verificándolo en la **vista previa inmediata** antes de enviar.
+5. Presione **"Reenviar solicitud de inscripción"**. Su expediente regresará a la fila de espera sin costo ni penalización.
 
 ![Participante Rechazado](Participante_Rechazado.png)
 ![Documento Nuevo](Documento_Nuevo.png)
 
-### 2.9. Obtención de Folio y Credencial Oficial
+### 2.9. Obtención de Folio e Identificación de Pase de Examen con QR
 1. Cuando el revisor apruebe su documentación, recibirá un correo con el asunto *"CRFyM - Confirmación de inscripción"*.
-2. El correo y su panel mostrarán su **Número de Folio Oficial** (por ejemplo: `2026-110-001`).
-3. En su menú aparecerá habilitado el botón **"Descargar Credencial"**.
-4. Imprima su credencial oficial con código QR y preséntela junto con una identificación el día del concurso.
+2. El correo y su perfil mostrarán su **Número de Folio Oficial** (por ejemplo: `2026-110-001`).
+3. En su perfil aparecerá el botón **"Ver y Descargar Identificación de Pase de Examen"**.
+4. Esta identificación incluye su fotografía, folio oficial, datos escolares, concursos acreditados y un **Código QR dinámico único** (con su Folio, Nombre, CURP, Escuela y Concursos codificados) listo para imprimir o presentar el día del examen.
 
 ![CredencialBoton](Credencial_Boton.png)
 ![Credencial_Ver](Credencial_Ver.png)
@@ -148,59 +153,50 @@ Si alguno de sus documentos no cumple con los criterios de legibilidad:
 
 ---
 
-## 3. Módulo de Administradores y Revisores
+## 3. Módulo Administrativo (Administrador, Revisores y Credencialización)
 
-### 3.1. Acceso al Panel Administrativo
-1. Ingrese a la URL: `http://127.0.0.1:8000/revisores` o `http://127.0.0.1:8000/admin`.
-2. Si no tiene sesión activa, el sistema le solicitará sus credenciales de Revisor.
-3. El panel se compone de:
-   * **Barra superior:** Muestra el nombre del revisor en turno y el botón de *Cerrar Sesión*.
-   * **Menú lateral gris sobrio:** Enlaces directos y contador en tiempo real de trámites pendientes.
+### 3.1. Acceso, Niveles de Acceso y Menú Lateral Retráctil
+1. Ingrese a la URL: `http://127.0.0.1:8000/admin` (o `http://127.0.0.1:8000/revisores`).
+2. El sistema cuenta con **3 niveles de acceso** diferenciados:
+   * **Administrador:** Acceso completo a todas las ventanas, edición de inscripciones en el padrón oficial, control de convocatoria y gestión de usuarios.
+   * **Revisor:** Acceso a *Panel General* (solo estadísticas), *En Espera de Revisión* (Validar), *Inscritos con Folio* (Ver Ficha, Vista Previa de Credencial e Imprimir Lista), *Directorio de Asistentes* e *Inscripción Manual*.
+   * **Credencialización:** Al iniciar sesión entra directamente a *Inscritos con Folio* y únicamente tiene acceso a las acciones de **Ver Ficha**, **Vista Previa de Credencial** e **Imprimir Lista**.
+3. **Menú Lateral Retráctil Dual:**
+   * Con el botón de menú (`☰`) puede contraer o expandir la barra lateral.
+   * El botón **`Modo: Parcial / Ocultar`** en la barra superior permite elegir si al retraerse se muestran parcialmente los íconos de acceso rápido o se oculta la barra por completo para ampliar el espacio de trabajo.
 
 ![AdminLogin](Admin_Login.png)
 ---
 
 ### 3.2. Panel General y Estadísticas (Dashboard)
-Al ingresar a **"Panel General"**, encontrará:
-* **Tarjetas de Monitoreo:**
-  * Total de Registrados en la plataforma.
-  * Solicitudes en Espera de validación.
-  * Alumnos Aprobados con Folio Oficial asignado.
-  * Documentos en proceso de Reenvío/Rechazo.
-* **Inscripciones por Concurso:** Avance porcentual y conteo por concurso (Física y Matemáticas).
+Al ingresar a **"Panel General"** (disponible para *Administrador* y *Revisor*), encontrará:
+* **Tarjetas de Monitoreo:** Total de Registrados, En Espera de Revisión, Inscritos con Folio y Documentos Rechazados.
+* **Inscripciones por Concurso:** Avance porcentual y conteo por concurso.
 
 ![Cartas](Cartas_Login.png)
 ---
 
-### 3.3. Control de Convocatoria (Apertura y Cierre Automatizado)
-En la parte superior del Dashboard se incluye el módulo de **Control de Convocatoria / Estado del Concurso**:
-1. **Interruptor Inmediato:**
-   * Muestra un distintivo claro: **ABIERTA (Recibiendo Solicitudes)** o **CERRADA (Inscripciones Desactivadas)**.
-   * Con un solo clic en **"Cerrar Convocatoria Ahora"** o **"Reabrir Convocatoria"**, el sistema bloquea o activa la recepción de nuevos aspirantes sin necesidad de comentar o modificar código en el servidor.
-2. **Mensaje Oficial de Cierre:**
-   * Permite redactar y guardar el aviso oficial que leerán los visitantes en la página principal cuando la convocatoria concluya.
+### 3.3. Control de Convocatoria (Manual y Programado por Fecha/Hora)
+Visible exclusivamente para el rol **Administrador** en la parte superior del Dashboard:
+1. **Interruptor Manual Inmediato:**
+   * Muestra el estado real: **ABIERTA** o **CERRADA**, con los botones **"Cerrar Convocatoria Ahora"** o **"Reabrir Convocatoria"** para actuar al instante sin editar código.
+2. **Programación Automática por Fechas y Hora (Opcional):**
+   * Permite capturar **Fecha de Apertura**, **Hora Apertura (Opcional)**, **Fecha de Cierre** y **Hora Cierre (Opcional)** (por ejemplo, abrir el 10 de enero de 2027 y cerrar el 12 de marzo de 2027).
+   * Al activar la casilla *"Activar apertura y cierre automático según estas fechas y horas"*, el portal se abrirá y cerrará automáticamente en el rango configurado (si se omite la hora, aplica el día completo).
+3. **Mensaje Oficial de Cierre:**
+   * Permite personalizar el texto visible en el portal público mientras el registro esté cerrado.
 
 ![Concurso_Estado](Abierta_Solicitudes.png)
-3. **Comportamiento Automático:**
-   * Al cerrar la convocatoria, la página principal oculta el botón de registro y muestra una tarjeta formal con el aviso oficial configurado, manteniendo habilitado el botón de acceso para que los alumnos ya inscritos sigan consultando su credencial.
-
 ![Estado_Cerrado](Solicitud_Cerrada.png)
-
-   * La ruta `/register` bloquea solicitudes directas redirigiendo con aviso preventivo.
 ![Ruta_Cerrada](Ruta_Cerrada.png)
 
 ---
 
 ### 3.4. Bandeja de Espera de Revisión
 Acceda mediante la opción **"En Espera de Revisión"**:
-1. Muestra todas las solicitudes enviadas por los alumnos que aún no han sido dictaminadas.
-2. **Buscador en tiempo real:** Escriba en la caja superior cualquier coincidencia por nombre, CURP, escuela o correo.
-3. Cada fila muestra:
-   * Nombre completo y CURP.
-   * Escuela de origen.
-   * Concursos solicitados (etiquetas azules).
-   * Fecha exacta de envío.
-4. Para evaluar un expediente, haga clic en el botón azul **`[Revisar y Validar]`**.
+1. Muestra todas las solicitudes enviadas por los alumnos pendientes de dictamen.
+2. **Concursos Solicitados compactos:** Los concursos se muestran abreviados (`Física (CRF)`, `Matemáticas (CRM)`, `Preselectivo ONF`) para visualizar **Fecha de Envío** y **Acción Requerida** sin desplazarse horizontalmente (al pasar el cursor se ve el nombre completo).
+3. Buscador en tiempo real por nombre, CURP, escuela o correo, y botón **`[Revisar y Validar]`**.
 
 ![EnEspera](Bandera_Espera.png)
 ---
@@ -235,49 +231,51 @@ Esta pantalla funciona como una estación de dictamen ergonómica dividida en do
 
 ---
 
-### 3.6. Padrón Oficial de Alumnos Inscritos
-Ubicado en la opción **"Inscritos con Folio"**:
-1. Contiene la lista definitiva de alumnos con número de folio asignado.
-2. **Buscador predictivo:** Filtre al instante por Folio (ej. `2026-110`), apellido o escuela.
-3. **Botón `[Imprimir Lista]`:** Aplica estilos limpios de impresión (ocultando barras de navegación) para emitir el listado en papel o guardar en PDF para el control de asistencia el día del examen.
-4. **Botón `[Ficha]`:** Abre una ventana modal con todos los datos personales, escolares, documentación y datos completos del Maestro Asesor.
+### 3.6. Padrón Oficial de Alumnos Inscritos (Filtros, Edición, Credencial e Impresión)
+Ubicado en la opción **"Inscritos con Folio"** (accesible para los 3 roles):
+1. **Concursos Acreditados abreviados:** Muestra etiquetas compactas (`Física (CRF)`, `Matemáticas (CRM)`, `Preselectivo ONF`) para mantener visibles todas las columnas y acciones sin barra horizontal.
+2. **Sección de Filtros de Búsqueda (Contraíble):**
+   * Puede contraer o expandir la tarjeta con el botón **`-` / `+`** manteniendo siempre visible el contador **`Mostrando X de Y participantes`**.
+   * Permite combinar filtros por texto (Nombre, Folio, CURP, Correo), Escuela de Procedencia, Estado de Tutor (`Con Tutor` / `Sin Tutor`) y selección de Concurso(s).
+   * **Coincidencia exacta por concursos:** Si marca únicamente *Física (CRF)* filtrará solo quienes tengan exclusivamente Física; si marca *Física (CRF)* y *Matemáticas (CRM)* filtrará exclusivamente quienes tengan ambos concursos.
+3. **Botón `[Imprimir Lista]`:** Genera una impresión limpia mostrando únicamente las 4 columnas requeridas: **Folio Oficial**, **Nombre del Alumno**, **Escuela de Procedencia** y **Concursos Acreditados**.
+4. **Acciones por participante:**
+   * **`[Ficha]`** *(Todos los roles)*: Muestra el expediente modal con datos personales, escuela, concursos, asesor o contacto alternativo y documentos.
+   * **Vista Previa de Credencial** *(Ícono de credencial — Todos los roles)*: Abre directamente en nueva pestaña la **Identificación de Pase de Examen** con su Código QR dinámico **sin necesidad de iniciar sesión como participante**.
+   * **Editar Inscripción** *(Ícono de lápiz — Exclusivo Administrador)*: Permite modificar datos personales, escuela SEC/SEP, concursos, tutor/contacto alternativo, folio y documentos del participante inscrito.
 
 ![Inscritos](Inscritos2.png)
 ![FichaInscrito](Ficha_Inscrito.png)
 ---
 
 ### 3.7. Directorio General de Asistentes
-Ubicado en **"Directorio de Asistentes"**:
-1. Presenta un panorama global de todos los registros en la base de datos (con o sin documentación).
-2. Cuatro contadores superiores con el balance del concurso.
-3. Badges de estatus por color:
-   * **Inscrito** (Verde).
-   * **En Espera** (Amarillo).
-   * **Reenvío** (Rojo).
-   * **Enviando** (Gris).
-4. Botón directo de **`Validar`** disponible para cualquier alumno que se encuentre en espera, y botón **`Ficha`** con expediente completo (incluyendo al Asesor).
+Ubicado en **"Directorio de Asistentes"** (*Administrador* y *Revisor*):
+1. Presenta un panorama global de todos los registros en la base de datos con sus 4 contadores KPI y etiquetas compactas en **Concursos Registrados** para visualizar **Estatus** y **Acciones** sin desplazamiento horizontal.
+2. Badges de estatus: **Inscrito** (Verde), **En Espera** (Amarillo), **Reenvío** (Rojo) y **Enviando** (Gris).
+3. Botón directo de **`Validar`** para solicitudes en espera y **`Ficha`** con expediente completo (incluyendo datos del asesor o contacto alternativo).
 
 ![FichaInscrito](Directorio_Asistente.png)
 ---
 
 ### 3.8. Inscripción Manual / Extemporánea
-Para casos excepcionales donde un alumno acudió presencialmente o requiere registro directo:
+Para casos excepcionales donde un alumno requiere registro directo (*Administrador* y *Revisor*):
 1. En el menú lateral, haga clic en **"Inscripción Manual"**.
-2. Capture:
-   * Nombre(s) y Apellidos del alumno.
-   * Correo electrónico.
-   * CURP, fecha de nacimiento y Escuela de procedencia.
-   * Concursos a los que se inscribe (Física / Matemáticas).
-   * **Información del Maestro Asesor o Tutor (Opcional):** Nombre, apellidos, teléfono, correo y escuela del profesor.
-3. Presione **"Inscribir y Generar Folio Oficial"**.
-4. El sistema creará al asistente, vinculará al asesor y le otorgará un folio oficial de inmediato sin requerir el paso por la cola de validación web.
+2. Capture los datos del alumno, seleccione la **Escuela de Origen** desde el catálogo oficial SEC/SEP (o marque escuela foránea), elija los concursos e indique si cuenta con **Tutor / Asesor** o **Contacto Alternativo**.
+3. Puede adjuntar fotografía y constancia con **vista previa inmediata** antes de enviar.
+4. Presione **"Inscribir y Generar Folio Oficial"**.
 
 ![FichaInscrito](Inscripcion_Manual.png)
 ---
 
-### 3.9. Cierre de Sesión Seguro
-* Al concluir sus revisiones, haga clic en el botón **"Cerrar Sesión"** en la esquina superior derecha.
-* Esto destruye la sesión del guard `revisor` y protege el acceso a la mesa de dictamen.
+### 3.9. Gestión de Usuarios y Roles (Solo Administrador)
+Ubicado en **"Usuarios y Roles"** en el menú lateral:
+* Permite al Administrador visualizar todas las cuentas de staff, cambiar su nivel de acceso entre **Administrador**, **Revisor** y **Credencialización**, y crear nuevas cuentas con su rol asignado.
+
+---
+
+### 3.10. Cierre de Sesión Seguro
+* Al concluir sus actividades, haga clic en el botón **"Cerrar Sesión"** en la esquina superior derecha.
+* Esto destruye la sesión del guard `revisor` y protege el acceso al panel administrativo.
 
 > [!IMPORTANT]  
 > Las vistas estan sujetas al cambio, por eso no sera 100% exactas las imagenes.

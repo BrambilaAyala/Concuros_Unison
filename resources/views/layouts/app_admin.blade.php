@@ -73,6 +73,18 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
             border-radius: 6px;
         }
+
+        /* Modo de retracción total del menú lateral (ocultar por completo al contraer) */
+        body.sidebar-full-hide.sidebar-collapse .main-sidebar,
+        body.sidebar-full-hide.sidebar-collapse .main-sidebar::before {
+            margin-left: -250px !important;
+            width: 250px !important;
+        }
+        body.sidebar-full-hide.sidebar-collapse .content-wrapper,
+        body.sidebar-full-hide.sidebar-collapse .main-footer,
+        body.sidebar-full-hide.sidebar-collapse .main-header {
+            margin-left: 0 !important;
+        }
     </style>
     @stack('styles')
 </head>
@@ -101,6 +113,28 @@
     <script src="/js/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="/js/admin/adminlte.min.js"></script>
     <script src="/js/admin.js"></script>
+    <script>
+        function applySidebarModeUI() {
+            var isFull = localStorage.getItem('sicrefym_sidebar_full_hide') === '1';
+            var lbl = document.getElementById('lblSidebarMode');
+            if (isFull) {
+                document.body.classList.add('sidebar-full-hide');
+                if (lbl) lbl.textContent = 'Modo: Ocultar';
+            } else {
+                document.body.classList.remove('sidebar-full-hide');
+                if (lbl) lbl.textContent = 'Modo: Parcial';
+            }
+        }
+        function toggleSidebarCollapseMode() {
+            var current = localStorage.getItem('sicrefym_sidebar_full_hide') === '1';
+            localStorage.setItem('sicrefym_sidebar_full_hide', current ? '0' : '1');
+            applySidebarModeUI();
+            if (!document.body.classList.contains('sidebar-collapse')) {
+                $('[data-widget="pushmenu"]').PushMenu('collapse');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', applySidebarModeUI);
+    </script>
     @stack('scripts')
 </body>
 </html>

@@ -76,7 +76,8 @@ class AsistenteController extends Controller
         if (!auth('revisor')->check() && auth()->id() !== $asistente->id) {
             abort(403, 'Acceso Denegado: No tienes autorización para ver o modificar los datos de otro participante.');
         }
-        return view('asistente.formInscripcion', compact('asistente'));
+        $concursos = Concursos::all();
+        return view('asistente.formInscripcion', compact('asistente', 'concursos'));
     }
 
     /**
@@ -91,27 +92,39 @@ class AsistenteController extends Controller
         if (!auth('revisor')->check() && auth()->id() !== $asistente->id) {
             abort(403, 'Acceso Denegado: No tienes autorización para modificar los datos de otro participante.');
         }
-        //
-        //dd($request);
 
-        $val = Validator::make($request->all(),[
+        $tieneAsesor = $request->input('tiene_asesor', '1') === '1';
+
+        $rules = [
             'curp' => ['required', 'regex:/^([A-Z][AEIOUX][A-Z]{2}\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[HM](?:AS|B[CS]|C[CLMSH]|D[FG]|G[TR]|HG|JC|M[CNS]|N[ETL]|OC|PL|Q[TR]|S[PLR]|T[CSL]|VZ|YN|ZS)[B-DF-HJ-NP-TV-Z]{3}[A-Z\d])(\d)$/'],
             'fecha_nacimiento' => ['required', 'date_format:Y-m-d'],
-            'escuela_origen' => ['required', ],
-            'telefono' => ['required', 'digits:10',],
+            'escuela_origen' => ['required', 'string', 'max:255'],
+            'escuela_cct' => ['nullable', 'string', 'max:25'],
+            'telefono' => ['required', 'digits:10'],
+            'concurso' => ['required', 'array', 'min:1'],
             'concurso.*' => ['required', 'digits_between:1,3'],
             'image_croped' => ['required', 'min:500'],
             'foto_asistente' => ['sometimes', 'nullable'],
             'constancia_escuela' => ['required', 'file', 'image', 'mimes:jpeg,png,jpg', 'max:30720'],
-            'asesor_nombre' => ['required', 'string', 'max:191'],
-            'asesor_apellido_paterno' => ['required', 'string', 'max:191'],
-            'asesor_apellido_materno' => ['nullable', 'string', 'max:191'],
-            'asesor_correo' => ['required', 'email', 'max:191'],
-            'asesor_telefono' => ['required', 'digits:10'],
-            'asesor_escuela' => ['nullable', 'string', 'max:191'],
-        ]);
+            'tiene_asesor' => ['required', 'in:0,1'],
+        ];
 
-        //dd($val);
+        if ($tieneAsesor) {
+            $rules['asesor_nombre'] = ['required', 'string', 'max:191'];
+            $rules['asesor_apellido_paterno'] = ['required', 'string', 'max:191'];
+            $rules['asesor_apellido_materno'] = ['nullable', 'string', 'max:191'];
+            $rules['asesor_correo'] = ['required', 'email', 'max:191'];
+            $rules['asesor_telefono'] = ['required', 'digits:10'];
+            $rules['asesor_escuela'] = ['nullable', 'string', 'max:191'];
+        } else {
+            $rules['telefono_alternativo'] = ['required_without:correo_alternativo', 'nullable', 'digits:10'];
+            $rules['correo_alternativo'] = ['required_without:telefono_alternativo', 'nullable', 'email', 'max:120'];
+        }
+
+        $val = Validator::make($request->all(), $rules, [
+            'telefono_alternativo.required_without' => 'Debes ingresar un segundo teléfono (o teléfono escolar) o un correo electrónico alternativo.',
+            'correo_alternativo.required_without' => 'Debes ingresar un correo electrónico alternativo o un segundo número telefónico.',
+        ]);
 
         if ($val->fails())
         {
@@ -123,33 +136,38 @@ class AsistenteController extends Controller
         
         $concursos = Concursos::findOrFail($idConcursos);
 
-        $asistente->curp = $request->input('curp');
-        
+        $asistente->curp = strtoupper(trim($request->input('curp')));
         $asistente->fecha_nacimiento = $request->input('fecha_nacimiento');
-        $asistente->escuela_origen = $request->input('escuela_origen');
+        $asistente->escuela_origen = trim($request->input('escuela_origen'));
+        $asistente->escuela_cct = $request->filled('escuela_cct') ? trim($request->input('escuela_cct')) : null;
         $asistente->telefono = $request->input('telefono');
+        $asistente->tiene_asesor = $tieneAsesor;
+        $asistente->telefono_alternativo = !$tieneAsesor && $request->filled('telefono_alternativo') ? trim($request->input('telefono_alternativo')) : null;
+        $asistente->correo_alternativo = !$tieneAsesor && $request->filled('correo_alternativo') ? trim($request->input('correo_alternativo')) : null;
         
-        $asistente->concursos()->attach($concursos);        
-       
+        $asistente->concursos()->sync($concursos);        
         $asistente->save();
 
-        // Guardar o actualizar información del Maestro Asesor / Tutor
-        $escuelaAsesor = $request->input('asesor_escuela');
-        if (empty($escuelaAsesor)) {
-            $escuelaAsesor = $request->input('escuela_origen');
-        }
+        if ($tieneAsesor) {
+            $escuelaAsesor = $request->input('asesor_escuela');
+            if (empty($escuelaAsesor)) {
+                $escuelaAsesor = $request->input('escuela_origen');
+            }
 
-        $asistente->asesor()->updateOrCreate(
-            ['id_asistente' => $asistente->id],
-            [
-                'nombre' => trim($request->input('asesor_nombre')),
-                'apellido_paterno' => trim($request->input('asesor_apellido_paterno')),
-                'apellido_materno' => trim($request->input('asesor_apellido_materno')),
-                'correo_electronico' => trim($request->input('asesor_correo')),
-                'telefono' => $request->input('asesor_telefono'),
-                'escuela_origen' => trim($escuelaAsesor),
-            ]
-        );
+            $asistente->asesor()->updateOrCreate(
+                ['id_asistente' => $asistente->id],
+                [
+                    'nombre' => trim($request->input('asesor_nombre')),
+                    'apellido_paterno' => trim($request->input('asesor_apellido_paterno')),
+                    'apellido_materno' => trim($request->input('asesor_apellido_materno')),
+                    'correo_electronico' => trim($request->input('asesor_correo')),
+                    'telefono' => $request->input('asesor_telefono'),
+                    'escuela_origen' => trim($escuelaAsesor),
+                ]
+            );
+        } else {
+            $asistente->asesor()->delete();
+        }
 
         /**
          * DOCUMENTOS
@@ -167,20 +185,21 @@ class AsistenteController extends Controller
     
 
     public function indexRechazados(){
-        
+        $user = auth()->user();
         $cabecera = array();
         $estadosDocumentos = DB::table('documentos')
-            ->where('documentos.id_asistente', '=' ,auth()->user()->id)
+            ->where('documentos.id_asistente', '=' , $user->id)
             ->join('validaciones', 'validaciones.id_documento', '=' , 'documentos.id')
             ->latest('validaciones.updated_at')->first();
-        // dd(gettype($estadosDocumentos));
-        $cabecera['documentos_rechazados'] = explode(',',$estadosDocumentos->doc_rechazado);
-        $cabecera['documentos_rechazados'] = array_map('trim',$cabecera['documentos_rechazados']);
-        // dd($cabecera['estados_documentos']);
-        return view('asistente.editarDocumentos', compact('cabecera'));
 
-        
-        // return view('asistente.editarDocumentos');
+        $cabecera['documentos_rechazados'] = $estadosDocumentos && $estadosDocumentos->doc_rechazado
+            ? array_map('trim', explode(',', $estadosDocumentos->doc_rechazado))
+            : [];
+
+        $concursos = Concursos::all();
+        $concursosInscritos = $user->concursos()->pluck('concursos.id')->toArray();
+
+        return view('asistente.editarDocumentos', compact('cabecera', 'concursos', 'concursosInscritos'));
     }
     public function credencial()
     {
