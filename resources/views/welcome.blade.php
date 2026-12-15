@@ -27,7 +27,7 @@
                 </div>
                 <h3 class="text-dark font-weight-bold mb-3">El periodo de registro oficial ha finalizado</h3>
                 <div class="alert alert-light border py-3 px-4 mx-auto text-dark" style="max-width: 800px; font-size: 1.15rem; line-height: 1.6; background-color: #fdfaf2;">
-                    {{ $eventoGlobal->mensaje_cierre ?? 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.' }}
+                    {{ $eventoGlobal->mensaje_cierre ?? ('El periodo de inscripciones para el ' . ($tituloConcursoGlobal ?? \App\Evento::tituloOficial()) . ' ha concluido. Agradecemos su participación e interés.') }}
                 </div>
                 <hr class="my-4">
                 <p class="mb-3 text-secondary" style="font-size: 1.05rem;">
@@ -46,7 +46,7 @@
         <!-- Convocatoria Abierta (Flujo Habitual) -->
         <div style="font-size: 20px">
             {{-- Contenido --}}
-            <br>En esta plataforma podrás inscribirte al <strong>LV Concurso Regional de Física y Matemáticas</strong>, para esto, deberás seguir las siguientes instrucciones:<br><br>
+            <br>En esta plataforma podrás inscribirte al <strong>{{ $tituloConcursoGlobal ?? \App\Evento::tituloOficial() }}</strong>, para esto, deberás seguir las siguientes instrucciones:<br><br>
 
             <ol>
                 <li>Crea una cuenta en la pestaña <b><a href="{{ route('register') }}">REGISTRO</a></b> proporcionando tu nombre, tu dirección de correo electrónico y una contraseña.</li><br>
@@ -56,10 +56,11 @@
             </ol>
             
             @php
+                $anioWelcome = $anioEdicionGlobal ?? \App\Evento::anioActual();
                 $fechaCierreTexto = ($eventoGlobal && $eventoGlobal->fecha_cierre)
                     ? $eventoGlobal->fecha_cierre->locale('es')->isoFormat('D [de] MMMM [de] YYYY')
                       . ($eventoGlobal->hora_cierre ? ' (hasta las ' . substr($eventoGlobal->hora_cierre, 0, 5) . ' hrs)' : '')
-                    : '1 de mayo de 2026';
+                    : '1 de mayo de ' . $anioWelcome;
             @endphp
             <p><b>IMPORTANTE</b>: Tienes hasta el <strong>{{ $fechaCierreTexto }}</strong> para inscribirte al concurso, y recuerda que la inscripción estará finalizada hasta que el Comité así te lo confirme por correo, de modo que te pedimos estar atento al mismo. 
             <br /><b style="color:red;">¡No habrá inscripciones presenciales durante los días del concurso!</b></p>

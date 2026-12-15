@@ -7,13 +7,13 @@
             <div class="row mb-2">
                 <div class="col-sm-8">
                     <h1 class="m-0 text-dark font-weight-bold">
-                        <i class="fas fa-tachometer-alt text-primary mr-2"></i> Panel de Control - SICREFyM 2026
+                        <i class="fas fa-tachometer-alt text-primary mr-2"></i> Panel de Control - SICREFyM {{ $anioEdicionGlobal ?? \App\Evento::anioActual() }}
                     </h1>
                     <p class="text-muted mb-0">Resumen ejecutivo y monitoreo del Concurso Regional de Física y Matemáticas (UNISON)</p>
                 </div>
                 <div class="col-sm-4 text-right">
                     <span class="badge badge-success px-3 py-2" style="font-size: 0.9rem;">
-                        <i class="fas fa-calendar-check mr-1"></i> Edición LV • 2026
+                        <i class="fas fa-calendar-check mr-1"></i> Edición {{ $edicionRomanaGlobal ?? \App\Evento::edicionRomana() }} • {{ $anioEdicionGlobal ?? \App\Evento::anioActual() }}
                     </span>
                 </div>
             </div>
@@ -117,7 +117,7 @@
                                 <div class="row">
                                     <div class="col-sm-7 form-group mb-2">
                                         <label class="small font-weight-bold text-muted mb-1">Fecha de Cierre <span class="text-danger">*</span></label>
-                                        <input type="date" name="fecha_cierre" class="form-control form-control-sm" value="{{ optional(optional($eventoGlobal)->fecha_cierre)->format('Y-m-d') ?? '2026-05-01' }}" required>
+                                        <input type="date" name="fecha_cierre" class="form-control form-control-sm" value="{{ optional(optional($eventoGlobal)->fecha_cierre)->format('Y-m-d') ?? (($anioEdicionGlobal ?? \App\Evento::anioActual()) . '-05-01') }}" required>
                                     </div>
                                     <div class="col-sm-5 form-group mb-2">
                                         <label class="small font-weight-bold text-muted mb-1">Hora Cierre (Opcional)</label>
@@ -143,7 +143,7 @@
                             <form action="{{ route('revisores.actualizar-mensaje-cierre') }}" method="POST">
                                 @csrf
                                 <div class="form-group mb-2">
-                                    <textarea name="mensaje_cierre" class="form-control" rows="6" placeholder="Mensaje que verán los visitantes cuando la convocatoria esté cerrada...">{{ optional($eventoGlobal)->mensaje_cierre ?? 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.' }}</textarea>
+                                    <textarea name="mensaje_cierre" class="form-control" rows="6" placeholder="Mensaje que verán los visitantes cuando la convocatoria esté cerrada...">{{ optional($eventoGlobal)->mensaje_cierre ?? ('El periodo de inscripciones para el ' . ($tituloConcursoGlobal ?? \App\Evento::tituloOficial()) . ' ha concluido. Agradecemos su participación e interés.') }}</textarea>
                                 </div>
                                 <div class="text-right">
                                     <button type="submit" class="btn btn-primary btn-sm font-weight-bold shadow-sm px-3">
@@ -234,7 +234,7 @@
                                 <i class="fas fa-award mr-1 text-primary"></i> Inscripciones por Concurso
                             </h3>
                             <div class="card-tools">
-                                <span class="badge badge-light">Año 2026</span>
+                                <span class="badge badge-light">Año {{ $anioEdicionGlobal ?? \App\Evento::anioActual() }}</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -277,11 +277,11 @@
                         </div>
                     </div>
 
-                    <!-- Tarjeta de Normas de Revisión 2026 -->
+                    <!-- Tarjeta de Normas de Revisión -->
                     <div class="card card-info card-outline elevation-1">
                         <div class="card-header border-0">
                             <h3 class="card-title font-weight-bold">
-                                <i class="fas fa-info-circle mr-1 text-info"></i> Directrices de Validación para el Revisor (2026)
+                                <i class="fas fa-info-circle mr-1 text-info"></i> Directrices de Validación para el Revisor ({{ $anioEdicionGlobal ?? \App\Evento::anioActual() }})
                             </h3>
                         </div>
                         <div class="card-body py-2">
@@ -296,7 +296,7 @@
                                 </li>
                                 <li class="mb-2">
                                     <i class="fas fa-bell text-warning mr-2"></i>
-                                    <strong>Acta de Nacimiento:</strong> Exenta para la edición 2026 para acelerar el proceso de inscripción.
+                                    <strong>Acta de Nacimiento:</strong> Exenta para la edición {{ $anioEdicionGlobal ?? \App\Evento::anioActual() }} para acelerar el proceso de inscripción.
                                 </li>
                             </ul>
                         </div>

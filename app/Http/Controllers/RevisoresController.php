@@ -487,13 +487,15 @@ class RevisoresController extends Controller
     {
         $evento = \App\Evento::first();
         if (!$evento) {
+            $anioActual = \App\Evento::anioActual();
+            $tituloOficial = \App\Evento::tituloOficial($anioActual);
             $evento = \App\Evento::create([
-                'nombre' => 'LV Concurso Regional de Física y Matemáticas',
-                'edicion' => 'LV (2026)',
+                'nombre' => $tituloOficial,
+                'edicion' => \App\Evento::edicionRomana($anioActual) . ' (' . $anioActual . ')',
                 'fecha_cierre' => Carbon::now()->addMonths(3)->toDateString(),
                 'activo' => true,
                 'usar_fechas_programadas' => false,
-                'mensaje_cierre' => 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.',
+                'mensaje_cierre' => "El periodo de inscripciones para el {$tituloOficial} ha concluido. Agradecemos su participación e interés.",
             ]);
         }
 
@@ -519,11 +521,13 @@ class RevisoresController extends Controller
 
         $evento = \App\Evento::first();
         if (!$evento) {
+            $anioActual = \App\Evento::anioActual();
+            $tituloOficial = \App\Evento::tituloOficial($anioActual);
             $evento = new \App\Evento([
-                'nombre' => 'LV Concurso Regional de Física y Matemáticas',
-                'edicion' => 'LV (2026)',
+                'nombre' => $tituloOficial,
+                'edicion' => \App\Evento::edicionRomana($anioActual) . ' (' . $anioActual . ')',
                 'activo' => true,
-                'mensaje_cierre' => 'El periodo de inscripciones para el LV Concurso Regional de Física y Matemáticas ha concluido. Agradecemos su participación e interés.',
+                'mensaje_cierre' => "El periodo de inscripciones para el {$tituloOficial} ha concluido. Agradecemos su participación e interés.",
             ]);
         }
 
@@ -603,9 +607,11 @@ class RevisoresController extends Controller
 
         $evento = \App\Evento::first();
         if (!$evento) {
+            $anioActual = \App\Evento::anioActual();
+            $tituloOficial = \App\Evento::tituloOficial($anioActual);
             $evento = \App\Evento::create([
-                'nombre' => 'LV Concurso Regional de Física y Matemáticas',
-                'edicion' => 'LV (2026)',
+                'nombre' => $tituloOficial,
+                'edicion' => \App\Evento::edicionRomana($anioActual) . ' (' . $anioActual . ')',
                 'activo' => true,
                 'mensaje_cierre' => $request->mensaje_cierre,
             ]);

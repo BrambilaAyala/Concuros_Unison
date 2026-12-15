@@ -29,7 +29,14 @@
 5. [Despliegue y Ejecución](#5-despliegue-y-ejecución)
    - 5.1 [En Entorno de Desarrollo Local](#51-en-entorno-de-desarrollo-local)
    - 5.2 [En Servidor de Producción (Apache / Nginx)](#52-en-servidor-de-producción-apache--nginx)
-6. [Diagnóstico y Resolución de Problemas (Troubleshooting)](#6-diagnóstico-y-resolución-de-problemas-troubleshooting)
+6. [Checklist Obligatorio de Cambios para Subir al Servidor de Producción](#6-checklist-obligatorio-de-cambios-para-subir-al-servidor-de-producción)
+   - 6.1 [Archivo `.env` (Entorno, Depuración, URL, Base de Datos y Correo)](#61-archivo-env-entorno-depuración-url-base-de-datos-y-correo)
+   - 6.2 [Pantalla "Modo Local / Desarrollo detectado:" (`verify.blade.php`)](#62-pantalla-modo-local--desarrollo-detectado-verifybladephp)
+   - 6.3 [Configuración de Correo (`config/mail.php`), Plantillas y Prueba SMTP](#63-configuración-de-correo-configmailphp-plantillas-y-prueba-smtp)
+   - 6.4 [Textos de Edición y Año (si cambia de edición/año)](#64-textos-de-edición-y-año-si-cambia-de-ediciónaño)
+   - 6.5 [Base de Datos, Limpieza de Pruebas, Roles y Convocatoria](#65-base-de-datos-limpieza-de-pruebas-roles-y-convocatoria)
+   - 6.6 [Enlace Simbólico, Recursos Estáticos, Permisos y Cachés](#66-enlace-simbólico-recursos-estáticos-permisos-y-cachés)
+7. [Diagnóstico y Resolución de Problemas (Troubleshooting)](#7-diagnóstico-y-resolución-de-problemas-troubleshooting)
 
 ---
 
@@ -252,7 +259,7 @@ Cree un archivo de configuración de VirtualHost (ej. `/etc/apache2/sites-availa
 
 ```apache
 <VirtualHost *:80>
-    ServerName sicrefym.unison.mx
+    ServerName registro.mat.uson.mx
     DocumentRoot /var/www/html/sicrefym/public
 
     <Directory /var/www/html/sicrefym/public>
@@ -274,7 +281,112 @@ sudo systemctl restart apache2
 
 ---
 
-## 6. Diagnóstico y Resolución de Problemas (Troubleshooting)
+## 6. Checklist Obligatorio de Cambios para Subir al Servidor de Producción
+
+Antes de poner el sistema en línea en el servidor oficial (`registro.mat.uson.mx`), verifique y aplique **todos** los puntos siguientes para pasar del entorno de pruebas locales al entorno productivo sin exponer herramientas de desarrollo ni información de depuración.
+
+### 6.1. Archivo `.env` (Entorno, Depuración, URL, Base de Datos y Correo)
+El archivo `.env` está excluido de Git en [`.gitignore`](/.gitignore), por lo que debe crearse o editarse directamente en el servidor:
+
+```env
+APP_NAME=SICREFyM
+APP_ENV=production
+APP_KEY=base64:...               # Generada o conservada de forma segura
+APP_DEBUG=false                  # OBLIGATORIO en false (oculta trazas de error y el modo local)
+APP_URL=http://registro.mat.uson.mx
+
+LOG_CHANNEL=stack
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1                # O el host MySQL asignado en el servidor
+DB_PORT=3306
+DB_DATABASE=nombre_bd_produccion
+DB_USERNAME=usuario_mysql
+DB_PASSWORD=contrasena_segura
+
+MAIL_MAILER=smtp                 # Cambiar de 'log' a 'smtp'
+MAIL_HOST=mail.mat.uson.mx
+MAIL_PORT=25
+MAIL_USERNAME=noreply@mat.uson.mx
+MAIL_PASSWORD=COMIL781A
+MAIL_ENCRYPTION=null
+MAIL_FROM_ADDRESS=noreply@mat.uson.mx
+MAIL_FROM_NAME="Universidad de Sonora"
+```
+
+### 6.2. Pantalla "Modo Local / Desarrollo detectado:" (`verify.blade.php`)
+En [resources/views/auth/verify.blade.php](/resources/views/auth/verify.blade.php#L19-L27) existe un recuadro de ayuda para pruebas que muestra el botón **"Confirmar mi correo automáticamente"** sin depender del correo electrónico:
+
+```blade
+@if(config('app.debug') && Auth::user() && Auth::user()->confirmation_code)
+    <div class="alert alert-info mt-3" style="border-left: 4px solid #17a2b8;">
+        <h5><i class="fa fa-flask"></i> Modo Local / Desarrollo detectado:</h5>
+        ...
+    </div>
+@endif
+```
+
+* **Desactivación automática (recomendada):** Al establecer `APP_DEBUG=false` en el `.env` del servidor y limpiar cachés (`php artisan config:clear && php artisan view:clear`), la condición `config('app.debug')` pasa a `false` y **la tarjeta desaparece por completo**; todos los participantes deberán verificar su cuenta exclusivamente mediante el enlace enviado a su correo electrónico.
+* **Verificación visual:** Registre un usuario de prueba tras desplegar y confirme que en `/email/verify` ya **no** aparece el recuadro *"Modo Local / Desarrollo detectado:"*.
+* *(Opcional)* Si por políticas de seguridad desea retirar por completo el bloque del código fuente antes de subir a producción, puede eliminar o comentar las líneas 19–27 de `resources/views/auth/verify.blade.php`.
+
+### 6.3. Configuración de Correo (`config/mail.php`), Plantillas y Prueba SMTP
+1. **Validación de `config/mail.php`:**
+   * Con `MAIL_ENCRYPTION=null` en el puerto `25` desde la red de servidores de Matemáticas (`148.225.83.x`), el servidor `mail.mat.uson.mx` procesa el envío directamente.
+   * Si en algún momento se cambia a `MAIL_ENCRYPTION=tls`, asegúrese de configurar la sección `'stream' => ['ssl' => ['verify_peer' => false, 'verify_peer_name' => false, 'allow_self_signed' => true]]` dentro de `'smtp'` en [config/mail.php](/config/mail.php#L37-L47) si el entorno PHP del servidor presenta errores de verificación de certificado.
+2. **Enlaces dentro de plantillas de correo:**
+   * [email_validacion.blade.php](/resources/views/vendor/notifications/email_validacion.blade.php) utiliza `url('/register/verify/' . $confirmation_code)` (toma el dominio desde la petición web o `APP_URL`, por lo que `APP_URL` debe apuntar a `http://registro.mat.uson.mx` y no a `http://127.0.0.1:8000`).
+   * [email_reset.blade.php](/resources/views/vendor/notifications/email_reset.blade.php) utiliza `redirect()->getUrlGenerator()->previous() . '/' . $token`.
+   * Las plantillas de aprobación, rechazo, validación y restablecimiento referencian el sitio informativo `https://concursofismat.uson.mx/` y el correo `concurso.fismat@unison.mx`.
+3. **Prueba obligatoria en el servidor antes de abrir convocatoria:**
+   ```bash
+   php artisan config:clear
+   php artisan mail:test tu_correo@unison.mx
+   ```
+   Confirme que el comando responda `✔ ¡ÉXITO!` y que el correo llegue realmente a la bandeja de entrada (y no quede en `storage/logs/laravel.log`).
+
+### 6.4. Edición, Año Automático y Fechas de Convocatoria
+* **Cambio automático de año y edición romana:** El sistema calcula automáticamente el año vigente (`Evento::anioActual()`) y la edición en números romanos (`Evento::edicionRomana()`, donde `2026 -> LV`, `2027 -> LVI`, `2028 -> LVII`) a partir de la fecha del servidor en zona `America/Hermosillo`. Al iniciar enero de cada nuevo año, el encabezado del portal, el panel administrativo, la **Identificación de Pase de Examen**, el texto del Código QR, el correo de aprobación y los nuevos folios cambian **automáticamente** sin editar código fuente.
+* **Qué sí actualizar manualmente al cambiar de edición:**
+  * **Base de datos (`eventos`) / Panel General:** Actualice `fecha_apertura`, `hora_apertura`, `fecha_cierre`, `hora_cierre` y, si personalizó el `mensaje_cierre` en la base de datos con un año o edición anterior, actualice ese texto desde **Panel General -> Control de Convocatoria**.
+  * *(Nota de mantenimiento)* Si en algún año futuro la numeración romana oficial del concurso cambiara respecto a `anio - 1971`, basta ajustar la constante `ANIO_BASE_EDICION` en [app/Evento.php](/app/Evento.php).
+
+### 6.5. Base de Datos, Limpieza de Pruebas, Roles y Convocatoria
+1. **Migraciones:** Ejecute `php artisan migrate` en el servidor para asegurar que existan las columnas de fechas/horas de convocatoria, `Credencializacion` en `revisores.rol` y campos de tutor opcional/CCT en `asistentes`.
+2. **Limpieza de registros de prueba:** Antes de abrir inscripciones reales, elimine los aspirantes de prueba (respetando llaves foráneas en `validaciones`, `documentos`, `asesores`, `asistente_concurso` y `asistentes`) para que el consecutivo de **Folios Oficiales** inicie limpio desde `001`.
+3. **Cuentas administrativas (`revisores`):**
+   * Ingrese a `/admin` con la cuenta `Administrador` (`admin@unison.mx`) y abra **Usuarios y Roles**.
+   * Asegure contraseñas seguras en producción (cambie cualquier contraseña por defecto de seeders/pruebas).
+   * Verifique que cada integrante tenga su nivel correcto: `Administrador`, `Revisor` o `Credencializacion`.
+4. **Estado inicial de la convocatoria:** En **Panel General -> Control de Convocatoria**, establezca las fechas y horas oficiales de apertura/cierre o cierre temporalmente el portal con el interruptor manual hasta el día de inicio.
+
+### 6.6. Enlace Simbólico, Recursos Estáticos, Permisos y Cachés
+1. **Enlace simbólico de archivos:** Dado que `/public/storage` y `/storage/app/public/*` están en `.gitignore`, ejecute en el servidor:
+   ```bash
+   php artisan storage:link
+   ```
+2. **Recursos estáticos requeridos:** Compruebe que existan en el servidor:
+   * `public/data/escuelas_sonora.json` (catálogo oficial SEC Sonora de 288 escuelas).
+   * `public/js/qrcode.min.js` (generador QR local).
+3. **Permisos en Linux:**
+   ```bash
+   chmod -R 775 storage bootstrap/cache
+   chown -R www-data:www-data storage bootstrap/cache
+   ```
+4. **Limpieza y generación de caché en producción:**
+   ```bash
+   php artisan config:clear
+   php artisan view:clear
+   php artisan route:clear
+   php artisan cache:clear
+   php artisan config:cache
+   ```
+   > [!IMPORTANT]  
+   > Si realiza cualquier modificación posterior al archivo `.env` en el servidor, debe ejecutar nuevamente `php artisan config:clear` (y `php artisan config:cache` si usa caché de configuración) para que Laravel tome los cambios.
+
+---
+
+## 7. Diagnóstico y Resolución de Problemas (Troubleshooting)
 
 ### Error 1: *"Subir foto asistente ha fallado"*
 * **Causa:** La extensión `fileinfo` no está activada en `php.ini`, o el peso de la imagen excede el parámetro `upload_max_filesize`.

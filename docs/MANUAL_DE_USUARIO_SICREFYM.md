@@ -170,6 +170,7 @@ Si alguno de sus documentos no cumple con los criterios de legibilidad:
 
 ### 3.2. Panel General y Estadísticas (Dashboard)
 Al ingresar a **"Panel General"** (disponible para *Administrador* y *Revisor*), encontrará:
+* **Año y Edición Automáticos:** El encabezado, el portal público, las credenciales y los folios actualizan automáticamente el año y la edición romana (por ejemplo, de *LV • 2026* a *LVI • 2027* al entrar el 1 de enero).
 * **Tarjetas de Monitoreo:** Total de Registrados, En Espera de Revisión, Inscritos con Folio y Documentos Rechazados.
 * **Inscripciones por Concurso:** Avance porcentual y conteo por concurso.
 

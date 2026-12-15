@@ -27,6 +27,65 @@ class Evento extends Model
         'fecha_cierre' => 'date',
     ];
 
+    /**
+     * Año base de origen del concurso para el cálculo correlativo de la edición romana
+     * (2026 - 1971 = 55 -> LV; 2027 - 1971 = 56 -> LVI; etc.).
+     */
+    public const ANIO_BASE_EDICION = 1971;
+
+    /**
+     * Devuelve el año vigente automático según la fecha actual en Hermosillo (cambia el 1 de enero).
+     */
+    public static function anioActual(?\Carbon\Carbon $fecha = null): int
+    {
+        return ($fecha ?? \Carbon\Carbon::now('America/Hermosillo'))->year;
+    }
+
+    /**
+     * Calcula el número entero de la edición según el año calendario.
+     */
+    public static function edicionNumero(?int $anio = null): int
+    {
+        $anio = $anio ?? self::anioActual();
+        return max(1, $anio - self::ANIO_BASE_EDICION);
+    }
+
+    /**
+     * Convierte un entero positivo a numeral romano.
+     */
+    public static function numeroARomano(int $numero): string
+    {
+        $mapa = [
+            1000 => 'M', 900 => 'CM', 500 => 'D', 400 => 'CD',
+            100 => 'C', 90 => 'XC', 50 => 'L', 40 => 'XL',
+            10 => 'X', 9 => 'IX', 5 => 'V', 4 => 'IV', 1 => 'I',
+        ];
+        $resultado = '';
+        foreach ($mapa as $valor => $simbolo) {
+            while ($numero >= $valor) {
+                $resultado .= $simbolo;
+                $numero -= $valor;
+            }
+        }
+        return $resultado ?: 'I';
+    }
+
+    /**
+     * Devuelve la edición en números romanos calculada automáticamente desde la fecha actual.
+     */
+    public static function edicionRomana(?int $anio = null): string
+    {
+        return self::numeroARomano(self::edicionNumero($anio));
+    }
+
+    /**
+     * Título oficial completo del concurso con edición romana automática.
+     */
+    public static function tituloOficial(?int $anio = null): string
+    {
+        return self::edicionRomana($anio) . ' Concurso Regional de Física y Matemáticas';
+    }
+
     public function aperturaDateTime(): ?\Carbon\Carbon
     {
         if (!$this->fecha_apertura) {

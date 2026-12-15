@@ -102,9 +102,9 @@
         <!-- Main Footer -->
 		<footer class="main-footer text-sm py-2 bg-white border-top">
 			<div class="float-right d-none d-sm-inline text-muted font-weight-bold">
-				SICREFyM v2026.1
+				SICREFyM v{{ $anioEdicionGlobal ?? \App\Evento::anioActual() }}.1
 			</div>
-			<span class="text-muted">Concurso Regional de Física y Matemáticas &copy; 2026 <a href="https://www.unison.mx" target="_blank" class="text-primary font-weight-bold">Universidad de Sonora</a>.</span>
+			<span class="text-muted">Concurso Regional de Física y Matemáticas &copy; {{ $anioEdicionGlobal ?? \App\Evento::anioActual() }} <a href="https://www.unison.mx" target="_blank" class="text-primary font-weight-bold">Universidad de Sonora</a>.</span>
 		</footer>
     </div>
     <!-- ./wrapper -->

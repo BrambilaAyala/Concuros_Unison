@@ -70,7 +70,7 @@ class SendTestMail extends Command
 
             Mail::send('vendor.notifications.email_validacion', $data, function ($message) use ($destinatario) {
                 $message->to($destinatario, 'Usuario de Prueba')
-                        ->subject('CRFyM 2026 - Verificación de Sistema de Correo');
+                        ->subject('CRFyM ' . \App\Evento::anioActual() . ' - Verificación de Sistema de Correo');
             });
 
             if ($mailer === 'log') {

@@ -52,7 +52,7 @@
 			<!-- Brand Logo -->
 			<a href="{{ $esCredNav ? route('revisores.lista-inscritos') : route('revisores.index') }}" class="brand-link" style="border-bottom: 1px solid #4b545c; background-color: #2c3136; padding: 12px 16px;">
 				<img src="/img/icono-uni.ico" alt="Logo UNISON" class="brand-image img-circle" style="opacity: .95; max-height: 28px;">
-				<span class="brand-text font-weight-bold text-white ml-2" style="font-size: 1.05rem; letter-spacing: 0.5px;">SICREFyM 2026</span>
+				<span class="brand-text font-weight-bold text-white ml-2" style="font-size: 1.05rem; letter-spacing: 0.5px;">SICREFyM {{ $anioEdicionGlobal ?? \App\Evento::anioActual() }}</span>
 			</a>
 
 			<!-- Sidebar -->

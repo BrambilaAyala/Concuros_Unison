@@ -137,6 +137,18 @@ Se llevó a cabo una refactorización arquitectónica en tres ejes fundamentales
   * Edición administrativa de inscripciones (`revisor/editarAsistente.blade.php` y `RevisoresController@editAsistente`/`updateAsistente`), exclusiva para el rol `Administrador`.
 * **Resiliencia de Correo en Restablecimiento:** `ForgotPasswordController@sendResetLinkEmail` protegido con `try-catch (\Throwable $e)` registrando incidencias SMTP vía `Log::warning`.
 
+### 2.13. Año y Edición Romana Automáticos por Fecha (`Evento` y `AppServiceProvider`)
+* **Eliminación de Año y Edición Estáticos:**
+  * En [`app/Evento.php`](/sicrefym/app/Evento.php), se incorporó una lógica vinculada a la fecha actual en zona horaria `America/Hermosillo` usando la constante `ANIO_BASE_EDICION = 1971` (de modo que `2026 - 1971 = 55 -> LV`, y al entrar enero de `2027` cambia automáticamente a `2027 - 1971 = 56 -> LVI`):
+    * `Evento::anioActual()`
+    * `Evento::edicionNumero()`
+    * `Evento::numeroARomano()` y `Evento::edicionRomana()`
+    * `Evento::tituloOficial()`
+  * En [`app/Providers/AppServiceProvider.php`](/sicrefym/app/Providers/AppServiceProvider.php), el `View::composer('*', ...)` comparte globalmente `$anioEdicionGlobal`, `$edicionRomanaGlobal` y `$tituloConcursoGlobal` con todas las vistas y plantillas de correo.
+* **Cobertura en el Sistema:**
+  * Actualización automática en portal público (`header.blade.php`, `welcome.blade.php`), **Identificación de Pase de Examen** y cabecera del QR (`credencial.blade.php`), panel administrativo (`navbar.blade.php`, `app_admin.blade.php`, `revisor/index.blade.php`), correo de aprobación (`email_aprobado.blade.php`), comando `SendTestMail.php` y valores por defecto en `RevisoresController.php`.
+  * Los folios oficiales generados en `ValidacionesController.php` y `RevisoresController@storeAsistente` utilizan igualmente `$fecha_actual->year` de forma dinámica (`2026-XXX-001` -> `2027-XXX-001`).
+
 ---
 
 ## 3. Cambios en FrontEnd
@@ -199,8 +211,9 @@ app/
 ├── Asesor.php                                    (Fillable y relación con asistente)
 ├── Asistente.php                                 (Relaciones, escuela_cct, tiene_asesor y contacto alternativo)
 ├── Concursos.php                                 (Helpers abreviar() y nombreCorto() para tablas compactas)
+├── Console/Commands/SendTestMail.php             (Asunto con año dinámico vía Evento::anioActual())
 ├── Documentos.php                                (Flexibilización de acta_asistente)
-├── Evento.php                                    (Programación por fecha/hora opcional, estaActiva() y motivoEstado())
+├── Evento.php                                    (Programación fecha/hora, estaActiva(), anioActual() y edicionRomana())
 ├── Revisores.php                                 (Helpers de rol: Administrador, Revisor, Credencializacion)
 ├── Http/
 │   ├── Kernel.php                                (Registro del middleware 'role.revisor')

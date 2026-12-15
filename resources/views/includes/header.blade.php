@@ -25,13 +25,14 @@
             <img src="/img/logo_uni.jpg" style="position: relative; margin-top: 0.5em;" alt="">
         </div>
         <div class="col-md-10 col-sm-10 col-xs-10 ban-tit">
-            <h1 id="tit" style="text-align: left;">LV Concurso Regional de Física y Matemáticas</h1>
+            <h1 id="tit" style="text-align: left;">{{ $tituloConcursoGlobal ?? \App\Evento::tituloOficial() }}</h1>
             <h2 id="sub" style="text-align: left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Departamento de Física y Departamento de Matemáticas</h2>
             @php
+                $anioHeader = $anioEdicionGlobal ?? \App\Evento::anioActual();
                 $fechaCierreHeader = ($eventoGlobal && $eventoGlobal->fecha_cierre)
                     ? $eventoGlobal->fecha_cierre->locale('es')->isoFormat('D [de] MMMM [de] YYYY')
                       . ($eventoGlobal->hora_cierre ? ' (' . substr($eventoGlobal->hora_cierre, 0, 5) . ' hrs)' : '')
-                    : '1 de mayo de 2026';
+                    : '1 de mayo de ' . $anioHeader;
             @endphp
             <h4 style="text-align: left; color: #004990;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cierre de inscripciones: <strong>{{ $fechaCierreHeader }}</strong></h4>
         </div>

@@ -78,8 +78,8 @@
                     <p class="mb-0 text-light" style="font-size: 0.8rem;">Departamentos de Física y Matemáticas</p>
                 </div>
                 <div class="col-2 text-right">
-                    <span class="badge badge-gold px-2 py-1 text-uppercase" style="font-size: 0.75rem;">LV Edición</span>
-                    <span class="d-block text-white font-weight-bold mt-1" style="font-size: 0.8rem;">2026</span>
+                    <span class="badge badge-gold px-2 py-1 text-uppercase" style="font-size: 0.75rem;">{{ $edicionRomanaGlobal ?? \App\Evento::edicionRomana() }} Edición</span>
+                    <span class="d-block text-white font-weight-bold mt-1" style="font-size: 0.8rem;">{{ $anioEdicionGlobal ?? \App\Evento::anioActual() }}</span>
                 </div>
             </div>
             <div class="mt-2 pt-2 border-top border-primary text-center">
@@ -167,8 +167,9 @@
 
                 <!-- Código QR Dinámico Real -->
                 @php
+                    $anioQr = $anioEdicionGlobal ?? \App\Evento::anioActual();
                     $nombresConcursosQr = $concursos->pluck('nombre')->implode(', ');
-                    $textoQr = "SICREFyM UNISON 2026\n"
+                    $textoQr = "SICREFyM UNISON {$anioQr}\n"
                         . "FOLIO: " . ($asistente->folio ?? 'N/D') . "\n"
                         . "NOMBRE: " . trim($asistente->nombre . ' ' . $asistente->apellido_paterno . ' ' . $asistente->apellido_materno) . "\n"
                         . "CURP: " . ($asistente->curp ?? 'N/D') . "\n"

@@ -5,13 +5,13 @@
 <body style="font-family: Arial, sans-serif; color: #333; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 20px;">
     <div style="background-color: #002e5b; padding: 15px; text-align: center; border-radius: 6px 6px 0 0;">
         <h2 style="color: #ffffff; margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;">Universidad de Sonora</h2>
-        <h3 style="color: #f7a11a; margin: 5px 0 0 0; font-size: 14px;">LV Concurso Regional de Física y Matemáticas</h3>
+        <h3 style="color: #f7a11a; margin: 5px 0 0 0; font-size: 14px;">{{ $tituloConcursoGlobal ?? \App\Evento::tituloOficial() }}</h3>
     </div>
 
     <div style="border: 1px solid #ddd; border-top: none; padding: 25px; border-radius: 0 0 6px 6px;">
         <h2 style="color: #004990; margin-top: 0;">Hola {{ $nombre . " " . $apellido_paterno . " " . $apellido_materno }}</h2>
 
-        <p>Te confirmamos que tu inscripción al <strong>LV Concurso Regional de Física y Matemáticas</strong> ha finalizado exitosamente.</p>
+        <p>Te confirmamos que tu inscripción al <strong>{{ $tituloConcursoGlobal ?? \App\Evento::tituloOficial() }}</strong> ha finalizado exitosamente.</p>
 
         @if(isset($folio) && !empty($folio))
         <div style="background-color: #eef5fc; border: 2px dashed #004990; padding: 15px; margin: 20px 0; text-align: center; border-radius: 8px;">
@@ -33,7 +33,7 @@
         </div>
         @endif
 
-        <p><strong>IMPORTANTE:</strong> Es indispensable que conserves este número de folio, pues te servirá para identificar el aula donde se aplicarán los exámenes y para ingresar a la plataforma a consultar y descargar tu <strong>Credencial Oficial con Código QR</strong>.</p>
+        <p><strong>IMPORTANTE:</strong> Es indispensable que conserves este número de folio, pues te servirá para identificar el aula donde se aplicarán los exámenes y para ingresar a la plataforma a consultar y descargar tu <strong>Identificación de Pase de Examen con Código QR</strong>.</p>
         
         <p>Te solicitamos estar atento a la página del evento donde se publicarán los horarios y distribución de aulas correspondientes.</p>
         

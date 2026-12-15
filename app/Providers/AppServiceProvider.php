@@ -44,6 +44,14 @@ class AppServiceProvider extends ServiceProvider
             } catch (\Throwable $e) {
                 $view->with('eventoGlobal', null);
             }
+
+            $anioEdicionGlobal = \App\Evento::anioActual();
+            $edicionRomanaGlobal = \App\Evento::edicionRomana($anioEdicionGlobal);
+            $tituloConcursoGlobal = \App\Evento::tituloOficial($anioEdicionGlobal);
+
+            $view->with('anioEdicionGlobal', $anioEdicionGlobal);
+            $view->with('edicionRomanaGlobal', $edicionRomanaGlobal);
+            $view->with('tituloConcursoGlobal', $tituloConcursoGlobal);
         });
     }
 }
